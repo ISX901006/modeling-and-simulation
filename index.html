@@ -16,13 +16,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Inter,"Noto 
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
 header{background:var(--red);color:#fff;padding:28px 16px 30px}
 header .in,main,nav .in{max-width:1000px;margin:0 auto}
-header h1{font:600 clamp(32px,6vw,50px)/1.05 "Source Serif 4","Noto Sans TC",serif;margin:0 0 12px}
-header p{margin:0;max-width:62ch;opacity:.95}
+header h1{font:600 clamp(32px,4.6vw,50px)/1.05 "Source Serif 4","Noto Sans TC",serif;margin:0 0 12px}
+header h1 span{white-space:nowrap}
+header p{margin:0;max-width:none;opacity:.95}
 nav{background:var(--ink);color:var(--bg);position:relative;z-index:5}
 @media(min-width:900px){nav{position:sticky;top:0}}
-nav .in{max-width:1160px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;padding:0 8px}
-@media(min-width:900px) and (max-width:1160px){html{scroll-padding-top:120px}}
-header .ext{color:#fff;border-color:#fff}
+nav .in{max-width:1160px;display:flex;justify-content:center;gap:4px;padding:0 8px}
+@media(max-width:1160px){html{scroll-padding-top:120px}nav .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}nav .in a{padding-inline:4px;text-align:center}}
+@media(max-width:760px){nav .in{grid-template-columns:repeat(3,minmax(0,1fr))}}
+header .ext{background:#fff;border-color:#fff;color:#1d5673}
 nav a{flex:none;color:inherit;text-decoration:none;padding:12px 10px;font-size:14px;font-weight:600}
 nav a:hover,nav a:focus-visible{color:var(--red);outline:none}
 main{padding:8px 16px 80px}
@@ -35,7 +37,7 @@ p,li{max-width:72ch}
 .goal{background:var(--panel);padding:14px 18px;margin:12px 0 18px;font-weight:600}
 .box{border-left:4px solid var(--slate);padding:6px 16px;margin:14px 0;background:color-mix(in srgb,var(--panel) 45%,transparent)}
 .warn{border-left-color:var(--red)}
-.ext{display:inline-block;font-size:12.5px;font-weight:700;color:var(--red);border:1.5px solid var(--red);padding:0 6px;border-radius:3px;margin-right:4px;vertical-align:1px}
+.ext{display:inline-block;font-size:12.5px;font-weight:700;color:var(--slate);border:1.5px solid var(--slate);padding:0 6px;border-radius:3px;margin-right:4px;vertical-align:1px}
 .mine{font-size:13px;color:var(--soft)}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
 th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
@@ -70,7 +72,7 @@ p.flow{border-left:3px solid var(--rule);padding-left:14px}
 </head>
 <body>
 <header><div class="in">
-<h1>MH6501 Modelling &amp; Simulation 考前複習</h1>
+<h1>MH6501 Modelling &amp; Simulation <span>考前複習</span></h1>
 <p>Lecture 01–05、07 全覆蓋（第 6 講的 atomic DEVS（Discrete Event System Specification，離散事件系統規格）依第 7 講開頭的複習整理）。一句話主線：同一個系統可以在不同層級（L0–L4）描述；模型（model）和模擬器（simulator）是兩回事；依時間基準分成 DESS（Differential Equation System Specification，連續時間）、DTSS（Discrete Time System Specification，離散步長）、DEVS（事件驅動），最後用 coupled DEVS 把元件接成大系統。計算重點是 Jacobian 穩定性、Euler 迭代、$\dot x=kx^2$ 爆發時間、DTSS 手算、事件列表推進。標 <span class="ext">延伸</span> 的內容講義沒有明寫，是為了解題補充。<br>黃色的「白話備註」是給數學基礎較弱時看的：先用生活例子講懂，再回頭看公式。看不懂符號就先讀「符號入門」。</p>
 </div></header>
 <nav><div class="in">
