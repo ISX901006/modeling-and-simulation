@@ -4,107 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Modelling &amp; Simulation</title>
-<meta name="claude:search" content="Chinese-language exam revision notes for a modelling and simulation course covering five lectures: model levels, model vs simulator, DESS, DTSS and discrete-event simulation. Each chapter has definitions, worked calculations, proofs, pitfalls and likely exam questions, with formulas typeset in LaTeX. Covers lectures 1-5 and 7 including atomic and coupled DEVS, with a course roadmap, interactive charts and sliders. Starts with a notation primer and adds plain-language beginner notes with everyday analogies throughout. Ends with a comparison table and a one-page cheat sheet. Like a study guide or crib sheet.">
-<link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Study guide in Traditional Chinese for a modelling and simulation course, with English terms. A sidebar switches between one sub-page per chapter: notation primer, differential equations, model levels, model vs simulator, DESS, DTSS, discrete events, atomic and coupled DEVS, then proofs, a comparison and a cheat sheet. Has worked calculations, plain-language notes, exercises, interactive charts with sliders and LaTeX formulas. White page in blue. Like an interactive handbook or crib sheet.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fbad6);--panel:light-dark(#e3ecf0,#1b2a32);--rule:light-dark(#c9d4d9,#2c3e48);--ca:light-dark(#1f6fa8,#4b9bd6);--cb:light-dark(#e3120b,#ff5a4f);--soft:light-dark(#555,#a9b6bc)}
+/* 顏色固定：藍＝連結、曲線 A；紅＝曲線 B（圖說裡的「紅線、紅點」）；黃底＝白話備註；橘底＝易混淆 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#14161a);--ink:light-dark(#14161a,#eceef1);--soft:light-dark(#5a616c,#a2a9b4);
+--rule:light-dark(#dfe2e7,#30343c);--panel:light-dark(#f4f5f7,#1d2026);--tint:light-dark(#e9effd,#1c2740);
+--ca:light-dark(#1d56d8,#5b8cf5);--cb:light-dark(#d3281a,#ff6f60);--link:light-dark(#1d4fc4,#8fb1ff);
+--warn:light-dark(#fdeee4,#2f2018);--note:light-dark(#fff6d8,#2a2617);
+--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-header{background:var(--red);color:#fff;padding:28px 16px 30px}
-header .in,main,nav .in{max-width:1000px;margin:0 auto}
-header h1{font:600 clamp(32px,4.6vw,50px)/1.05 "Source Serif 4","Noto Sans TC",serif;margin:0 0 12px}
-header p{margin:0;max-width:none;opacity:.95}
-nav{background:var(--ink);color:var(--bg);position:relative;z-index:5}
-@media(min-width:900px){nav{position:sticky;top:0}}
-nav .in{max-width:1160px;display:flex;justify-content:center;gap:4px;padding:0 8px}
-@media(max-width:1160px){html{scroll-padding-top:120px}nav .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}nav .in a{padding-inline:4px;text-align:center}}
-@media(max-width:760px){nav .in{grid-template-columns:repeat(3,minmax(0,1fr))}}
-header .ext{background:#fff;border-color:#fff;color:#1d5673}
-nav a{flex:none;color:inherit;text-decoration:none;padding:12px 10px;font-size:14px;font-weight:600}
-nav a:hover,nav a:focus-visible{color:var(--red);outline:none}
-main{padding:8px 16px 80px}
-section{border-top:3px solid var(--ink);margin-top:48px;padding-top:12px}
-h2{font:600 clamp(28px,4.5vw,40px)/1.1 "Source Serif 4","Noto Sans TC",serif;margin:6px 0 14px}
-h2 small{display:block;font:600 14px/1.4 Inter,sans-serif;color:var(--red);margin-bottom:6px}
-h3{font-size:20px;margin:30px 0 8px;line-height:1.3}
-h4{font-size:16.5px;margin:20px 0 6px;color:var(--slate)}
-p,li{max-width:72ch}
-.goal{background:var(--panel);padding:14px 18px;margin:12px 0 18px;font-weight:600}
-.box{border-left:4px solid var(--slate);padding:6px 16px;margin:14px 0;background:color-mix(in srgb,var(--panel) 45%,transparent)}
-.warn{border-left-color:var(--red)}
-.ext{display:inline-block;font-size:12.5px;font-weight:700;color:var(--slate);border:1.5px solid var(--slate);padding:0 6px;border-radius:3px;margin-right:4px;vertical-align:1px}
-.mine{font-size:13px;color:var(--soft)}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
-th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
-th{border-bottom:2px solid var(--ink)}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-ol.steps li{margin:4px 0}
-.note{background:light-dark(#fff4cc,#2b2614);border-left:4px solid light-dark(#d9a400,#c9a227);padding:8px 16px;margin:14px 0;font-size:15.5px}.note>b:first-child{color:light-dark(#8a6500,#e8c766)}.note ul,.note ol{margin:4px 0;padding-left:22px}
-.fig{margin:16px 0;position:relative}.fig svg{display:block;width:100%;background:light-dark(#fafcfd,#142129);border:1px solid var(--rule)}.fig figcaption{font-size:14px;color:var(--soft);margin-top:6px}
-.fig svg text{font:12.5px Inter,"Noto Sans TC",sans-serif;fill:var(--soft)}.fig svg text.lb{fill:var(--ink);font-weight:600}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:3}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.grid4 .fig{margin:0}.grid4 h4{margin:4px 0}
-details.ex{border:1px solid var(--rule);margin:10px 0;padding:0 14px}details.ex summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px}details.ex summary::before{content:"練習 ";color:var(--red)}details.ex>div{padding-bottom:12px;border-top:1px dashed var(--rule);padding-top:8px}
-.life{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin:10px 0}.life div{display:grid;grid-template-columns:repeat(5,26px);gap:2px}.life span{width:26px;height:26px;background:var(--panel)}.life span.on{background:var(--ink)}.life p{margin:4px 0 0;font-size:13px;color:var(--soft)}
-.gantt{margin:12px 0}.gantt .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:14px}.gantt .bar{position:relative;height:30px;background:var(--panel)}.gantt .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#fff;border-left:2px solid var(--bg)}.gantt .axis{position:relative;height:18px;font-size:12px;color:var(--soft)}.gantt .axis span{position:absolute;transform:translateX(-50%)}
-.ctx{border:2px solid var(--ink);padding:10px 18px;margin:14px 0 20px}.ctx>b{display:block;margin-bottom:4px}.ctx p{margin:6px 0}.ctx span{display:inline-block;min-width:3.2em;font-weight:700;color:var(--red)}
-p.flow{border-left:3px solid var(--rule);padding-left:14px}
-.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:14px 0;counter-reset:r}.road div{background:var(--panel);padding:10px 12px;font-size:14.5px;line-height:1.45}.road div b{display:block;font-size:15.5px;margin-bottom:2px}.road div i{display:block;font-size:12.5px;color:var(--soft);margin-bottom:4px;font-style:normal}.road div small{color:var(--red);font-weight:700}
-.timesvg{width:100%;height:auto;display:block;margin:8px 0}.timesvg text{font:13px Inter,"Noto Sans TC",sans-serif;fill:var(--ink)}
-.widget{border:2px solid var(--ca);padding:10px 14px;margin:16px 0}.widget>b:first-child{color:var(--ca)}
-.rng{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}.rng span{min-width:4.5em;font-weight:600}.rng input{flex:1 1 180px;min-height:44px;accent-color:var(--ca)}.rng output{min-width:3em;font-variant-numeric:tabular-nums;font-weight:700}
-.readout{background:var(--panel);padding:8px 12px;margin:8px 0;font-variant-numeric:tabular-nums}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns button,.btns select{min-height:44px;padding:0 16px;font:600 15px Inter,"Noto Sans TC",sans-serif;background:var(--ink);color:var(--bg);border:0;cursor:pointer}.btns select{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}.btns button:focus-visible,.btns select:focus-visible,.rng input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.diag{width:100%;height:auto;display:block;margin:10px 0;border:1px solid var(--rule);background:light-dark(#fafcfd,#142129)}.diag text{font:13px Inter,"Noto Sans TC",sans-serif;fill:var(--ink)}.diag .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.diag .lbl{font-size:12px;fill:var(--soft)}
-.step tr.hid{display:none}.step tr.cur td{background:color-mix(in srgb,var(--ca) 18%,transparent)}
-.gol{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:1px;max-width:420px;background:var(--rule);border:1px solid var(--rule);touch-action:manipulation}.gol span{aspect-ratio:1;background:var(--bg);cursor:pointer}.gol span.on{background:var(--ink)}
-.intro p{font-size:17px;max-width:70ch}.intro{margin:6px 0 18px}
-.deep{border:1px solid var(--rule);border-top:3px solid var(--slate);padding:6px 18px 10px;margin:16px 0;background:color-mix(in srgb,var(--panel) 30%,transparent)}.deep>b:first-child{display:block;color:var(--slate);margin:6px 0 4px;font-size:16.5px}
-.cheat{background:var(--panel);padding:8px 20px 20px}
-.cheat h3{margin-top:18px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 var(--sans);overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ca);outline-offset:3px;border-radius:3px}
+
+/* 版面：目錄＋一次一章 */
+.shell{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs{position:relative;display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+.tabs>a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 10px;font-size:15px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.tabs>a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--ca)}
+.tabs a:focus-visible{outline-offset:-3px}
+.toc{display:none}
+main{padding:0 16px 60px}
+.view{max-width:1040px;margin:0 auto}
+.js .view:not(.show){display:none}
+@media(min-width:1140px){
+html{scroll-padding-top:20px}
+.shell{grid-template-columns:270px minmax(0,1fr)}
+.side{height:100vh;overflow-y:auto;border-bottom:0;border-right:1px solid var(--rule);padding:26px 0}
+.tabs{display:block;padding:0 14px}
+.tabs>a{min-height:40px;border-radius:6px;padding:6px 12px;white-space:normal;line-height:1.4}
+.tabs>a[aria-current]{box-shadow:none;background:var(--tint)}
+.tabs>a[aria-current]+.toc{display:block;padding:2px 0 10px 26px}
+.toc a{display:block;font-size:14.5px;line-height:1.5;padding:5px 8px;color:var(--soft);text-decoration:none}
+.toc a:hover,.toc a.here{color:var(--link)}.toc a.here{font-weight:700}
+main{padding-inline:48px}
+}
+
+/* 文字 */
+.chap{padding:48px 0 14px}.hero{padding:52px 0 18px}
+.course{margin:0 0 10px;color:var(--soft)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.06}
+.lead{font-size:18px;color:var(--soft);margin-top:18px}
+h2{font-size:27px;line-height:1.35;margin:64px 0 14px;font-weight:700;text-wrap:balance}
+h3{font-size:19.5px;line-height:1.45;margin:34px 0 8px;font-weight:700}
+.course+h2{margin-top:0}
+.anc{margin-left:.35em;color:var(--soft);font-weight:400;text-decoration:none;opacity:.55}.anc:hover,.anc:focus-visible{color:var(--link);opacity:1}
+p{margin:0 0 16px}ul,ol{padding-left:1.4em;margin:0 0 16px}li{margin:6px 0}
+li.bare{list-style:none;margin-left:-1.4em}
+.mine{font-size:14px;color:var(--soft)}
+.ext{display:inline-block;font-size:13px;line-height:1.5;font-weight:600;color:var(--link);background:var(--tint);border-radius:4px;padding:1px 8px;vertical-align:middle}
+.katex{font-size:1.08em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:16px 0}
+.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+
+/* 課程主線 */
+.line ol{list-style:none;margin:26px 0 0;padding:0}
+.line li{position:relative;margin:0;padding:0 0 22px 46px}
+.line li::before{content:"";position:absolute;left:12px;top:14px;bottom:-14px;width:8px;background:var(--ca)}
+.line li:last-child::before{display:none}
+.line li::after{content:"";position:absolute;left:4px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--ca)}
+.line b{display:block;font-size:18px;line-height:1.5}.line i{display:block;font-style:normal;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.line li>span{display:block;line-height:1.6;font-size:16px}
+
+/* 卡片 */
+.goal,.note,.warn{border-radius:8px;padding:14px 18px;margin:18px 0 24px}
+.goal{background:var(--tint)}
+.note{background:var(--note)}
+.box,.deep{border:1.5px solid var(--rule);border-radius:8px;padding:14px 18px;margin:18px 0 24px}
+.warn{background:var(--warn);border:0}
+.deep>b:first-child{display:block;margin-bottom:6px;font-size:17px}
+:is(.note,.box,.deep) :is(ul,ol){margin:6px 0}
+:is(.note,.box,.deep,.warn,details)>:last-child,details>div>:last-child{margin-bottom:0}
+.box .note{margin:14px 0}
+
+/* 表格 */
+.scroll,.wide,.katex-display,.draw{position:relative}
+.scroll{overflow-x:auto;margin:14px 0 22px}.scroll table{margin:0}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:15.5px;line-height:1.65}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 16px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 16px 10px 0;vertical-align:top}
+.stack td:first-child{font-weight:600}
+th,.scroll td:first-child{word-break:keep-all}
+
+/* 練習 */
+details{border-top:1px solid var(--rule)}details:last-of-type,details:has(+:not(details)){border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:600;line-height:1.7}
+details.ex summary::before{content:"練習　";color:var(--link)}
+details>div{padding:0 0 16px}
+details+:not(details,h2,h3){margin-top:24px}
+
+/* 圖與互動圖 */
+figure{margin:20px 0 28px}figcaption{font-size:14.5px;line-height:1.7;color:var(--soft);margin-top:12px}
+.fig{position:relative}.fig svg{display:block;width:100%;touch-action:pan-y}
+.fig svg text{font:13px var(--sans);fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig svg text.lb{fill:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.6;padding:3px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:3}
+.grid4{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 24px;margin:20px 0 28px}.grid4 .fig{margin:0}.grid4 h4{margin:0 0 6px;font-size:16.5px;line-height:1.5}
+.widget{border:1px solid var(--rule);border-radius:10px;padding:20px;margin:20px 0 28px}
+.widget>b:first-child{display:block;font-size:19.5px;line-height:1.45;margin-bottom:10px}
+.widget .fig{margin:14px 0 0}.widget .grid4{margin:14px 0 0}
+.rng{display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr) 3.4em;gap:14px;align-items:center;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ca);margin:0;cursor:pointer}
+output{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.readout{font-weight:600;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btns button,.btns select{font:16px var(--sans);min-height:44px;max-width:100%;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btns button:hover{border-color:var(--ca)}
+.step tr.hid{display:none}.step tr.cur td{background:var(--tint)}
+.step td:first-child,.step th:first-child{padding-left:10px}
+.gol{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:1px;max-width:420px;background:var(--rule);border:1px solid var(--rule);touch-action:manipulation}
+.gol span{aspect-ratio:1;background:var(--bg);cursor:pointer}.gol span.on{background:var(--ink)}
+.life{display:flex;gap:20px 28px;flex-wrap:wrap;align-items:center;margin:20px 0 10px}.life div{display:grid;grid-template-columns:repeat(5,26px);gap:2px}
+.life span{width:26px;height:26px;background:var(--panel)}.life span.on{background:var(--ink)}
+.gantt{margin:20px 0}.gantt .row{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.gantt .bar{position:relative;height:34px;background:var(--panel)}
+.gantt .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:light-dark(#fff,#0c1220);border-left:2px solid var(--bg)}
+.gantt .axis{position:relative;height:20px;font-size:13px;color:var(--soft)}.gantt .axis span{position:absolute;transform:translateX(-50%)}.gantt .axis span:last-child{transform:translateX(-100%)}
+.draw{overflow-x:auto;margin:20px 0 24px}
+.diag,.timesvg{display:block;width:100%;height:auto}
+.diag text,.timesvg text{font:13px var(--sans);fill:var(--ink)}
+.diag .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.diag .lbl{fill:var(--soft)}
+
+/* 上一頁／下一頁 */
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:64px}
+.pn a{border:1px solid var(--rule);border-radius:8px;padding:12px 16px;text-decoration:none;font-weight:700;line-height:1.5}
+.pn a:hover{border-color:var(--ca)}.pn .next{grid-column:2;text-align:right}
+.pn small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+
+@media(min-width:600px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.diag,.timesvg{width:680px}}
+@media(max-width:600px){
+body{font-size:16px}h2{font-size:24px;margin-top:52px}.lead{font-size:17px}
+.widget{padding:16px 12px}.goal,.note,.warn,.box,.deep{padding:12px 14px}
+table{font-size:14.5px}.scroll table{min-width:560px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;font-weight:400;color:var(--soft)}
+.stack td:empty{display:none}
+}
+@media print{.side,.pn,.anc{display:none}.js .view:not(.show){display:block}.shell{display:block}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/\\lambda/g,'λ').replace(/\\delta/g,'δ').replace(/\\dot x/g,'ẋ').replace(/\\dot y/g,'ẏ').replace(/_\{(\w+)\}/g,'_$1').replace(/\$/g,'')}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div class="in">
-<h1>Modelling &amp; Simulation</h1>
-<p>Lecture 01–05、07 全覆蓋（第 6 講的 atomic DEVS（Discrete Event System Specification，離散事件系統規格）依第 7 講開頭的複習整理）。一句話主線：同一個系統可以在不同層級（L0–L4）描述；模型（model）和模擬器（simulator）是兩回事；依時間基準分成 DESS（Differential Equation System Specification，連續時間）、DTSS（Discrete Time System Specification，離散步長）、DEVS（事件驅動），最後用 coupled DEVS 把元件接成大系統。計算重點是 Jacobian 穩定性、Euler 迭代、$\dot x=kx^2$ 爆發時間、DTSS 手算、事件列表推進。標 <span class="ext">延伸</span> 的內容講義沒有明寫，是為了解題補充。<br>黃色的「白話備註」是給數學基礎較弱時看的：先用生活例子講懂，再回頭看公式。看不懂符號就先讀「符號入門」。</p>
-</div></header>
-<nav><div class="in">
-<a href="#map">課程地圖</a><a href="#basics">符號入門</a><a href="#ode">微分方程入門</a><a href="#ch1">Ch1 導論</a><a href="#ch2">Ch2 模型與模擬器</a><a href="#ch3">Ch3 DESS</a><a href="#ch4">Ch4 DTSS</a><a href="#ch5">Ch5 離散事件</a><a href="#ch7">Ch6–7 DEVS</a><a href="#proofs">證明集</a><a href="#compare">跨章對照</a><a href="#cheat">考前速記</a>
-</div></nav>
+<div class="shell"><aside class="side"><nav class="tabs" aria-label="章節">
+<a href="#map">課程地圖</a><div class="toc"><a href="#map-story">七講的主線</a><a href="#map-time">三種時間基準</a></div>
+<a href="#basics">符號入門</a><div class="toc"><a href="#basics-1">1. 集合與數字的種類</a><a href="#basics-2">2. 函數</a><a href="#basics-3">3. 下標與遞迴</a><a href="#basics-4">4. 導數：變化的速度</a><a href="#basics-5">5. $e$ 和 $\ln$</a><a href="#basics-6">6. 矩陣、行列式、特徵值</a><a href="#basics-7">7. 其他常見符號</a></div>
+<a href="#ode">微分方程入門</a><div class="toc"><a href="#ode-1">1. 微分方程在說什麼</a><a href="#ode-1-5">1.5 導數在圖上是什麼</a><a href="#ode-2">2. 最簡單的解法：Euler 法</a><a href="#ode-2-5">2.5 為什麼 Euler 有誤差、步長怎麼影響</a><a href="#ode-3">3. 怎麼確認一條曲線是不是解</a><a href="#ode-3-5">3.5 分離變數法</a><a href="#ode-3-6">3.6 吸菸室、浴缸這一型</a><a href="#ode-4">4. 本課會遇到的四種基本微分方程</a><a href="#ode-5">5. 不解方程也能知道結局</a><a href="#ode-5-5">5.5 方向場</a><a href="#ode-5-6">5.6 為什麼「導數的正負」決定穩定性</a><a href="#ode-6">6. 兩個變數：時間圖與相平面圖</a><a href="#ode-6-5">6.5 用零斜線（nullcline）讀相平面</a><a href="#ode-7">7. 兩個變數的平衡點（Jacobian）</a><a href="#ode-7-1">7.1 Jacobian 的定義與數學意義</a><a href="#ode-7-5">7.5 特徵值到底在說什麼</a><a href="#ode-8">8. 練習</a></div>
+<a href="#ch1">Ch1 導論</a><div class="toc"><a href="#ch1-1">1. 核心觀念</a><a href="#ch1-2">2. 五個例子</a><a href="#ch1-3">3. 五個系統知識層級</a><a href="#ch1-4">4. 可能考法</a></div>
+<a href="#ch2">Ch2 模型與模擬器</a><div class="toc"><a href="#ch2-1">1. Model vs Simulator</a><a href="#ch2-2">2. SIR 的兩種全域觀點</a><a href="#ch2-3">3. 體重模型的代謝率變體</a><a href="#ch2-4">4. 指數成長</a><a href="#ch2-5">5. 二次成長與有限時間爆發</a><a href="#ch2-6">6. ODE 系統的平衡與穩定性</a><a href="#ch2-7">7. 可能考法</a></div>
+<a href="#ch3">Ch3 DESS</a><div class="toc"><a href="#ch3-1">1. DESS 形式化</a><a href="#ch3-2">2. 真實例子的 $X,U,Y$</a><a href="#ch3-3">3. 吸菸室：一階線性 ODE</a><a href="#ch3-4">4. Lotka–Volterra 守恆量</a><a href="#ch3-5">5. Van der Pol 極限環</a><a href="#ch3-6">6. 混沌：Lorenz 系統</a><a href="#ch3-7">7. 耦合系統：兩個 CSTR 槽</a><a href="#ch3-8">8. 可能考法</a></div>
+<a href="#ch4">Ch4 DTSS</a><div class="toc"><a href="#ch4-1">1. DTSS 形式化</a><a href="#ch4-2">2. Delay system</a><a href="#ch4-3">3. 體重模型（含飢餓天數）</a><a href="#ch4-4">4. 定速巡航 Cruise control</a><a href="#ch4-5">5. 蛛網模型 Cobweb</a><a href="#ch4-6">6. 細胞自動機 Cellular Automata</a><a href="#ch4-7">7. CA 的限制 → 為何需要 DEVS</a><a href="#ch4-8">8. 可能考法</a></div>
+<a href="#ch5">Ch5 離散事件</a><div class="toc"><a href="#ch5-1">1. Time-driven vs Event-driven</a><a href="#ch5-2">2. Fitness-based Game of Life</a><a href="#ch5-3">3. 事件模擬主迴圈</a><a href="#ch5-4">4. 機場報到櫃台</a><a href="#ch5-5">5. 何時 event-driven 沒幫助</a><a href="#ch5-6">6. Model vs Simulator（再談）與 DEVS 預告</a><a href="#ch5-7">7. 可能考法</a></div>
+<a href="#ch7">Ch6–7 DEVS</a><div class="toc"><a href="#ch7-1">1. Atomic DEVS</a><a href="#ch7-2">2. 時間軸上怎麼運作</a><a href="#ch7-3">3. 三個極簡例子：各少了一塊</a><a href="#ch7-4">4. 計程車排隊</a><a href="#ch7-5">5. Coupled DEVS</a><a href="#ch7-6">6. 跟著事件走一遍</a><a href="#ch7-7">7. 練習</a><a href="#ch7-8">8. 可能考法</a></div>
+<a href="#proofs">證明集</a><div class="toc"><a href="#proofs-1">P1. $\dot x=kx^2$ 的解與爆發時間</a><a href="#proofs-2">P2. Forward Euler 對 $\dot x=kx^2$ 不會有限步爆發</a><a href="#proofs-3">P3. Backward Euler 的失效條件</a><a href="#proofs-4">P4. Forward Euler 對 $\dot x=kx$ 的通解</a><a href="#proofs-5">P5. Lotka–Volterra 守恆量</a><a href="#proofs-6">P6. 殺蟲劑使害蟲平衡上升</a><a href="#proofs-7">P7. Logistic LV 內部平衡永遠漸近穩定</a><a href="#proofs-8">P8. Van der Pol 的 Lyapunov 函數</a><a href="#proofs-9">P9. 吸菸室積分因子解</a><a href="#proofs-10">P10. 蛛網模型的解與收斂條件</a><a href="#proofs-11">P11. Lyapunov 指數與誤差加倍時間</a><a href="#proofs-12">P12. 事件候選集合 $C_{t+1}=E_t\cup N(E_t)$</a><a href="#proofs-13">P13. CSTR 總質量平衡</a></div>
+<a href="#compare">跨章對照</a><div class="toc"><a href="#compare-1">三種形式化</a><a href="#compare-2">模型 vs 模擬器</a><a href="#compare-3">常見觀念對照</a></div>
+<a href="#cheat">考前速記</a><div class="toc"><a href="#cheat-def">定義</a><a href="#cheat-formula">公式</a><a href="#cheat-trap">陷阱</a></div>
+</nav></aside>
 <main>
 
-<section id="map">
-<h2><small>先看全貌</small>課程地圖：七講其實在講同一個故事</h2>
+<section class="view" id="map">
+<header class="hero">
+<h1>Modelling &amp; Simulation</h1>
+<p class="lead">Lecture 01–05、07 全覆蓋（第 6 講的 atomic DEVS（Discrete Event System Specification，離散事件系統規格）依第 7 講開頭的複習整理）。一句話主線：同一個系統可以在不同層級（L0–L4）描述；模型（model）和模擬器（simulator）是兩回事；依時間基準分成 DESS（Differential Equation System Specification，連續時間）、DTSS（Discrete Time System Specification，離散步長）、DEVS（事件驅動），最後用 coupled DEVS 把元件接成大系統。計算重點是 Jacobian 穩定性、Euler 迭代、$\dot x=kx^2$ 爆發時間、DTSS 手算、事件列表推進。標 <span class="ext">延伸</span> 的內容講義沒有明寫，是為了解題補充。</p>
+<p>黃色的「白話備註」是給數學基礎較弱時看的：先用生活例子講懂，再回頭看公式。看不懂符號就先讀「符號入門」。</p>
+</header>
+<p class="course">先看全貌</p>
+<h2 id="map-story">課程地圖：七講其實在講同一個故事<a class="anc" href="#map-story" aria-label="這一節的連結">#</a></h2>
 <p>這門課的主角只有一個問題：<b>「一個會隨時間變化的系統，要怎麼用數學描述它，再交給電腦算出未來？」</b>七講是一步一步把這個問題拆開來回答。先記住這條主線，讀每一章時就知道它在補哪一塊拼圖。</p>
-<div class="road">
-<div><small>L1</small><b>怎麼描述系統</b>先學詞彙：狀態、輸入、輸出，以及從「只有資料」到「拆成零件」的五個知識層級。</div>
-<div><small>L2</small><b>模型 ≠ 模擬器</b>寫下規則（模型）和讓電腦跑規則（模擬器）是兩件事，後者可能算錯定性行為。</div>
-<div><small>L3</small><b>DESS：連續時間</b><i>Differential Equation System Specification</i>時間像水一樣流動，用微分方程 $\dot x=F(x,u)$ 描述。</div>
-<div><small>L4</small><b>DTSS：一步一步</b><i>Discrete Time System Specification</i>時間一格一格跳，用 $x_{t+1}=\delta(x_t,u_t)$ 描述。細胞自動機是代表。</div>
-<div><small>L5</small><b>事件驅動</b>大部分時候什麼都沒發生，那就只在「有事」的時刻算。</div>
-<div><small>L6</small><b>Atomic DEVS</b><i>Discrete Event System Specification</i>把 L5 的想法寫成正式的七元組：$\delta_{int},\delta_{ext},\lambda,ta$。</div>
-<div><small>L7</small><b>Coupled DEVS</b>把很多 atomic 模型用「接線」組成大系統：EIC（External Input Coupling）、IC（Internal Coupling）、EOC（External Output Coupling）。</div>
-</div>
+<nav class="line" aria-label="課程主線"><ol>
+<li><b><a href="#ch1">L1 怎麼描述系統</a></b><span>先學詞彙：狀態、輸入、輸出，以及從「只有資料」到「拆成零件」的五個知識層級。</span></li>
+<li><b><a href="#ch2">L2 模型 ≠ 模擬器</a></b><span>寫下規則（模型）和讓電腦跑規則（模擬器）是兩件事，後者可能算錯定性行為。</span></li>
+<li><b><a href="#ch3">L3 DESS：連續時間</a></b><i>Differential Equation System Specification</i><span>時間像水一樣流動，用微分方程 $\dot x=F(x,u)$ 描述。</span></li>
+<li><b><a href="#ch4">L4 DTSS：一步一步</a></b><i>Discrete Time System Specification</i><span>時間一格一格跳，用 $x_{t+1}=\delta(x_t,u_t)$ 描述。細胞自動機是代表。</span></li>
+<li><b><a href="#ch5">L5 事件驅動</a></b><span>大部分時候什麼都沒發生，那就只在「有事」的時刻算。</span></li>
+<li><b><a href="#ch7-1">L6 Atomic DEVS</a></b><i>Discrete Event System Specification</i><span>把 L5 的想法寫成正式的七元組：$\delta_{int},\delta_{ext},\lambda,ta$。</span></li>
+<li><b><a href="#ch7-5">L7 Coupled DEVS</a></b><span>把很多 atomic 模型用「接線」組成大系統：EIC（External Input Coupling）、IC（Internal Coupling）、EOC（External Output Coupling）。</span></li>
+</ol></nav>
+<h2 id="map-time">三種時間基準<a class="anc" href="#map-time" aria-label="這一節的連結">#</a></h2>
 <p>三種形式化（DESS、DTSS、DEVS）最大的差別在<b>時間怎麼前進</b>：</p>
-<svg class="timesvg" viewBox="0 0 720 190" role="img" aria-label="三種時間基準示意：連續、等距步、不規則事件">
+<div class="draw" tabindex="0"><svg class="timesvg" viewBox="0 0 720 190" role="img" aria-label="三種時間基準示意：連續、等距步、不規則事件">
 <text x="0" y="34">DESS 連續</text><path d="M120 40 C200 10,260 60,330 30 S470 10,540 45 S650 30,700 20" style="fill:none;stroke:var(--ca);stroke-width:2.5"/>
 <text x="0" y="100">DTSS 固定步</text><g style="fill:var(--ca)"><circle cx="130" cy="95" r="5"/><circle cx="200" cy="85" r="5"/><circle cx="270" cy="100" r="5"/><circle cx="340" cy="90" r="5"/><circle cx="410" cy="80" r="5"/><circle cx="480" cy="92" r="5"/><circle cx="550" cy="86" r="5"/><circle cx="620" cy="96" r="5"/><circle cx="690" cy="90" r="5"/></g>
 <text x="0" y="160">DEVS 事件</text><path d="M120 165 H210 V150 H245 V158 H470 V142 H500 V150 H700" style="fill:none;stroke:var(--cb);stroke-width:2.5"/><g style="fill:var(--cb)"><circle cx="210" cy="150" r="4.5"/><circle cx="245" cy="158" r="4.5"/><circle cx="470" cy="142" r="4.5"/><circle cx="500" cy="150" r="4.5"/></g>
 <line x1="120" y1="180" x2="700" y2="180" style="stroke:var(--soft)"/><text x="700" y="176" text-anchor="end" style="fill:var(--soft)">時間 →</text>
-</svg>
+</svg></div>
 <p class="flow">DESS 的狀態每一瞬間都在變；DTSS 只在整數時刻更新，中間不存在；DEVS 的狀態大部分時間保持不變，只在事件發生的那一刻跳一下，而事件之間的間隔可長可短。這張圖幾乎可以回答所有「三者差在哪」的選擇題。</p>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="next" href="#basics"><small>下一頁</small>符號入門</a></nav>
 </section>
 
-<section id="basics">
-<h2><small>從零開始</small>符號入門：看懂講義需要的數學</h2>
+<section class="view" id="basics">
+<header class="chap">
+<p class="course">從零開始</p>
+<h1>符號入門：看懂講義需要的數學</h1>
+</header>
 <div class="goal">這一節只講「看到這個符號代表什麼」。每個都附一個最小例子。考試不會直接考這些，但不懂就看不懂題目。</div>
-<h3>1. 集合與數字的種類</h3>
+<h2 id="basics-1">1. 集合與數字的種類<a class="anc" href="#basics-1" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li><b>集合（set）</b>：一袋東西。$\{0,1\}$ 就是「只有 0 和 1 兩種可能」。</li>
 <li>$\in$ 讀作「屬於」：$x\in\{0,1\}$ 表示 $x$ 只能是 0 或 1。</li>
@@ -113,16 +214,16 @@ p.flow{border-left:3px solid var(--rule);padding-left:14px}
 <li>$X\times U$：從 $X$ 拿一個、從 $U$ 拿一個，配成一對 $(x,u)$。例：$\{0,1\}\times\{0,1\}=\{(0,0),(0,1),(1,0),(1,1)\}$。</li>
 <li>$X\subseteq\mathbb R^n$：$X$ 是 $\mathbb R^n$ 的一部分（子集合）。</li>
 </ul>
-<h3>2. 函數（function）</h3>
+<h2 id="basics-2">2. 函數（function）<a class="anc" href="#basics-2" aria-label="這一節的連結">#</a></h2>
 <p>函數是一台機器：丟進去一個東西，吐出<b>唯一</b>一個結果。$f(x)=2x$：丟 3 進去吐出 6。</p>
 <p>$\delta:X\times U\to X$ 讀作「$\delta$ 吃一對 $(x,u)$，吐出一個 $X$ 裡的東西」。箭頭左邊是「吃什麼」，右邊是「吐什麼」。$\delta,\lambda,F$ 都只是函數的名字（希臘字母 delta、lambda），沒有特別意義。</p>
-<h3>3. 下標與遞迴（離散時間）</h3>
+<h2 id="basics-3">3. 下標與遞迴（離散時間）<a class="anc" href="#basics-3" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li>$x_t$ 讀作「第 $t$ 步的 $x$」。$x_0$ 是起點，$x_{t+1}$ 是下一步。</li>
 <li><b>遞迴式（recurrence）</b>：用這一步算下一步。存錢例子：$x_{t+1}=x_t+10$，$x_0=100$ → $x_1=110$，$x_2=120$，$x_3=130$。</li>
 <li>考試手算 DTSS 就是這樣：<b>一格一格往下填表</b>，每次只用上一列的數字。</li>
 </ul>
-<h3>4. 導數（derivative）：變化的速度</h3>
+<h2 id="basics-4">4. 導數（derivative）：變化的速度<a class="anc" href="#basics-4" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li>$\dfrac{dx}{dt}$ 或 $\dot x$（x 上面一點）讀作「$x$ 隨時間變化的速度」。例：$x$ 是車的位置，$\dot x$ 就是車速。</li>
 <li>$\dot x=5$：每單位時間增加 5。$\dot x=-2$：每單位時間減少 2。$\dot x=0$：不動。</li>
@@ -131,12 +232,12 @@ p.flow{border-left:3px solid var(--rule);padding-left:14px}
 <li><b>偏導數</b> $\dfrac{\partial F}{\partial x}$：函數有好幾個變數時，只對 $x$ 求導，其他變數當成常數。例：$F=rx-axy$，$\frac{\partial F}{\partial x}=r-ay$，$\frac{\partial F}{\partial y}=-ax$。</li>
 <li>積分 $\int$ 是導數的反向操作：$\int\frac{1}{x^2}dx=-\frac1x$。</li>
 </ul>
-<h3>5. $e$ 和 $\ln$</h3>
+<h2 id="basics-5">5. $e$ 和 $\ln$<a class="anc" href="#basics-5" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li>$e\approx2.718$。$e^{kt}$：$k>0$ 時越來越大（成長），$k&lt;0$ 時越來越小（衰減）。</li>
 <li>$\ln$ 是 $e$ 的反向：$e^a=b\iff a=\ln b$。要記：$\ln2\approx0.693$，$\ln1=0$。</li>
 </ul>
-<h3>6. 矩陣、行列式、特徵值（只需要 2×2）</h3><p class="mine">這裡只教怎麼算；特徵值和 Jacobian 的數學意義在「微分方程入門」7.1 節。</p>
+<h2 id="basics-6">6. 矩陣、行列式、特徵值（只需要 2×2）<a class="anc" href="#basics-6" aria-label="這一節的連結">#</a></h2><p class="mine">這裡只教怎麼算；特徵值和 Jacobian 的數學意義在「微分方程入門」7.1 節。</p>
 <p>矩陣是一張數字表。對 $J=\begin{pmatrix}a&b\\c&d\end{pmatrix}$：</p>
 <ul>
 <li><b>trace（跡）</b> $\operatorname{tr}J=a+d$（左上加右下）。</li>
@@ -147,7 +248,7 @@ p.flow{border-left:3px solid var(--rule);padding-left:14px}
 <ul>
 <li>根號裡是負數時，解是<b>複數</b>：$i=\sqrt{-1}$。例 $\sqrt{-4}=2i$。複數 $-0.1+0.5i$ 的<b>實部（real part）</b>是 $-0.1$，判斷穩定只看實部的正負。</li>
 </ul>
-<h3>7. 其他常見符號</h3>
+<h2 id="basics-7">7. 其他常見符號<a class="anc" href="#basics-7" aria-label="這一節的連結">#</a></h2>
 <table class="stack"><thead><tr><th>符號</th><th>意思</th><th>例子</th></tr></thead><tbody>
 <tr><td>$\Rightarrow$</td><td>所以、推得</td><td>$2x=6\Rightarrow x=3$</td></tr>
 <tr><td>$\iff$</td><td>兩邊等價</td><td>$x^2=4\iff x=\pm2$</td></tr>
@@ -159,13 +260,17 @@ p.flow{border-left:3px solid var(--rule);padding-left:14px}
 <tr><td>$\Delta t$</td><td>一小段時間</td><td>$\Delta t=0.1$ 秒</td></tr>
 <tr><td>$\square$</td><td>證明結束</td><td></td></tr>
 </tbody></table>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#map"><small>上一頁</small>課程地圖</a><a class="next" href="#ode"><small>下一頁</small>微分方程入門</a></nav>
 </section>
 
-<section id="ode">
-<h2><small>從零開始 2</small>微分方程入門：先看懂再算</h2>
+<section class="view" id="ode">
+<header class="chap">
+<p class="course">從零開始 2</p>
+<h1>微分方程入門：先看懂再算</h1>
+</header>
 <div class="goal">這一節假設你完全沒學過微分方程。讀完你要會：(1) 看懂 $\dot x=\dots$ 在說什麼；(2) 用 Euler 法一步一步手算；(3) 不解方程也能找平衡點、判斷穩不穩定；(4) 看懂「時間圖」和「相平面圖」。後面 Ch2、Ch3 的計算全部建立在這裡。</div>
 
-<h3>1. 微分方程在說什麼：給你「速度規則」，要你找「位置」</h3>
+<h2 id="ode-1">1. 微分方程在說什麼：給你「速度規則」，要你找「位置」<a class="anc" href="#ode-1" aria-label="這一節的連結">#</a></h2>
 <p>國中學過：位置 = 起點 + 速度 × 時間。如果你每秒走 2 公尺、從 0 出發，$t$ 秒後在 $x(t)=2t$。寫成微分方程就是：</p>
 $$\dot x=2,\qquad x(0)=0\qquad\Longrightarrow\qquad x(t)=2t$$
 <p>$\dot x=2$ 是規則（速度永遠是 2），$x(0)=0$ 是起點（叫<b>初始條件 initial condition</b>），$x(t)=2t$ 是答案（叫<b>解 solution</b>）。微分方程的「解」不是一個數字，而是<b>一整條隨時間變化的曲線</b>。</p>
@@ -173,32 +278,32 @@ $$\dot x=2,\qquad x(0)=0\qquad\Longrightarrow\qquad x(t)=2t$$
 $$\dot x=0.5x\qquad(\text{速度}=0.5\times\text{目前數量})$$
 <div class="note"><b>白話備註</b> 這句話的意思：如果現在有 10 隻，此刻每單位時間增加 $0.5\times10=5$ 隻；長到 20 隻時，速度變成 10 隻。速度一直在變，所以不能只用「速度 × 時間」算，這就是微分方程難的地方。</div>
 
-<h3>1.5 導數在圖上是什麼：切線的斜率</h3>
+<h2 id="ode-1-5">1.5 導數在圖上是什麼：切線的斜率<a class="anc" href="#ode-1-5" aria-label="這一節的連結">#</a></h2>
 <p>把 $x(t)$ 畫成曲線，某一點的導數 $\dot x$ 就是那一點<b>切線的斜率</b>：往右走 1 單位，切線往上升多少。斜率大 → 曲線陡、變化快；斜率 0 → 那一刻不動；斜率負 → 正在下降。</p>
 <p>這帶出整個數值模擬的核心近似：在很短的時間 $\Delta t$ 內，曲線和切線差不多，所以</p>
 $$\Delta x\approx\dot x\cdot\Delta t\qquad(\text{變化量}\approx\text{速度}\times\text{時間})$$
 <p>這只是國中的「距離 = 速度 × 時間」，差別在速度一直在變，所以只能在很短的時間內這樣近似。下面的互動圖讓你拖動時間點，看切線怎麼變。</p>
-<div class="widget"><b>互動：拖動看切線</b><label class="rng"><span>時間 $t_0$</span><input type="range" id="w-tan" min="0" max="4" step="0.1" value="2"><output id="w-tan-o">2</output></label><figure class="fig"><svg id="c-tan" data-h="240" role="img" aria-label="曲線是 x=e^0.5t（也就是  x=0.5x 的解），紅線是 t_0 處的切線。越往右曲線越陡，因為 x 越大速度 0.5x 越大。"></svg><figcaption>曲線是 $x=e^{0.5t}$（也就是 $\dot x=0.5x$ 的解），紅線是 $t_0$ 處的切線。越往右曲線越陡，因為 $x$ 越大速度 $0.5x$ 越大。</figcaption></figure><div class="readout" id="r-tan"></div></div>
-<h3>2. 最簡單的解法：Euler 法（一小步一小步走）</h3>
+<div class="widget"><b>互動：拖動看切線</b><label class="rng"><span>時間 $t_0$</span><input type="range" id="w-tan" min="0" max="4" step="0.1" value="2"><output id="w-tan-o">2</output></label><figure class="fig"><svg id="c-tan" data-h="240" role="img" aria-label="曲線是 x=e^0.5t（也就是 ẋ=0.5x 的解），紅線是 t_0 處的切線。越往右曲線越陡，因為 x 越大速度 0.5x 越大。"></svg><figcaption>曲線是 $x=e^{0.5t}$（也就是 $\dot x=0.5x$ 的解），紅線是 $t_0$ 處的切線。越往右曲線越陡，因為 $x$ 越大速度 $0.5x$ 越大。</figcaption></figure><div class="readout" aria-live="polite" id="r-tan"></div></div>
+<h2 id="ode-2">2. 最簡單的解法：Euler 法（一小步一小步走）<a class="anc" href="#ode-2" aria-label="這一節的連結">#</a></h2>
 <p>不會解沒關係，用「現在的速度」走一小步 $h$，到了新位置再重新算速度，再走一步：</p>
 $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Longleftrightarrow\qquad x_{n+1}=x_n+h\,f(x_n)$$
 <div class="box"><b>手算</b>：$\dot x=0.5x$，$x(0)=1$，步長 $h=1$。
-<div class="scroll"><table><thead><tr><th>步</th><th>時間</th><th>現在 $x_n$</th><th>速度 $0.5x_n$</th><th>下一個 $x_{n+1}=x_n+1\times\text{速度}$</th><th>真解 $e^{0.5t}$</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><thead><tr><th>步</th><th>時間</th><th>現在 $x_n$</th><th>速度 $0.5x_n$</th><th>下一個 $x_{n+1}=x_n+1\times\text{速度}$</th><th>真解 $e^{0.5t}$</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>1</td><td>0.5</td><td>1.5</td><td>1</td></tr>
 <tr><td>1</td><td>1</td><td>1.5</td><td>0.75</td><td>2.25</td><td>1.649</td></tr>
 <tr><td>2</td><td>2</td><td>2.25</td><td>1.125</td><td>3.375</td><td>2.718</td></tr>
 <tr><td>3</td><td>3</td><td>3.375</td><td>1.6875</td><td>5.0625</td><td>4.482</td></tr>
 </tbody></table></div>
 步長改成 $h=0.5$：每步乘 $1.25$，$t=1$ 時 $1.25^2=1.5625$，比 $h=1$ 的 $1.5$ 更接近真解 $1.649$。<b>步長越小越準，但要算更多步。</b></div>
-<figure class="fig"><svg id="c-euler" data-h="260" role="img" aria-label="圖 1　 x=0.5x：灰色虛線是真解，點是 Euler 法。步長越小，點越貼近真解；兩種步長都低估。滑過圖可看數值。"></svg><figcaption>圖 1　$\dot x=0.5x$：灰色虛線是真解，點是 Euler 法。步長越小，點越貼近真解；兩種步長都低估。滑過圖可看數值。</figcaption></figure>
-<h3>2.5 為什麼 Euler 有誤差、步長怎麼影響</h3>
+<figure class="fig"><svg id="c-euler" data-h="260" role="img" aria-label="圖 1　ẋ=0.5x：灰色虛線是真解，點是 Euler 法。步長越小，點越貼近真解；兩種步長都低估。滑過圖可看數值。"></svg><figcaption>圖 1　$\dot x=0.5x$：灰色虛線是真解，點是 Euler 法。步長越小，點越貼近真解；兩種步長都低估。滑過圖可看數值。</figcaption></figure>
+<h2 id="ode-2-5">2.5 為什麼 Euler 有誤差、步長怎麼影響<a class="anc" href="#ode-2-5" aria-label="這一節的連結">#</a></h2>
 <p>Euler 每一步都假設「這一整步速度都不變」，用的是起點的切線。但 $e^{0.5t}$ 這條曲線往上彎，切線永遠在曲線下面，所以每一步都<b>少算一點</b>，誤差還會一步一步累積。步長 $h$ 越小，每一步內曲線彎得越少，切線越貼近曲線，誤差就越小。代價是要算更多步：$h$ 減半，步數加倍。</p>
-<div class="deep"><b>Euler 法的數學來源：泰勒展開</b><p>把 $x(t+h)$ 在 $t$ 附近展開：$x(t+h)=x(t)+h\,\dot x(t)+\frac{h^2}{2}\ddot x(t)+\cdots$。Euler 只保留前兩項，$x_{n+1}=x_n+hf(x_n)$，丟掉的是 $\frac{h^2}{2}\ddot x$ 以後的部分，所以<b>每一步</b>的誤差約與 $h^2$ 成正比（局部誤差）。走到固定時間 $T$ 需要 $T/h$ 步，誤差累積成約 $\frac Th\times h^2=Th$，<b>總誤差</b>與 $h$ 成正比（全域誤差）。這就是「一階方法」的意思。誤差的正負由 $\ddot x$ 決定：$\ddot x>0$（曲線往上彎）時 Euler 低估。</p></div><div class="widget"><b>互動：改步長看誤差</b><label class="rng"><span>步長 $h$</span><input type="range" id="w-eh" min="0.1" max="1" step="0.1" value="1"><output id="w-eh-o">1</output></label><figure class="fig"><svg id="c-eh" data-h="240" role="img" aria-label="灰色虛線是真解 e^0.5t，藍點是 Euler。拉小 h，點會貼近曲線。"></svg><figcaption>灰色虛線是真解 $e^{0.5t}$，藍點是 Euler。拉小 $h$，點會貼近曲線。</figcaption></figure><div class="readout" id="r-eh"></div></div>
+<div class="deep"><b>Euler 法的數學來源：泰勒展開</b><p>把 $x(t+h)$ 在 $t$ 附近展開：$x(t+h)=x(t)+h\,\dot x(t)+\frac{h^2}{2}\ddot x(t)+\cdots$。Euler 只保留前兩項，$x_{n+1}=x_n+hf(x_n)$，丟掉的是 $\frac{h^2}{2}\ddot x$ 以後的部分，所以<b>每一步</b>的誤差約與 $h^2$ 成正比（局部誤差）。走到固定時間 $T$ 需要 $T/h$ 步，誤差累積成約 $\frac Th\times h^2=Th$，<b>總誤差</b>與 $h$ 成正比（全域誤差）。這就是「一階方法」的意思。誤差的正負由 $\ddot x$ 決定：$\ddot x>0$（曲線往上彎）時 Euler 低估。</p></div><div class="widget"><b>互動：改步長看誤差</b><label class="rng"><span>步長 $h$</span><input type="range" id="w-eh" min="0.1" max="1" step="0.1" value="1"><output id="w-eh-o">1</output></label><figure class="fig"><svg id="c-eh" data-h="240" role="img" aria-label="灰色虛線是真解 e^0.5t，藍點是 Euler。拉小 h，點會貼近曲線。"></svg><figcaption>灰色虛線是真解 $e^{0.5t}$，藍點是 Euler。拉小 $h$，點會貼近曲線。</figcaption></figure><div class="readout" aria-live="polite" id="r-eh"></div></div>
 <p class="flow">讀數裡你會看到：$h$ 減半，$t=4$ 時的誤差大約也減半。這叫 Euler 法是<b>一階方法（first-order）</b>：誤差和 $h$ 成正比 <span class="ext">延伸</span>。作業裡的 ODE solver（例如 RK4，fourth-order Runge–Kutta，四階 Runge–Kutta 法）是更高階的方法，同樣的 $h$ 誤差小得多。</p>
-<h3>3. 怎麼確認一條曲線是不是解：代回去檢查</h3>
+<h2 id="ode-3">3. 怎麼確認一條曲線是不是解：代回去檢查<a class="anc" href="#ode-3" aria-label="這一節的連結">#</a></h2>
 <p>說 $x(t)=e^{0.5t}$ 是 $\dot x=0.5x$ 的解，檢查方法：左邊求導 $\dot x=0.5e^{0.5t}$，右邊 $0.5x=0.5e^{0.5t}$，兩邊相等 ✓；而且 $x(0)=e^0=1$ ✓。<b>考證明題時「驗證解」就是這樣寫。</b></p>
 
-<h3>3.5 第一次真的解微分方程：分離變數法</h3>
+<h2 id="ode-3-5">3.5 第一次真的解微分方程：分離變數法<a class="anc" href="#ode-3-5" aria-label="這一節的連結">#</a></h2>
 <p>以 $\dot x=kx$ 為例，一步一步來，每步都說為什麼：</p>
 <ol class="steps">
 <li><b>把 $\dot x$ 寫成 $\frac{dx}{dt}$</b>：$\frac{dx}{dt}=kx$。</li>
@@ -209,7 +314,7 @@ $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Lon
 </ol>
 <p>Ch2 的 $\dot x=kx^2$ 是同一套步驟，只是第 3 步變成 $\int\frac{1}{x^2}dx=-\frac1x$。這個方法只適用於右邊能拆成「只含 $x$ 的部分 × 只含 $t$ 的部分」的方程。</p>
 
-<h3>3.6 吸菸室、浴缸這一型：$\dot x=u-cx$（$u,c$ 是常數）</h3>
+<h2 id="ode-3-6">3.6 吸菸室、浴缸這一型：$\dot x=u-cx$（$u,c$ 是常數）<a class="anc" href="#ode-3-6" aria-label="這一節的連結">#</a></h2>
 <p>講義用積分因子解。這裡給初學者更好懂的做法：<b>先找穩態，再看「離穩態的距離」怎麼變</b>。</p>
 <ol class="steps">
 <li><b>穩態</b>：令 $\dot x=0$：$u-cx^*=0\Rightarrow x^*=\frac uc$。水位停在「流入 = 流出」的地方。</li>
@@ -218,7 +323,7 @@ $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Lon
 <li>換回 $x$：$x(t)=x^*+(x_0-x^*)e^{-ct}=\frac uc+\left(x_0-\frac uc\right)e^{-ct}$。和講義積分因子的結果一樣。</li>
 </ol>
 <p>$\tau=\frac1c$ 叫<b>時間常數（time constant）</b> <span class="ext">延伸</span>：每過 $\tau$，距離剩下 $e^{-1}\approx37\%$，也就是走完約 63%；過 $3\tau$ 走完約 95%。吸菸室的 $c=\frac kV$，所以通風越強或房間越小，$\tau$ 越短，煙散得越快。</p>
-<figure class="fig"><svg id="c-tau" data-h="240" role="img" aria-label=" x=3-0.5x，x_0=0：穩態 6，時間常數 =2。虛線標出 、2、3 時分別到達 63%、86%、95%。"></svg><figcaption>$\dot x=3-0.5x$，$x_0=0$：穩態 6，時間常數 $\tau=2$。虛線標出 $\tau$、$2\tau$、$3\tau$ 時分別到達 63%、86%、95%。</figcaption></figure><h3>4. 本課會遇到的四種基本微分方程</h3>
+<figure class="fig"><svg id="c-tau" data-h="240" role="img" aria-label="ẋ=3-0.5x，x_0=0：穩態 6，時間常數 τ=2。虛線標出 τ、2τ、3τ 時分別到達 63%、86%、95%。"></svg><figcaption>$\dot x=3-0.5x$，$x_0=0$：穩態 6，時間常數 $\tau=2$。虛線標出 $\tau$、$2\tau$、$3\tau$ 時分別到達 63%、86%、95%。</figcaption></figure><h2 id="ode-4">4. 本課會遇到的四種基本微分方程<a class="anc" href="#ode-4" aria-label="這一節的連結">#</a></h2>
 <table class="stack"><thead><tr><th>方程</th><th>白話</th><th>解</th><th>長相</th></tr></thead><tbody>
 <tr><td>$\dot x=c$</td><td>速度固定</td><td>$x=x_0+ct$</td><td>直線</td></tr>
 <tr><td>$\dot x=kx$</td><td>越多長越快（$k&lt;0$ 時越多減越快）</td><td>$x=x_0e^{kt}$</td><td>指數成長／衰減</td></tr>
@@ -227,12 +332,12 @@ $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Lon
 </tbody></table>
 <div class="grid4">
 <div><h4>速度固定 $\dot x=2$</h4><figure class="fig"><svg id="m1" data-h="170" role="img" aria-label="直線，每單位時間 +2"></svg><figcaption>直線，每單位時間 +2</figcaption></figure></div>
-<div><h4>指數 $\dot x=\pm0.5x$</h4><figure class="fig"><svg id="m2" data-h="170" role="img" aria-label="k>0 成長、k&lt;0 衰減到 0"></svg><figcaption>$k>0$ 成長、$k&lt;0$ 衰減到 0</figcaption></figure></div>
-<div><h4>趨近穩態 $\dot x=3-0.5x$</h4><figure class="fig"><svg id="m3" data-h="170" role="img" aria-label="從上或從下出發都趨近 30.5=6"></svg><figcaption>從上或從下出發都趨近 $\frac{3}{0.5}=6$</figcaption></figure></div>
-<div><h4>爆發 $\dot x=0.1x^2$</h4><figure class="fig"><svg id="m4" data-h="170" role="img" aria-label="x_0=1，在 t^*=10 衝到無限大"></svg><figcaption>$x_0=1$，在 $t^*=10$ 衝到無限大</figcaption></figure></div>
+<div><h4>指數 $\dot x=\pm0.5x$</h4><figure class="fig"><svg id="m2" data-h="170" role="img" aria-label="k大於 0 成長、k小於 0 衰減到 0"></svg><figcaption>$k>0$ 成長、$k&lt;0$ 衰減到 0</figcaption></figure></div>
+<div><h4>趨近穩態 $\dot x=3-0.5x$</h4><figure class="fig"><svg id="m3" data-h="170" role="img" aria-label="從上或從下出發都趨近 3/0.5=6"></svg><figcaption>從上或從下出發都趨近 $\frac{3}{0.5}=6$</figcaption></figure></div>
+<div><h4>爆發 $\dot x=0.1x^2$</h4><figure class="fig"><svg id="m4" data-h="170" role="img" aria-label="x_0=1，在 t*=10 衝到無限大"></svg><figcaption>$x_0=1$，在 $t^*=10$ 衝到無限大</figcaption></figure></div>
 </div>
 
-<h3>5. 不解方程也能知道結局：平衡點與穩定性（一維）</h3>
+<h2 id="ode-5">5. 不解方程也能知道結局：平衡點與穩定性（一維）<a class="anc" href="#ode-5" aria-label="這一節的連結">#</a></h2>
 <p><b>平衡點（equilibrium）</b>：速度等於 0 的地方，放在那裡就永遠不動。做法：<b>令右邊 = 0，解方程</b>。</p>
 <div class="box"><b>例</b>：$\dot x=x(1-x)$（族群有上限 1 的成長）。
 <ol class="steps">
@@ -243,10 +348,10 @@ $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Lon
 </ol></div>
 <figure class="fig"><svg id="c-logi1" data-h="260" role="img" aria-label="圖 2　速度 f(x)=x(1-x) 對 x 的圖。曲線在 0 上方 → 往右走；在 0 下方 → 往左走。穿過 0 的點就是平衡點。"></svg><figcaption>圖 2　速度 $f(x)=x(1-x)$ 對 $x$ 的圖。曲線在 0 上方 → 往右走；在 0 下方 → 往左走。穿過 0 的點就是平衡點。</figcaption></figure><figure class="fig"><svg id="c-logi2" data-h="260" role="img" aria-label="圖 3　同一條方程，從四個不同起點出發的 x(t)。不管從 1 的上方還是下方出發，都被吸到 1（穩定）；離開 0 附近（不穩定）。"></svg><figcaption>圖 3　同一條方程，從四個不同起點出發的 $x(t)$。不管從 1 的上方還是下方出發，都被吸到 1（穩定）；離開 0 附近（不穩定）。</figcaption></figure>
 
-<h3>5.5 方向場：把「速度規則」畫出來</h3>
+<h2 id="ode-5-5">5.5 方向場：把「速度規則」畫出來<a class="anc" href="#ode-5-5" aria-label="這一節的連結">#</a></h2>
 <p>微分方程在 $(t,x)$ 平面上每一點都規定了一個斜率。把每一點的斜率畫成一小段箭頭，就是<b>方向場（direction field / slope field）</b>。解曲線就是「順著箭頭走」的線，不同起點走出不同的線，但永遠不會互相交叉（同一點只有一個方向）。</p>
-<figure class="fig"><svg id="c-field" data-h="280" role="img" aria-label=" x=x(1-x) 的方向場。灰色小箭頭是每一點的方向，藍線是幾條解。x=1 附近箭頭都指向它（穩定），x=0 附近箭頭離開它（不穩定）。"></svg><figcaption>$\dot x=x(1-x)$ 的方向場。灰色小箭頭是每一點的方向，藍線是幾條解。$x=1$ 附近箭頭都指向它（穩定），$x=0$ 附近箭頭離開它（不穩定）。</figcaption></figure>
-<h3>5.6 為什麼「導數的正負」決定穩定性：線性化</h3>
+<figure class="fig"><svg id="c-field" data-h="280" role="img" aria-label="ẋ=x(1-x) 的方向場。灰色小箭頭是每一點的方向，藍線是幾條解。x=1 附近箭頭都指向它（穩定），x=0 附近箭頭離開它（不穩定）。"></svg><figcaption>$\dot x=x(1-x)$ 的方向場。灰色小箭頭是每一點的方向，藍線是幾條解。$x=1$ 附近箭頭都指向它（穩定），$x=0$ 附近箭頭離開它（不穩定）。</figcaption></figure>
+<h2 id="ode-5-6">5.6 為什麼「導數的正負」決定穩定性：線性化<a class="anc" href="#ode-5-6" aria-label="這一節的連結">#</a></h2>
 <p>這是本課最重要的推導之一，Ch2 的 Jacobian 定理就是它的二維版本。設 $x^*$ 是平衡點（$f(x^*)=0$），看離它一點點的位置 $x=x^*+\varepsilon$（$\varepsilon$ 很小）：</p>
 <ol class="steps">
 <li>在 $x^*$ 附近，曲線 $f$ 近似成切線：$f(x^*+\varepsilon)\approx f(x^*)+f'(x^*)\,\varepsilon=f'(x^*)\,\varepsilon$（因為 $f(x^*)=0$）。</li>
@@ -254,14 +359,14 @@ $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Lon
 <li>所以 $\varepsilon(t)\approx\varepsilon_0e^{f'(x^*)t}$。$f'(x^*)&lt;0$：偏離量指數縮小 → 回到平衡 → <b>穩定</b>。$f'(x^*)>0$：偏離量指數放大 → <b>不穩定</b>。</li>
 </ol>
 <p class="flow">一句話：<b>平衡點附近，任何系統看起來都像 $\dot\varepsilon=k\varepsilon$</b>，穩不穩定只看這個 $k$ 的正負。二維時 $k$ 變成 Jacobian 矩陣，「正負」變成「特徵值的實部正負」，道理完全一樣。</p>
-<h3>6. 兩個變數：時間圖與相平面圖</h3>
+<h2 id="ode-6">6. 兩個變數：時間圖與相平面圖<a class="anc" href="#ode-6" aria-label="這一節的連結">#</a></h2>
 <p>兩個變數互相影響時（兔子 $x$、狐狸 $y$），有兩種畫法：</p>
 <ul><li><b>時間圖</b>：橫軸是時間，看「什麼時候各有多少」。</li>
 <li><b>相平面圖（phase plane）</b>：橫軸是 $x$、縱軸是 $y$，把時間藏起來，看「兩者的關係」。系統在圖上像一顆點在移動，走出的路線叫<b>軌跡（trajectory）</b>。繞一整圈 = 一個週期。</li></ul>
-<figure class="fig"><svg id="c-lvt" data-h="260" role="img" aria-label="圖 4　Lotka–Volterra（講義參數 r=1,a=0.1,d=0.4,b=0.02），從 40 隻兔子、10 隻狐狸出發。兔子先多，狐狸跟著變多，兔子被吃少，狐狸又餓死，一直循環。"></svg><figcaption>圖 4　Lotka–Volterra（講義參數 $r=1,a=0.1,d=0.4,b=0.02$），從 40 隻兔子、10 隻狐狸出發。兔子先多，狐狸跟著變多，兔子被吃少，狐狸又餓死，一直循環。</figcaption></figure><figure class="fig"><svg id="c-lvp" data-h="300" role="img" aria-label="圖 5　同一個系統畫成相平面。每個起點走出一個封閉的圈（週期），兩個起點各繞自己的圈，不會互相靠近。中間的點是平衡點 ( db, ra)=(20,10)。"></svg><figcaption>圖 5　同一個系統畫成相平面。每個起點走出一個封閉的圈（週期），兩個起點各繞自己的圈，不會互相靠近。中間的點是平衡點 $(\frac db,\frac ra)=(20,10)$。</figcaption></figure>
+<figure class="fig"><svg id="c-lvt" data-h="260" role="img" aria-label="圖 4　Lotka–Volterra（講義參數 r=1,a=0.1,d=0.4,b=0.02），從 40 隻兔子、10 隻狐狸出發。兔子先多，狐狸跟著變多，兔子被吃少，狐狸又餓死，一直循環。"></svg><figcaption>圖 4　Lotka–Volterra（講義參數 $r=1,a=0.1,d=0.4,b=0.02$），從 40 隻兔子、10 隻狐狸出發。兔子先多，狐狸跟著變多，兔子被吃少，狐狸又餓死，一直循環。</figcaption></figure><figure class="fig"><svg id="c-lvp" data-h="300" role="img" aria-label="圖 5　同一個系統畫成相平面。每個起點走出一個封閉的圈（週期），兩個起點各繞自己的圈，不會互相靠近。中間的點是平衡點 (d/b,r/a)=(20,10)。"></svg><figcaption>圖 5　同一個系統畫成相平面。每個起點走出一個封閉的圈（週期），兩個起點各繞自己的圈，不會互相靠近。中間的點是平衡點 $(\frac db,\frac ra)=(20,10)$。</figcaption></figure>
 <div class="note"><b>白話備註</b> 讀相平面圖的方法：沿著曲線走一圈，同時注意 $x$（左右）和 $y$（上下）。往右上走 = 兔子和狐狸都在增加；往左上走 = 兔子變少、狐狸變多。圖 5 的圈是逆時針走的。</div>
 
-<h3>6.5 用零斜線（nullcline）讀相平面 <span class="ext">延伸</span></h3>
+<h2 id="ode-6-5">6.5 用零斜線（nullcline）讀相平面 <span class="ext">延伸</span><a class="anc" href="#ode-6-5" aria-label="這一節的連結">#</a></h2>
 <p>不用電腦也能大致畫出相平面：找出 $\dot x=0$ 和 $\dot y=0$ 的線。LV（Lotka–Volterra）的 $\dot x=x(r-ay)=0$ 給出 $y=\frac ra=10$（水平線），$\dot y=y(bx-d)=0$ 給出 $x=\frac db=20$（垂直線）。兩條線的交點就是平衡點。兩條線把平面切成四塊，每塊裡 $\dot x,\dot y$ 的正負固定：</p>
 <table class="stack"><thead><tr><th>區域</th><th>兔子 $\dot x$</th><th>狐狸 $\dot y$</th><th>移動方向</th></tr></thead><tbody>
 <tr><td>右下（$x>20,y&lt;10$）</td><td>+（狐狸少）</td><td>+（兔子多）</td><td>右上</td></tr>
@@ -270,23 +375,23 @@ $$\text{新值}=\text{舊值}+h\times(\text{用舊值算出的速度})\qquad\Lon
 <tr><td>左下（$x&lt;20,y&lt;10$）</td><td>+</td><td>−</td><td>右下</td></tr>
 </tbody></table>
 <p>右上 → 左上 → 左下 → 右下 → 右上，正好繞一圈（逆時針），和模擬結果一致。</p>
-<figure class="fig"><svg id="c-null" data-h="300" role="img" aria-label="LV 的零斜線（虛線）與方向場。四個區域的箭頭方向接起來就是繞平衡點 (20,10) 的循環。"></svg><figcaption>LV 的零斜線（虛線）與方向場。四個區域的箭頭方向接起來就是繞平衡點 $(20,10)$ 的循環。</figcaption></figure><h3>7. 兩個變數的平衡點：放大鏡（Jacobian）</h3>
+<figure class="fig"><svg id="c-null" data-h="300" role="img" aria-label="LV 的零斜線（虛線）與方向場。四個區域的箭頭方向接起來就是繞平衡點 (20,10) 的循環。"></svg><figcaption>LV 的零斜線（虛線）與方向場。四個區域的箭頭方向接起來就是繞平衡點 $(20,10)$ 的循環。</figcaption></figure><h2 id="ode-7">7. 兩個變數的平衡點：放大鏡（Jacobian）<a class="anc" href="#ode-7" aria-label="這一節的連結">#</a></h2>
 <p>平衡點附近放大來看，彎彎的規則會變得像直線（就像地球很圓，但你家附近看起來是平的）。這個「放大後的直線規則」就是 <b>Jacobian 矩陣</b>，它的特徵值告訴你附近的點是被吸進去還是被推出去。</p>
-<h3>7.1 Jacobian 的定義與數學意義</h3>
+<h2 id="ode-7-1">7.1 Jacobian 的定義與數學意義<a class="anc" href="#ode-7-1" aria-label="這一節的連結">#</a></h2>
 <p>先寫定義。對 $n$ 個變數的系統 $\dot{\mathbf x}=F(\mathbf x)$，其中 $F=(F_1,\dots,F_n)$，Jacobian 是把每個 $F_i$ 對每個 $x_j$ 的偏導數排成的 $n\times n$ 矩陣：</p>
 $$J(\mathbf x)=\begin{pmatrix}\dfrac{\partial F_1}{\partial x_1}&\cdots&\dfrac{\partial F_1}{\partial x_n}\\ \vdots&\ddots&\vdots\\ \dfrac{\partial F_n}{\partial x_1}&\cdots&\dfrac{\partial F_n}{\partial x_n}\end{pmatrix},\qquad J_{ij}=\frac{\partial F_i}{\partial x_j}$$
 <p>本課幾乎都是兩個變數 $\dot x=f(x,y),\ \dot y=g(x,y)$，這時</p>
 $$J(x,y)=\begin{pmatrix}f_x&f_y\\ g_x&g_y\end{pmatrix}\qquad(f_x\text{ 表示 }\tfrac{\partial f}{\partial x}\text{，其餘類推})$$
 <p><b>每一格的意思</b>：$J_{ij}$ 是「變數 $x_j$ 稍微增加一點，第 $i$ 個變數的變化速度會改變多少」。以 LV 為例，$f=rx-axy$，$f_y=-ax&lt;0$：狐狸多一點，兔子的增長速度就慢一點；$g=-dy+bxy$，$g_x=by>0$：兔子多一點，狐狸的增長速度就快一點。對角線 $f_x,g_y$ 是「自己對自己」的影響，非對角線是「互相影響」。</p>
 
-<h4>為什麼它能判斷穩定性：從一維推廣到二維</h4>
+<h3 id="ode-7-1-s1">為什麼它能判斷穩定性：從一維推廣到二維<a class="anc" href="#ode-7-1-s1" aria-label="這一節的連結">#</a></h3>
 <p>5.6 節的一維論證是：在平衡點附近 $f(x^*+\varepsilon)\approx f'(x^*)\varepsilon$。二維時用同一招，只是每個函數要對兩個方向各做一次切線近似（多變數泰勒展開，只保留一次項）。設平衡點 $(x^*,y^*)$，偏離量 $\varepsilon_1=x-x^*$、$\varepsilon_2=y-y^*$：</p>
 $$f(x^*+\varepsilon_1,y^*+\varepsilon_2)\approx\underbrace{f(x^*,y^*)}_{=0}+f_x\,\varepsilon_1+f_y\,\varepsilon_2,\qquad g(\cdot)\approx g_x\,\varepsilon_1+g_y\,\varepsilon_2$$
 <p>因為 $\dot\varepsilon_1=\dot x=f$、$\dot\varepsilon_2=\dot y=g$，合起來寫成矩陣就是</p>
 $$\begin{pmatrix}\dot\varepsilon_1\\ \dot\varepsilon_2\end{pmatrix}\approx J(x^*,y^*)\begin{pmatrix}\varepsilon_1\\ \varepsilon_2\end{pmatrix},\qquad\text{即}\quad\dot{\boldsymbol\varepsilon}=J\boldsymbol\varepsilon$$
 <p>這叫<b>線性化系統（linearization）</b>。原本彎彎曲曲的非線性系統，在平衡點附近被一個常數矩陣 $J$ 代表了。所以「平衡點穩不穩」的問題，變成「$\dot{\boldsymbol\varepsilon}=J\boldsymbol\varepsilon$ 的解會不會縮到 0」。</p>
 
-<h4>特徵值從哪裡冒出來</h4>
+<h3 id="ode-7-1-s2">特徵值從哪裡冒出來<a class="anc" href="#ode-7-1-s2" aria-label="這一節的連結">#</a></h3>
 <p>一維的 $\dot\varepsilon=k\varepsilon$ 解是 $e^{kt}$。猜二維也有這種解：$\boldsymbol\varepsilon(t)=e^{\lambda t}\mathbf v$，其中 $\mathbf v$ 是固定方向的向量。代進去：左邊 $\lambda e^{\lambda t}\mathbf v$，右邊 $Je^{\lambda t}\mathbf v$，約掉 $e^{\lambda t}$ 得</p>
 $$J\mathbf v=\lambda\mathbf v$$
 <p>這正是<b>特徵值（eigenvalue）$\lambda$ 與特徵向量（eigenvector）$\mathbf v$</b>的定義：$J$ 作用在 $\mathbf v$ 上，只把它伸縮 $\lambda$ 倍、不改方向。意思是：沿著 $\mathbf v$ 這個方向偏離，偏離量會像 $e^{\lambda t}$ 一樣變化，$\lambda&lt;0$ 就縮回去、$\lambda>0$ 就放大。一般的偏離是兩個特徵方向的組合：$\boldsymbol\varepsilon(t)=c_1e^{\lambda_1t}\mathbf v_1+c_2e^{\lambda_2t}\mathbf v_2$。兩項都縮，才算穩定。</p>
@@ -305,33 +410,36 @@ $$\lambda_1+\lambda_2=\operatorname{tr}J,\qquad\lambda_1\lambda_2=\det J$$
 <div><h4>Sink：全部被吸進來</h4><figure class="fig"><svg id="s1" data-h="200" role="img" aria-label="特徵值 -1,-2（都負、實數）"></svg><figcaption>特徵值 $-1,-2$（都負、實數）</figcaption></figure></div>
 <div><h4>Source：全部被推出去</h4><figure class="fig"><svg id="s2" data-h="200" role="img" aria-label="特徵值 1,2（都正）"></svg><figcaption>特徵值 $1,2$（都正）</figcaption></figure></div>
 <div><h4>Saddle：一邊吸一邊推</h4><figure class="fig"><svg id="s3" data-h="200" role="img" aria-label="特徵值 1,-1（一正一負）"></svg><figcaption>特徵值 $1,-1$（一正一負）</figcaption></figure></div>
-<div><h4>Spiral：轉著圈被吸進來</h4><figure class="fig"><svg id="s4" data-h="200" role="img" aria-label="特徵值 -0.3 i（實部負、複數）"></svg><figcaption>特徵值 $-0.3\pm i$（實部負、複數）</figcaption></figure></div>
+<div><h4>Spiral：轉著圈被吸進來</h4><figure class="fig"><svg id="s4" data-h="200" role="img" aria-label="特徵值 -0.3± i（實部負、複數）"></svg><figcaption>特徵值 $-0.3\pm i$（實部負、複數）</figcaption></figure></div>
 </div>
 <p class="mine">小箭頭表示每個位置的移動方向，藍線是從不同起點出發的軌跡。</p>
 <div class="note"><b>判斷口訣</b> 先求特徵值 → 看實部：全負 → 穩定；有正 → 不穩定。再看有沒有 $i$：有 → 會轉圈（spiral）；沒有 → 直直進出（sink / source / saddle）。</div>
 
-<h3>7.5 特徵值到底在說什麼</h3>
+<h2 id="ode-7-5">7.5 特徵值到底在說什麼<a class="anc" href="#ode-7-5" aria-label="這一節的連結">#</a></h2>
 <p>一維時，$\dot\varepsilon=k\varepsilon$ 的 $k$ 決定一切。二維時，Jacobian 有兩個特徵值 $\lambda_1,\lambda_2$，可以想成「兩個特殊方向上各自的 $k$」：沿著第一個方向，偏離量像 $e^{\lambda_1t}$；沿著第二個方向，像 $e^{\lambda_2t}$。</p>
 <ul><li><b>兩個都負</b>：兩個方向都縮 → 被吸進來（sink）。</li>
 <li><b>兩個都正</b>：兩個方向都放大 → 被推走（source）。</li>
 <li><b>一正一負</b>：一個方向吸、一個方向推 → 馬鞍（saddle），最後還是被推走，所以不穩定。</li>
 <li><b>複數 $\alpha\pm i\omega$</b>：沒有「特殊直線方向」，軌跡會轉圈。$e^{(\alpha+i\omega)t}=e^{\alpha t}(\cos\omega t+i\sin\omega t)$ <span class="ext">延伸</span>：$e^{\alpha t}$ 決定圈越轉越小（$\alpha&lt;0$）還是越大（$\alpha>0$），$\cos,\sin$ 負責轉圈，$\omega$ 是轉的快慢。所以「實部看穩定、虛部看轉圈」。</li></ul>
-<div class="widget"><b>互動：Jacobian 實驗室</b><p>調整 $J=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的四個數，看特徵值和相平面怎麼變。試試看：讓 $\operatorname{tr}=0$、$\det>0$ 會得到 center；讓 $\det&lt;0$ 一定是 saddle。</p><label class="rng"><span>$a$</span><input type="range" id="j-a" min="-2" max="2" step="0.1" value="-0.5"><output id="j-a-o">-0.5</output></label><label class="rng"><span>$b$</span><input type="range" id="j-b" min="-2" max="2" step="0.1" value="-1"><output id="j-b-o">-1</output></label><label class="rng"><span>$c$</span><input type="range" id="j-c" min="-2" max="2" step="0.1" value="1"><output id="j-c-o">1</output></label><label class="rng"><span>$d$</span><input type="range" id="j-d" min="-2" max="2" step="0.1" value="-0.5"><output id="j-d-o">-0.5</output></label><div class="readout" id="r-jlab"></div><figure class="fig"><svg id="c-jlab" data-h="300" role="img" aria-label="藍線是從不同起點出發的軌跡，灰色小箭頭是每一點的移動方向，中間是平衡點 (0,0)。"></svg><figcaption>藍線是從不同起點出發的軌跡，灰色小箭頭是每一點的移動方向，中間是平衡點 $(0,0)$。</figcaption></figure></div>
-<h3>8. 練習（點開看詳解）</h3>
+<div class="widget"><b>互動：Jacobian 實驗室</b><p>調整 $J=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的四個數，看特徵值和相平面怎麼變。試試看：讓 $\operatorname{tr}=0$、$\det>0$ 會得到 center；讓 $\det&lt;0$ 一定是 saddle。</p><label class="rng"><span>$a$</span><input type="range" id="j-a" min="-2" max="2" step="0.1" value="-0.5"><output id="j-a-o">-0.5</output></label><label class="rng"><span>$b$</span><input type="range" id="j-b" min="-2" max="2" step="0.1" value="-1"><output id="j-b-o">-1</output></label><label class="rng"><span>$c$</span><input type="range" id="j-c" min="-2" max="2" step="0.1" value="1"><output id="j-c-o">1</output></label><label class="rng"><span>$d$</span><input type="range" id="j-d" min="-2" max="2" step="0.1" value="-0.5"><output id="j-d-o">-0.5</output></label><div class="readout" aria-live="polite" id="r-jlab"></div><figure class="fig"><svg id="c-jlab" data-h="300" role="img" aria-label="藍線是從不同起點出發的軌跡，灰色小箭頭是每一點的移動方向，中間是平衡點 (0,0)。"></svg><figcaption>藍線是從不同起點出發的軌跡，灰色小箭頭是每一點的移動方向，中間是平衡點 $(0,0)$。</figcaption></figure></div>
+<h2 id="ode-8">8. 練習（點開看詳解）<a class="anc" href="#ode-8" aria-label="這一節的連結">#</a></h2>
 <details class="ex"><summary>$\dot x=3-x$ 的平衡點是多少？穩定嗎？</summary><div>令 $3-x=0$ → $x^*=3$。$x&lt;3$ 時速度正（往右），$x>3$ 時速度負（往左），箭頭都指向 3 → 穩定。快速法：$f'(x)=-1&lt;0$ → 穩定。</div></details><details class="ex"><summary>用 Euler 法算 $\dot x=-2x$，$x_0=1$，$h=0.25$，走兩步。和真解比。</summary><div>$x_1=1+0.25\times(-2\times1)=0.5$；$x_2=0.5+0.25\times(-2\times0.5)=0.25$。真解 $x=e^{-2t}$：$t=0.5$ 時 $e^{-1}\approx0.368$。Euler 衰減得太快（0.25 &lt; 0.368），因為每步都用起點的速度。</div></details><details class="ex"><summary>驗證 $x(t)=\dfrac{1}{1-t}$ 是 $\dot x=x^2$、$x(0)=1$ 的解。</summary><div>$x=(1-t)^{-1}$，求導 $\dot x=-1\cdot(1-t)^{-2}\cdot(-1)=\frac{1}{(1-t)^2}$；右邊 $x^2=\frac1{(1-t)^2}$，相等 ✓。$x(0)=1$ ✓。在 $t=1$ 爆發（對應 $t^*=\frac1{kx_0}=\frac11$）。</div></details><details class="ex"><summary>$\dot x=x(3-x-y),\ \dot y=y(x-1)$：找出所有平衡點並判斷穩定性。</summary><div><b>平衡點</b>：第二式 $y(x-1)=0$ → $y=0$ 或 $x=1$。<br>
 • $y=0$：第一式 $x(3-x)=0$ → $(0,0)$、$(3,0)$。<br>• $x=1$：第一式 $1\cdot(3-1-y)=0$ → $y=2$，得 $(1,2)$。<br>
 <b>Jacobian</b>：$F_1=3x-x^2-xy$，$F_2=xy-y$。$J=\begin{pmatrix}3-2x-y&-x\\y&x-1\end{pmatrix}$。<br>
 • $(0,0)$：$J=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$，特徵值 $3,-1$ → saddle。<br>
 • $(3,0)$：$J=\begin{pmatrix}-3&-3\\0&2\end{pmatrix}$，特徵值 $-3,2$（三角矩陣看對角線）→ saddle。<br>
 • $(1,2)$：$J=\begin{pmatrix}-1&-1\\2&0\end{pmatrix}$，$\operatorname{tr}=-1$，$\det=0-(-2)=2$。$\lambda^2+\lambda+2=0$，$\lambda=\frac{-1\pm\sqrt{1-8}}{2}=-0.5\pm1.32i$ → stable spiral。</div></details>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#basics"><small>上一頁</small>符號入門</a><a class="next" href="#ch1"><small>下一頁</small>Ch1 導論</a></nav>
 </section>
 
-<!-- ============ CH1 ============ -->
-<section id="ch1">
-<h2><small>Lecture 1</small>導論：模型例子與系統知識層級</h2>
+<section class="view" id="ch1">
+<header class="chap">
+<p class="course">Lecture 1</p>
+<h1>導論：模型例子與系統知識層級</h1>
+</header>
 <div class="intro"><p>第一講還沒有任何公式化的框架，它的任務是讓你對「模型」先有感覺。講義丟出五個性質很不一樣的例子：細胞自動機、鬆餅熱量、捕食者與獵物、網絡上的傳染病、體重變化。它們有的時間連續、有的一天一步、有的根本沒有時間；有的完全確定、有的每一步都在擲骰子。看完例子，講義介紹 Zeigler 的系統規格層級（Levels of System Specification）。這裡的 specification 意思是「把一個系統描述到多清楚」：最低的 L0 只知道要量什麼，最高的 L4 知道系統由哪些零件組成、零件之間怎麼接。這個「規格」的字眼之後會一直出現，DESS、DTSS、DEVS 最後一個 S 都是它。</p></div><div class="goal">本章要懂：(1) 幾個經典模型分別描述什麼現象、會出現哪些行為；(2) 模型的用途；(3) 五個系統知識層級 L0–L4，能把真實例子對號入座。</div>
 
-<h3>1. 核心觀念</h3><p>在看例子之前，先釐清這門課說的「模型」是哪一種。統計和機器學習也叫模型，但本課的模型都帶著時間：它描述系統現在的樣子，以及下一刻會變成什麼樣子。下面幾句是整門課的前提。</p>
+<h2 id="ch1-1">1. 核心觀念<a class="anc" href="#ch1-1" aria-label="這一節的連結">#</a></h2><p>在看例子之前，先釐清這門課說的「模型」是哪一種。統計和機器學習也叫模型，但本課的模型都帶著時間：它描述系統現在的樣子，以及下一刻會變成什麼樣子。下面幾句是整門課的前提。</p>
 <ul>
 <li>"All models are wrong, but some are useful"（George Box）。模型是簡化，只保留關鍵機制。</li>
 <li>本課的模型都「有時間」，用來描述真實系統、解釋或預測其行為。三類：<b>DESS</b>（微分方程，熟悉）、<b>DTSS</b>（差分方程 / 遞迴 / 細胞自動機）、<b>DEVS</b>（離散事件，新）。</li>
@@ -340,8 +448,8 @@ $$\lambda_1+\lambda_2=\operatorname{tr}J,\qquad\lambda_1\lambda_2=\det J$$
 <li>定性行為四類：<b>equilibrium（平衡）</b>、<b>unbounded growth/decay（無界成長／衰減）</b>、<b>oscillations（振盪）</b>、<b>chaos（混沌，對初值敏感）</b>。</li>
 </ul><div class="note"><b>白話備註</b> 四種行為的生活版：<ul><li>平衡：碗底的彈珠，停在那不動。</li><li>無界成長：滾雪球，越滾越大停不下來。</li><li>振盪：盪鞦韆，來回重複。</li><li>混沌：天氣，今天差一點點，兩週後完全不同，但規則本身是確定的，不是亂數。</li></ul></div>
 
-<h3>2. 五個例子</h3>
-<h4>(a) Conway's Game of Life（細胞自動機 cellular automaton）</h4>
+<h2 id="ch1-2">2. 五個例子<a class="anc" href="#ch1-2" aria-label="這一節的連結">#</a></h2>
+<h3 id="ch1-2-s1">(a) Conway's Game of Life（細胞自動機 cellular automaton）<a class="anc" href="#ch1-2-s1" aria-label="這一節的連結">#</a></h3>
 <p>方格上每格 alive/dead，每個離散時間步依 8 個鄰居（Moore neighbourhood）同步更新：</p>
 <ul><li>活細胞有 2 或 3 個活鄰居 → 存活（survival）</li><li>死細胞恰有 3 個活鄰居 → 誕生（birth）</li><li>其他 → 死亡或保持死亡</li></ul>
 <p>直覺：簡單的局部規則可以產生複雜行為（stable patterns、oscillators、spaceships、chaos）。</p><div class="note"><b>白話備註</b> 想成一個小鎮，每格是一戶人家，只看周圍 8 戶：鄰居太少（0–1）會孤單死；太多（4 個以上）會擠死；剛好 2–3 個就活得下去；空屋旁邊剛好 3 戶人家就會搬進新住戶。所有格子<b>同時</b>更新，不是一格一格輪流。</div>
@@ -353,23 +461,23 @@ $$\lambda_1+\lambda_2=\operatorname{tr}J,\qquad\lambda_1\lambda_2=\det J$$
 <b>→ 回到第一張</b></div>
 <p class="mine">黑格 = 活細胞。左：$t=0$；右：$t=1$；$t=2$ 又變回左邊。</p>
 
-<h4>(b) Calorie counting（矩陣乘法模型）</h4>
+<h3 id="ch1-2-s2">(b) Calorie counting（矩陣乘法模型）<a class="anc" href="#ch1-2-s2" aria-label="這一節的連結">#</a></h3>
 <p>食譜份量矩陣 $R$（單位 100 g）× 每 100 g 的營養素矩陣 $N$（carbs, fats, proteins）× 每克熱量向量 $(4,9,4)^T$：</p>
 $$\text{kcal}=R\,N\begin{pmatrix}4\\9\\4\end{pmatrix},\qquad \text{Basic}=723.8,\ \text{Blueberry}=1048.65,\ \text{Thick}=1408.7$$
 <p>這是一個沒有時間的靜態模型，用來說明「建模假設」（每克碳水 4 kcal、脂肪 9 kcal、蛋白質 4 kcal）。</p><div class="note"><b>白話備註</b> 矩陣乘法在這裡就是「份量 × 每份含量，再全部加起來」。Basic 鬆餅的碳水：麵粉 $1.2\times73$ + 牛奶 $2.4\times5$ + 蛋 $1\times0.6$ + 糖 $0.2\times100$ $=87.6+12+0.6+20=120.2$ g，熱量 $120.2\times4$。脂肪、蛋白質同樣算完再分別乘 9、4，三者相加就是 723.8。</div>
 
-<h4>(c) Predator–prey（Lotka–Volterra，ODE）</h4>
+<h3 id="ch1-2-s3">(c) Predator–prey（Lotka–Volterra，ODE）<a class="anc" href="#ch1-2-s3" aria-label="這一節的連結">#</a></h3>
 $$\frac{dx}{dt}=ax-\alpha xy,\qquad \frac{dy}{dt}=-cy+\gamma xy$$
 <p>$x$ 獵物（prey），$y$ 掠食者（predator）。無法寫出封閉解，但可證明性質並模擬。非零平衡點 $\left(\frac{c}{\gamma},\frac{a}{\alpha}\right)$，軌跡在其周圍做週期循環。</p><div class="note"><b>白話備註</b> 把 $x$ 想成兔子、$y$ 想成狐狸。<ul><li>$ax$：兔子越多，生得越多。</li><li>$-\alpha xy$：$xy$ 代表兔子和狐狸「碰面的次數」，碰面就有兔子被吃。</li><li>$-cy$：沒東西吃，狐狸會餓死。</li><li>$+\gamma xy$：吃到兔子，狐狸能繁殖。</li></ul>循環的故事：兔多 → 狐變多 → 兔被吃少 → 狐餓死變少 → 兔又變多……<br><b>平衡點怎麼求</b>：令兩個速度都等於 0（數量不再變）。$ax-\alpha xy=x(a-\alpha y)=0\Rightarrow y=\frac a\alpha$；$-cy+\gamma xy=y(\gamma x-c)=0\Rightarrow x=\frac c\gamma$。</div>
 <div class="box"><b>講義範例（Boyce–DiPrima 殺蟲劑）</b><br>
 殺蟲劑以與族群成正比的速率殺死兩者（比例 $k_1,k_2>0$）：
 $$\dot x=ax-\alpha xy-k_1x=(a-k_1)x-\alpha xy,\qquad \dot y=-cy+\gamma xy-k_2y=-(c+k_2)y+\gamma xy$$
 令右邊為 0 且 $x,y\neq0$：$y^*=\dfrac{a-k_1}{\alpha}$，$x^*=\dfrac{c+k_2}{\gamma}$。<br>
-比較原平衡 $\left(\frac{c}{\gamma},\frac{a}{\alpha}\right)$：<b>害蟲（prey）平衡值反而上升，天敵下降</b>。這是「直覺錯誤，模型糾正」的經典例子（對應 Four Pests Campaign：消滅麻雀導致蟲害、饑荒）。</div><div class="note"><b>白話備註</b> 為什麼噴藥反而讓害蟲平衡變多？平衡時的害蟲數量 $x^*=\frac{c+k_2}{\gamma}$ 是由「天敵要活下去需要多少食物」決定的。藥也毒死天敵（$k_2$ 讓天敵死更快），天敵需要更多害蟲才撐得住，所以害蟲的平衡值反而上升。考試若問「新平衡比舊的大還小」，就比較分子：$c+k_2>c$、$a-k_1&lt;a$。</div><div class="widget"><b>互動：噴藥強度對平衡點的影響</b><p>用講義 Ch2 的參數（$r=1,a=0.1,d=0.4,b=0.02$，原平衡 $(20,10)$）。$k_1$ 是藥對害蟲的殺傷率，$k_2$ 是對天敵的殺傷率。拉大 $k_2$，看紅點（新平衡）往右移：害蟲平衡變多。</p><label class="rng"><span>$k_1$</span><input type="range" id="i-k1" min="0" max="0.6" step="0.05" value="0.2"><output id="i-k1-o">0.2</output></label><label class="rng"><span>$k_2$</span><input type="range" id="i-k2" min="0" max="0.6" step="0.05" value="0.2"><output id="i-k2-o">0.2</output></label><div class="readout" id="r-ins"></div><figure class="fig"><svg id="c-ins" data-h="300" role="img" aria-label="藍線是噴藥後的循環（從 (40,10) 出發），灰點是原平衡，紅點是新平衡。新平衡 x^*=d+k_2b、y^*=r-k_1a。"></svg><figcaption>藍線是噴藥後的循環（從 (40,10) 出發），灰點是原平衡，紅點是新平衡。新平衡 $x^*=\frac{d+k_2}{b}$、$y^*=\frac{r-k_1}{a}$。</figcaption></figure></div>
-<p>LV 的時間圖與相平面圖見<a href="#ode">微分方程入門</a>第 6 節（圖 4、圖 5）。</p><p>Four Pests 三層模型（作物 $P$、昆蟲 $I$、麻雀 $S$，$u$ 為撲殺率）：</p>
+比較原平衡 $\left(\frac{c}{\gamma},\frac{a}{\alpha}\right)$：<b>害蟲（prey）平衡值反而上升，天敵下降</b>。這是「直覺錯誤，模型糾正」的經典例子（對應 Four Pests Campaign：消滅麻雀導致蟲害、饑荒）。</div><div class="note"><b>白話備註</b> 為什麼噴藥反而讓害蟲平衡變多？平衡時的害蟲數量 $x^*=\frac{c+k_2}{\gamma}$ 是由「天敵要活下去需要多少食物」決定的。藥也毒死天敵（$k_2$ 讓天敵死更快），天敵需要更多害蟲才撐得住，所以害蟲的平衡值反而上升。考試若問「新平衡比舊的大還小」，就比較分子：$c+k_2>c$、$a-k_1&lt;a$。</div><div class="widget"><b>互動：噴藥強度對平衡點的影響</b><p>用講義 Ch2 的參數（$r=1,a=0.1,d=0.4,b=0.02$，原平衡 $(20,10)$）。$k_1$ 是藥對害蟲的殺傷率，$k_2$ 是對天敵的殺傷率。拉大 $k_2$，看紅點（新平衡）往右移：害蟲平衡變多。</p><label class="rng"><span>$k_1$</span><input type="range" id="i-k1" min="0" max="0.6" step="0.05" value="0.2"><output id="i-k1-o">0.2</output></label><label class="rng"><span>$k_2$</span><input type="range" id="i-k2" min="0" max="0.6" step="0.05" value="0.2"><output id="i-k2-o">0.2</output></label><div class="readout" aria-live="polite" id="r-ins"></div><figure class="fig"><svg id="c-ins" data-h="300" role="img" aria-label="藍線是噴藥後的循環（從 (40,10) 出發），灰點是原平衡，紅點是新平衡。新平衡 x*=(d+k_2)/b、y*=(r-k_1)/a。"></svg><figcaption>藍線是噴藥後的循環（從 (40,10) 出發），灰點是原平衡，紅點是新平衡。新平衡 $x^*=\frac{d+k_2}{b}$、$y^*=\frac{r-k_1}{a}$。</figcaption></figure></div>
+<p>LV 的時間圖與相平面圖見<a href="#ode-6">微分方程入門</a>第 6 節（圖 4、圖 5）。</p><p>Four Pests 三層模型（作物 $P$、昆蟲 $I$、麻雀 $S$，$u$ 為撲殺率）：</p>
 $$\dot P=rP\left(1-\tfrac{P}{K}\right)-aPI-bPS,\quad \dot I=\eta aPI-mI-cIS,\quad \dot S=-(n+u)S+\theta cIS+\zeta bPS$$
 
-<h4>(d) 網絡上的 SIR（Susceptible–Infected–Recovered）傳染病模型</h4>
+<h3 id="ch1-2-s4">(d) 網絡上的 SIR（Susceptible–Infected–Recovered）傳染病模型<a class="anc" href="#ch1-2-s4" aria-label="這一節的連結">#</a></h3>
 <ul>
 <li>假設：離散時間（天）；人口與連線不變；$p,q$ 不變；每個人狀態（S/I/R）會變。</li>
 <li>初始比例 $r$ 感染；每步每個感染者以機率 $p$ 傳染每個鄰居；以機率 $q$ 康復並免疫（不再傳播）。</li>
@@ -379,12 +487,12 @@ $$\dot P=rP\left(1-\tfrac{P}{K}\right)-aPI-bPS,\quad \dot I=\eta aPI-mI-cIS,\qua
 平均度數：每加一點新增 $m$ 條邊，邊數約 $mn$，$\sum\deg=2|E|\approx2mn$，平均度數 $\approx 2m$，所以 $m$ 是平均度數的一半。<br>
 <span class="ext">延伸</span> 一個易感者有 $j$ 個感染鄰居，各自獨立以 $p$ 傳染，則它這一步被感染的機率 $=1-(1-p)^j$。</div><div class="note"><b>白話備註</b> <ul><li>S（Susceptible）健康但會被傳染；I（Infected）生病會傳染別人；R（Recovered）康復且免疫，從此不參與。</li><li><b>度數（degree）</b>：一個點連了幾條線，也就是有幾個朋友。</li><li>Preferential attachment 就是「有名的人更容易交到新朋友」：朋友越多的人，新加入者越可能認識他。</li><li>$1-(1-p)^j$：每個鄰居「沒傳染你」的機率是 $1-p$，$j$ 個都沒傳染是 $(1-p)^j$；「至少被一個傳染」$=1-$「一個都沒有」。例：$p=0.1,j=2$：$1-0.9^2=0.19$。</li></ul></div>
 
-<h4>(e) 人體體重模型（貫穿 Ch1, Ch2, Ch4）</h4>
+<h3 id="ch1-2-s5">(e) 人體體重模型（貫穿 Ch1, Ch2, Ch4）<a class="anc" href="#ch1-2-s5" aria-label="這一節的連結">#</a></h3>
 <p>時間 $t=1,2,\dots$（天）；輸入 $(C_t,P_t,F_t)\in\mathbb R^3$（克/天）；輸出 $W_t$（kg）；內部狀態 $(W_t,M_t)$，$M_t$ 為代謝率（kcal/天），是<b>隱藏狀態</b>。7700 kcal 赤字 ≈ 1 kg 脂肪：</p>
 $$W_{t+1}=W_t+\frac{4C_t+4P_t+9F_t-M_t}{7700},\qquad M_{t+1}=M_t$$
 <div class="box"><b>講義範例計算</b>：$W_1=80$，$M=2500$，攝取 80%（2000 kcal）。每天變化 $\dfrac{2000-2500}{7700}=-0.0649$ kg，每週 $-0.4545$ kg，20 週後約 $80-140\times0.0649\approx70.9$ kg（線性下降，與講義圖一致）。</div><div class="note"><b>白話備註</b> 白話：吃進去的熱量減掉身體燒掉的熱量（$M_t$），多出來的變成體重，每 7700 kcal 算 1 kg。每天少吃 500 kcal，就是每天瘦 $\frac{500}{7700}$ kg。$M_t$ 是「隱藏狀態」：體重計量得到體重，量不到代謝率。</div>
 
-<p class="flow">把五個例子放在一起看，差別其實就三件事：<b>時間是連續還是離散</b>（LV 連續；Game of Life、SIR、體重一天一步）、<b>有沒有隨機</b>（SIR 每步擲骰子；其他是確定的）、<b>狀態看不看得到</b>（體重量得到，代謝率量不到）。後面每一章幾乎都在處理其中一件：Ch3 處理連續時間、Ch4 處理離散時間、Ch5 之後處理「只在事件時刻改變」的第三種時間。</p><p class="flow">鬆餅那個例子是故意放的對照組：它沒有時間，只是一次矩陣乘法，所以不屬於本課的重點（本課只談「有時間的模型」）。考選擇題時若問哪個例子不是動態系統，就是它。</p><h3>3. 五個系統知識層級（Levels of System Specification）必考</h3>
+<p class="flow">把五個例子放在一起看，差別其實就三件事：<b>時間是連續還是離散</b>（LV 連續；Game of Life、SIR、體重一天一步）、<b>有沒有隨機</b>（SIR 每步擲骰子；其他是確定的）、<b>狀態看不看得到</b>（體重量得到，代謝率量不到）。後面每一章幾乎都在處理其中一件：Ch3 處理連續時間、Ch4 處理離散時間、Ch5 之後處理「只在事件時刻改變」的第三種時間。</p><p class="flow">鬆餅那個例子是故意放的對照組：它沒有時間，只是一次矩陣乘法，所以不屬於本課的重點（本課只談「有時間的模型」）。考選擇題時若問哪個例子不是動態系統，就是它。</p><h2 id="ch1-3">3. 五個系統知識層級（Levels of System Specification）必考<a class="anc" href="#ch1-3" aria-label="這一節的連結">#</a></h2>
 <table class="stack">
 <thead><tr><th>Level</th><th>名稱</th><th>知道什麼</th><th>人體例子</th></tr></thead>
 <tbody>
@@ -408,19 +516,22 @@ $$W_{t+1}=W_t+\frac{4C_t+4P_t+9F_t-M_t}{7700},\qquad M_{t+1}=M_t$$
 <li>層級越高，知識越多（越接近「結構」）。</li>
 <li>狀態不一定可觀測（如代謝率 $M_t$）；好模型會推估隱藏變數。</li>
 </ul></div>
-<p class="flow">為什麼要分層？因為後面每個形式化都對應到某一層。DESS、DTSS、DEVS 都是在寫「狀態怎麼轉移」，也就是 <b>L3 State Transition</b>；把很多元件接起來（森林火災的格子、CSTR（Continuously Stirred Tank Reactor，連續攪拌槽反應器）兩個槽、Ch7 的計程車排隊）就是 <b>L4 Coupled Component</b>。L0–L2 是「還沒打開黑箱」的階段，對應到收集資料和擬合模型。所以這張表不只是背誦題，它是整門課的座標軸。</p><h3>4. 可能考法</h3>
+<p class="flow">為什麼要分層？因為後面每個形式化都對應到某一層。DESS、DTSS、DEVS 都是在寫「狀態怎麼轉移」，也就是 <b>L3 State Transition</b>；把很多元件接起來（森林火災的格子、CSTR（Continuously Stirred Tank Reactor，連續攪拌槽反應器）兩個槽、Ch7 的計程車排隊）就是 <b>L4 Coupled Component</b>。L0–L2 是「還沒打開黑箱」的階段，對應到收集資料和擬合模型。所以這張表不只是背誦題，它是整門課的座標軸。</p><h2 id="ch1-4">4. 可能考法<a class="anc" href="#ch1-4" aria-label="這一節的連結">#</a></h2>
 <ul><li>選擇：給一段敘述判斷是哪一層（例：只有表格資料 → L1；把身體拆成三個子系統 → L4）。</li>
 <li>選擇：判斷行為類型、模型用途（Four Pests 屬於 decision support / policy）。</li>
 <li>計算：殺蟲劑 LV 的新平衡點；BA 連接機率；體重迭代幾步。</li></ul>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ode"><small>上一頁</small>微分方程入門</a><a class="next" href="#ch2"><small>下一頁</small>Ch2 模型與模擬器</a></nav>
 </section>
 
-<!-- ============ CH2 ============ -->
-<section id="ch2">
-<h2><small>Lecture 2</small>模型 vs 模擬器；連續 vs 離散</h2>
+<section class="view" id="ch2">
+<header class="chap">
+<p class="course">Lecture 2</p>
+<h1>模型 vs 模擬器；連續 vs 離散</h1>
+</header>
 <div class="intro"><p>第一講每個例子都附了模擬圖，可是沒有交代那些圖是怎麼算出來的。第二講就從這裡下手，先把兩件常被混為一談的東西分開：寫下規則的是模型（model），照著規則一步步算出數字的程式是模擬器（simulator）。同一個模型可以有很多種模擬器，而模擬器不一定忠實，它可能把模型「會在有限時間爆發」這種性質算丟了。</p>
 <p>要判斷模擬器算得對不對，就需要不靠模擬也能推知長期行為的工具，所以這一講後半教平衡點、Jacobian 和特徵值。要留意的是，這一講的微分方程都寫成 $\dot x=F(x)$：系統像一個關起來的盒子自己演化，沒有外界輸入，也不區分哪些量看得到。下一講會把這個盒子打開。</p></div><div class="goal">本章要懂：微分方程是模型，差分格式（Euler）是模擬器；模擬器可能保留也可能破壞模型的定性行為（例如有限時間爆發）；用 Jacobian 特徵值判斷平衡點穩定性。</div>
 
-<h3>1. Model vs Simulator</h3><p>先用一個比喻抓住兩者的關係：模型像樂譜，模擬器像演奏。樂譜規定了音高和節奏，但用鋼琴彈、用吉他彈、用電腦合成，聽起來會有差異，有時演奏者甚至會彈錯。下面整理講義怎麼用這個區分看 Game of Life。</p>
+<h2 id="ch2-1">1. Model vs Simulator<a class="anc" href="#ch2-1" aria-label="這一節的連結">#</a></h2><p>先用一個比喻抓住兩者的關係：模型像樂譜，模擬器像演奏。樂譜規定了音高和節奏，但用鋼琴彈、用吉他彈、用電腦合成，聽起來會有差異，有時演奏者甚至會彈錯。下面整理講義怎麼用這個區分看 Game of Life。</p>
 <ul>
 <li><b>Model</b>：抽象的狀態轉移規則（例：Game of Life 規則在無限格上；ODE 本身）。</li>
 <li><b>Simulator</b>：實現模型的具體演算法，帶有自己的假設（邊界、離散化、資料結構）。<b>同一模型可有很多模擬器</b>，實作選擇可能改變觀察到的動態。</li>
@@ -429,38 +540,38 @@ $$W_{t+1}=W_t+\frac{4C_t+4P_t+9F_t-M_t}{7700},\qquad M_{t+1}=M_t$$
 </ul><div class="note"><b>白話備註</b> Model 像<b>樂譜</b>，simulator 像<b>演奏者</b>。同一份樂譜可以由鋼琴、吉他、電腦來演奏，聽起來可能不太一樣。演奏有誤差，不代表樂譜錯了。考試看到「改邊界、改資料結構、改步長」→ 這是在換演奏者（simulator），規則本身（model）沒變。</div>
 <p class="flow">這一段的核心句子是：<b>模型是抽象規則，模擬器是具體演算法。</b>判斷某個改變屬於哪一邊，問自己：「規則本身變了嗎？」如果只是換了邊界處理、換了資料結構、換了步長，規則沒變，那是換模擬器；如果改成「鄰居 4 個也能存活」，那是換模型。Game of Life 的五種模擬器結果應該一樣（除了邊界假設不同的地方），差別只在速度和記憶體。</p><div class="widget"><b>互動：同一個模型、兩種模擬器</b><p>下面是一個 20×20 的 Game of Life。規則（模型）固定，你可以切換<b>邊界假設</b>（模擬器的選擇）。左上角放了一個 glider（滑翔機），它會往右下走。撞到邊界時：「固定邊界」下它會卡住變形，「環面 torus」下它會從對面繞回來。規則一樣，結果不同，這就是「模擬器的假設會改變觀察到的動態」。點格子可以自己畫。</p>
 <div class="btns"><button type="button" id="g-step">下一步</button><button type="button" id="g-play">播放</button><button type="button" id="g-reset">重設</button><select id="g-bd" aria-label="邊界"><option value="fixed">固定邊界（外面都是死的）</option><option value="torus">環面 torus（左右、上下相連）</option></select></div>
-<div class="gol" id="gol" aria-label="Game of Life 格子"></div><div class="readout" id="r-gol"></div></div>
-<h3>2. SIR 的兩種全域觀點（State Transition vs Coupled Component）</h3>
+<div class="gol" id="gol" aria-label="Game of Life 格子"></div><div class="readout" aria-live="polite" id="r-gol"></div></div>
+<h2 id="ch2-2">2. SIR 的兩種全域觀點（State Transition vs Coupled Component）<a class="anc" href="#ch2-2" aria-label="這一節的連結">#</a></h2>
 <ul><li>整個網絡當成一個超大系統，狀態是全網絡 → <b>State Transition (L3)</b>。</li>
 <li>每個節點是一個小系統（S/I/R 三種狀態），鄰居狀態是它的輸入 → <b>Coupled Component (L4)</b>。</li></ul><div class="note"><b>白話備註</b> 同一件事兩種看法：從空中看整座城市，只記一個「全城狀態」（L3）；或把每個人當一個小盒子，盒子之間用線接起來，別人的狀態是你的輸入（L4）。</div>
-<h3>3. 體重模型的代謝率變體</h3>
+<h2 id="ch2-3">3. 體重模型的代謝率變體<a class="anc" href="#ch2-3" aria-label="這一節的連結">#</a></h2>
 <ul><li>常數：$M_{t+1}=M_t$ → 體重線性下降。</li>
 <li>代謝率與體重成線性比例 → 體重下降逐漸變慢（趨近新平衡）。</li>
 <li>Power law：$M_t=M_0\left(\dfrac{W_t}{W_0}\right)^{\alpha}$，$\alpha=0.75$。</li>
 <li>摘要：<b>State</b> 是完整快照，可含隱藏變數；<b>Output</b> 是能量到的。</li></ul>
 
-<h3>4. 指數成長：$\dot x=kx$</h3>
+<h2 id="ch2-4">4. 指數成長：$\dot x=kx$<a class="anc" href="#ch2-4" aria-label="這一節的連結">#</a></h2>
 $$\frac{dx}{dt}=kx\ \Rightarrow\ x(t)=x_0e^{kt}\qquad(\text{連續、無有限時間爆發})$$
 <div class="note"><b>白話備註</b> Euler 法的意思：我不會解微分方程，那就用<b>現在的速度</b>走一小步。現在 100 隻、速度是「每單位時間多 10%」，走一步 $h=1$：$100+1\times(0.1\times100)=110$。公式就是「新值 = 舊值 + 步長 × 速度」。</div><p><b>Forward Euler</b>（步長 $h$）：$x_{t+1}=x_t+hkx_t=(1+hk)x_t\Rightarrow x_t=(1+hk)^tx_0$。$h=1$ 時 $x_t=(1+k)^tx_0$。</p>
 <div class="box"><b>計算例</b> <span class="mine">自編練習</span>：$k=0.1$，$x_0=1$，$h=1$。Euler：$x_1=1.1$，$x_2=1.21$；真解 $e^{0.1}=1.105$，$e^{0.2}=1.221$。兩者都指數成長 → 定性行為保留，這是「好的模擬」。<br>
 <span class="ext">延伸</span> $(1+k)^t=e^{t\ln(1+k)}$，而 $\ln(1+k)&lt;k$，所以 forward Euler 略低估成長。</div>
 
-<h3>5. 二次成長與有限時間爆發：$\dot x=kx^2$（必考）</h3>
+<h2 id="ch2-5">5. 二次成長與有限時間爆發：$\dot x=kx^2$（必考）<a class="anc" href="#ch2-5" aria-label="這一節的連結">#</a></h2>
 <p>直覺：成長率 ∝ 人與人配對數（$\approx x^2$）。</p><div class="note"><b>白話備註</b> $\dot x=kx$：越多長越快。$\dot x=kx^2$：長得「更」快，因為速度跟數量的平方成正比。數量變 2 倍，速度變 4 倍；這個加速太猛，會在有限時間內衝到無限大，叫<b>爆發（blow-up）</b>。<br>分離變數的白話步驟：(1) 把含 $x$ 的移到左邊、$dt$ 移到右邊：$\frac{dx}{x^2}=k\,dt$；(2) 兩邊積分：$-\frac1x=kt+C$；(3) 用 $t=0$ 時 $x=x_0$ 求 $C=-\frac1{x_0}$；(4) 整理成 $x(t)$。<br>爆發時間：分母 $1-kx_0t=0$ 時除以 0 → 無限大，解出 $t=\frac1{kx_0}$。例 $k=0.1,x_0=1$：$t^*=10$。</div>
-<h4>解析解（分離變數）</h4>
+<h3 id="ch2-5-s1">解析解（分離變數）<a class="anc" href="#ch2-5-s1" aria-label="這一節的連結">#</a></h3>
 $$\frac{dx}{x^2}=k\,dt\ \Rightarrow\ -\frac1x=kt-\frac1{x_0}\ \Rightarrow\ x(t)=\frac{x_0}{1-kx_0t}$$
 $$\text{Blow-up time: } t^*=\frac{1}{kx_0}\quad(\text{分母為 0，}x\to\infty)$$
 <p>模型在 $t^*$ 之後無法延伸：這是 <b>finite-time blow-up / finite-time singularity</b>。</p>
-<h4>Forward Euler（顯式）</h4>
+<h3 id="ch2-5-s2">Forward Euler（顯式）<a class="anc" href="#ch2-5-s2" aria-label="這一節的連結">#</a></h3>
 $$x_{t+1}=x_t+hkx_t^2\ \xrightarrow{h=1}\ x_{t+1}=x_t(1+kx_t)$$
 <p>每一步都是有限數 → 序列<b>無界但不會在有限整數時間爆發</b>，可以永遠迭代。模擬器沒有重現爆發這個定性特徵。</p><div class="note"><b>白話備註</b> Forward Euler 是一步一步加有限的數，加 1000 次也只是很大的數，不會變成「無限大」。所以它「看不到」真正的爆發。</div>
-<h4>Backward Euler（隱式）</h4>
+<h3 id="ch2-5-s3">Backward Euler（隱式）<a class="anc" href="#ch2-5-s3" aria-label="這一節的連結">#</a></h3>
 $$x_{t+1}=x_t+kx_{t+1}^2\ \Leftrightarrow\ kx_{t+1}^2-x_{t+1}+x_t=0\ \Rightarrow\ x_{t+1}=\frac{1-\sqrt{1-4kx_t}}{2k}$$
 <p>取負號根：當 $k\to0$ 時 $\frac{1-\sqrt{1-4kx_t}}{2k}\to x_t$（正號根 $\to\infty$，不合理）。需要判別式 $1-4kx_t\ge0$，所以</p>
 $$x_t>\frac1{4k}\ \Rightarrow\ \text{方法無法繼續（無實根）}$$
 <p>這「反映」了 ODE 的有限時間爆發：backward Euler 能偵測到可解性喪失（loss of solvability）。</p><div class="note"><b>白話備註</b> Forward 用「起點的速度」（已知，直接算）；Backward 用「終點的速度」（終點還不知道，所以要解一個方程）。這裡方程是二次方程 $ax^2+bx+c=0$，國中公式 $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$。根號裡 $b^2-4ac$ 是負數時沒有實數解。代入 $a=k,b=-1,c=x_t$：根號裡是 $1-4kx_t$。$x_t$ 大到 $\frac1{4k}$ 以上，就算不下去，這正好提醒你「真的解要爆了」。</div>
 <div class="box"><b>完整數值例</b> <span class="mine">自編練習</span>：$k=0.1$，$x_0=1$，$h=1$，$t^*=\frac{1}{0.1\cdot1}=10$，門檻 $\frac1{4k}=2.5$。
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>$t$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><td>真解 $\frac{1}{1-0.1t}$</td><td>1</td><td>1.111</td><td>1.25</td><td>1.429</td><td>1.667</td><td>2</td><td>2.5</td></tr>
@@ -468,51 +579,54 @@ $$x_t>\frac1{4k}\ \Rightarrow\ \text{方法無法繼續（無實根）}$$
 <tr><td>Backward</td><td>1</td><td>1.127</td><td>1.295</td><td>1.528</td><td>1.883</td><td>2.515</td><td>無解</td></tr>
 </tbody></table></div>
 Forward 低估、永不爆發；Backward 高估，$x_5=2.515>2.5$，$1-4kx_5&lt;0$，第 6 步無實根。<br>
-手算 $x_1$：$\sqrt{1-0.4}=\sqrt{0.6}=0.7746$，$x_1=\frac{1-0.7746}{0.2}=1.127$。</div><figure class="fig"><svg id="c-blow" data-h="300" role="img" aria-label="圖 6　 x=0.1x^2，x_0=1，h=1。灰色虛線真解在 t^*=10 衝到無限大；藍點 forward Euler 一直慢慢變大但永遠有限；紅點 backward Euler 長得比較快，在 x_5=2.515 超過 14k=2.5 後算不下去。"></svg><figcaption>圖 6　$\dot x=0.1x^2$，$x_0=1$，$h=1$。灰色虛線真解在 $t^*=10$ 衝到無限大；藍點 forward Euler 一直慢慢變大但永遠有限；紅點 backward Euler 長得比較快，在 $x_5=2.515$ 超過 $\frac1{4k}=2.5$ 後算不下去。</figcaption></figure>
-<h4>顯式 vs 隱式：為什麼有時要用 backward Euler <span class="ext">延伸</span></h4>
+手算 $x_1$：$\sqrt{1-0.4}=\sqrt{0.6}=0.7746$，$x_1=\frac{1-0.7746}{0.2}=1.127$。</div><figure class="fig"><svg id="c-blow" data-h="300" role="img" aria-label="圖 6　ẋ=0.1x^2，x_0=1，h=1。灰色虛線真解在 t*=10 衝到無限大；藍點 forward Euler 一直慢慢變大但永遠有限；紅點 backward Euler 長得比較快，在 x_5=2.515 超過 1/4k=2.5 後算不下去。"></svg><figcaption>圖 6　$\dot x=0.1x^2$，$x_0=1$，$h=1$。灰色虛線真解在 $t^*=10$ 衝到無限大；藍點 forward Euler 一直慢慢變大但永遠有限；紅點 backward Euler 長得比較快，在 $x_5=2.515$ 超過 $\frac1{4k}=2.5$ 後算不下去。</figcaption></figure>
+<h3 id="ch2-5-s4">顯式 vs 隱式：為什麼有時要用 backward Euler <span class="ext">延伸</span><a class="anc" href="#ch2-5-s4" aria-label="這一節的連結">#</a></h3>
 <p>講義的學習目標提到要理解 explicit（顯式，forward）和 implicit（隱式，backward）方法的行為差異。最簡單的例子是衰減 $\dot x=-x$（真解 $e^{-t}$ 一路降到 0）：</p>
 $$\text{Forward: }x_{n+1}=x_n-hx_n=(1-h)x_n,\qquad\text{Backward: }x_{n+1}=x_n-hx_{n+1}\Rightarrow x_{n+1}=\frac{x_n}{1+h}$$
 <p>Forward 每步乘 $(1-h)$：$h&lt;1$ 正常衰減；$1&lt;h&lt;2$ 正負跳動但還會縮小；$h>2$ 時 $|1-h|>1$，數值<b>爆掉</b>，可是真解明明在衰減！Backward 每步乘 $\frac1{1+h}$，不管 $h$ 多大都小於 1，永遠衰減。這就是為什麼「難算」的系統常用隱式方法：每步要解方程，但步長可以放大而不失控。這裡的 $|1-h|&lt;1$ 條件，和 Ch4 蛛網的 $|bd|&lt;1$ 是同一個道理。</p>
-<div class="widget"><b>互動：拉大步長看 forward Euler 失控</b><label class="rng"><span>步長 $h$</span><input type="range" id="w-st" min="0.1" max="2.6" step="0.1" value="0.5"><output id="w-st-o">0.5</output></label><figure class="fig"><svg id="c-st" data-h="240" role="img" aria-label=" x=-x，x_0=1。灰色虛線是真解，藍點 forward、紅點 backward。h>2 時藍點越跳越大。"></svg><figcaption>$\dot x=-x$，$x_0=1$。灰色虛線是真解，藍點 forward、紅點 backward。$h>2$ 時藍點越跳越大。</figcaption></figure><div class="readout" id="r-st"></div></div>
+<div class="widget"><b>互動：拉大步長看 forward Euler 失控</b><label class="rng"><span>步長 $h$</span><input type="range" id="w-st" min="0.1" max="2.6" step="0.1" value="0.5"><output id="w-st-o">0.5</output></label><figure class="fig"><svg id="c-st" data-h="240" role="img" aria-label="ẋ=-x，x_0=1。灰色虛線是真解，藍點 forward、紅點 backward。h大於 2 時藍點越跳越大。"></svg><figcaption>$\dot x=-x$，$x_0=1$。灰色虛線是真解，藍點 forward、紅點 backward。$h>2$ 時藍點越跳越大。</figcaption></figure><div class="readout" aria-live="polite" id="r-st"></div></div>
 <div class="box warn"><b>易混淆</b>：「unbounded（無界）」≠「finite-time blow-up（有限時間爆發）」。$e^{kt}$ 與 forward Euler 序列都無界，但只有 $\dot x=kx^2$ 的連續解在有限時間到無窮。</div>
 
-<p class="flow">把第 4、5 節合起來看，就是本章最重要的對照：同一個 Euler 方法，對 $\dot x=kx$ 是好模擬器（定性行為一樣：都指數成長），對 $\dot x=kx^2$ 卻是壞模擬器（模型會爆發，模擬器不會）。而 backward Euler 雖然數值也不準，卻用「算不下去」這件事提醒你模型出事了。所以評估模擬器不能只看數字誤差，<b>要看它有沒有保留模型的定性特徵</b>：會不會爆發、平衡點穩不穩、會不會週期循環。</p><h3>6. ODE 系統的平衡與穩定性（必考計算）</h3>
+<p class="flow">把第 4、5 節合起來看，就是本章最重要的對照：同一個 Euler 方法，對 $\dot x=kx$ 是好模擬器（定性行為一樣：都指數成長），對 $\dot x=kx^2$ 卻是壞模擬器（模型會爆發，模擬器不會）。而 backward Euler 雖然數值也不準，卻用「算不下去」這件事提醒你模型出事了。所以評估模擬器不能只看數字誤差，<b>要看它有沒有保留模型的定性特徵</b>：會不會爆發、平衡點穩不穩、會不會週期循環。</p><h2 id="ch2-6">6. ODE 系統的平衡與穩定性（必考計算）<a class="anc" href="#ch2-6" aria-label="這一節的連結">#</a></h2>
 <div class="note"><b>先看懂</b> 穩定性的生活版：<ul><li><b>Stable（sink）</b>：碗底的彈珠，推一下會滾回來。</li><li><b>Unstable（source）</b>：山頂的彈珠，推一下就滾走。</li><li><b>Saddle</b>：馬鞍，前後方向會滾回中間，左右方向會滑下去，所以整體不穩定。</li><li><b>Spiral</b>：水流進排水孔，繞著轉圈越轉越靠近（穩定）或越轉越遠（不穩定）。</li><li><b>Center</b>：繞同一圈永遠不靠近也不遠離。</li></ul>特徵值的實部就是「靠近還是遠離」：負 → 靠近，正 → 遠離。有虛部（$i$）→ 會轉圈。</div><p><b>Autonomous system</b>：$\dfrac{d\mathbf x}{dt}=F(\mathbf x)$，$\mathbf x(t)\in\mathbb R^n$。<b>Equilibrium</b> 是常數解，即 $F(\mathbf x)=0$ 的解。</p>
 <div class="box"><b>Theorem（講義）</b>：若 Jacobian 在平衡點的所有特徵值實部皆 &lt; 0，平衡點 <b>asymptotically stable</b>：全為實數 → <b>sink</b>；有複數 → <b>spiral point</b>（stable spiral）。<br>
 <span class="ext">延伸</span> 有特徵值實部 &gt; 0 → 不穩定（全正為 source；一正一負為 saddle）；純虛數 → center，線性化無法判斷。2×2 時：$\lambda^2-(\operatorname{tr}J)\lambda+\det J=0$；$\det J&lt;0$ → saddle；$\det J&gt;0,\ \operatorname{tr}J&lt;0$ → 穩定；$(\operatorname{tr}J)^2&lt;4\det J$ → 複數（spiral）。</div>
-<div class="deep"><b>「穩定」精確地說是什麼</b><p>講義定理說的是 <b>asymptotically stable（漸近穩定）</b>。它包含兩個條件：(1) 起點夠靠近平衡點，軌跡就永遠待在附近（這叫 Lyapunov stable）；(2) 而且最後會收斂到平衡點。LV 的 center 只滿足 (1)：一直在附近繞，但不收斂，所以是「穩定但不漸近穩定」。Sink 和 stable spiral 兩者都滿足。Jacobian 的定義、為什麼特徵值決定穩定性，見<a href="#ode">微分方程入門</a> 7.1 節。</p></div><h4>步驟</h4>
+<div class="deep"><b>「穩定」精確地說是什麼</b><p>講義定理說的是 <b>asymptotically stable（漸近穩定）</b>。它包含兩個條件：(1) 起點夠靠近平衡點，軌跡就永遠待在附近（這叫 Lyapunov stable）；(2) 而且最後會收斂到平衡點。LV 的 center 只滿足 (1)：一直在附近繞，但不收斂，所以是「穩定但不漸近穩定」。Sink 和 stable spiral 兩者都滿足。Jacobian 的定義、為什麼特徵值決定穩定性，見<a href="#ode-7-1">微分方程入門</a> 7.1 節。</p></div><h3 id="ch2-6-s1">步驟<a class="anc" href="#ch2-6-s1" aria-label="這一節的連結">#</a></h3>
 <ol class="steps"><li>解 $F(\mathbf x)=0$ 求所有平衡點。</li><li>算 Jacobian $J_{ij}=\partial F_i/\partial x_j$。</li><li>代入平衡點，求特徵值（2×2 用 trace/det）。</li><li>依實部正負與是否複數分類。</li></ol>
-<h4>例 1：Lotka–Volterra $\dot x=rx-axy,\ \dot y=-dy+bxy$</h4><div class="note"><b>Jacobian 怎麼填</b> Jacobian 怎麼填：第 1 列是第 1 條方程 $F_1=rx-axy$，分別對 $x$、$y$ 偏導 → $r-ay$、$-ax$；第 2 列是 $F_2=-dy+bxy$ → 對 $x$ 得 $by$，對 $y$ 得 $-d+bx$。填好後再把平衡點的數字代進去。</div>
+<h3 id="ch2-6-s2">例 1：Lotka–Volterra $\dot x=rx-axy,\ \dot y=-dy+bxy$<a class="anc" href="#ch2-6-s2" aria-label="這一節的連結">#</a></h3><div class="note"><b>Jacobian 怎麼填</b> Jacobian 怎麼填：第 1 列是第 1 條方程 $F_1=rx-axy$，分別對 $x$、$y$ 偏導 → $r-ay$、$-ax$；第 2 列是 $F_2=-dy+bxy$ → 對 $x$ 得 $by$，對 $y$ 得 $-d+bx$。填好後再把平衡點的數字代進去。</div>
 $$J(x,y)=\begin{pmatrix}r-ay & -ax\\ by & bx-d\end{pmatrix}$$
 <ul><li>$(0,0)$：$J=\operatorname{diag}(r,-d)$，特徵值 $r>0,\,-d&lt;0$ → saddle（不穩定）。</li>
 <li>$\left(\frac db,\frac ra\right)$：$J=\begin{pmatrix}0&-\frac{ad}{b}\\ \frac{br}{a}&0\end{pmatrix}$，$\lambda^2=-rd$，$\lambda=\pm i\sqrt{rd}$ → 純虛數，線性化判斷不了；靠守恆量 $H$ 知道軌跡是閉曲線（見 Ch3）。</li></ul>
-<h4>例 2：Logistic 獵物版本 $\dot x=rx(1-\frac xK)-axy,\ \dot y=-dy+bxy$</h4>
+<h3 id="ch2-6-s3">例 2：Logistic 獵物版本 $\dot x=rx(1-\frac xK)-axy,\ \dot y=-dy+bxy$<a class="anc" href="#ch2-6-s3" aria-label="這一節的連結">#</a></h3>
 <p>講義參數 $r=1,K=100,a=0.1,d=0.4,b=0.02$。</p>
 <ul><li>平衡點：$(0,0)$、$(K,0)=(100,0)$、內部點 $x^*=\frac db=20$，$y^*=\frac ra\left(1-\frac{x^*}{K}\right)=10(0.8)=8$。</li>
 <li>$J=\begin{pmatrix}r-\frac{2rx}{K}-ay & -ax\\ by & bx-d\end{pmatrix}$。在 $(20,8)$：$J=\begin{pmatrix}1-0.4-0.8&-2\\0.16&0\end{pmatrix}=\begin{pmatrix}-0.2&-2\\0.16&0\end{pmatrix}$。</li>
-<li>$\operatorname{tr}=-0.2$，$\det=0.32$，$\lambda=\frac{-0.2\pm\sqrt{0.04-1.28}}{2}=-0.1\pm0.557i$ → 實部負、複數 → <b>stable spiral</b>（模擬圖中軌跡螺旋收斂）。</li><div class="note"><b>白話備註</b> 解特徵值的完整過程：$\lambda^2-(\operatorname{tr})\lambda+\det=\lambda^2+0.2\lambda+0.32=0$。公式解 $\lambda=\frac{-0.2\pm\sqrt{0.04-1.28}}{2}=\frac{-0.2\pm\sqrt{-1.24}}{2}$。根號裡負 → 複數，$\sqrt{-1.24}\approx1.114i$，所以 $\lambda\approx-0.1\pm0.557i$。實部 $-0.1&lt;0$ 穩定，有 $i$ 會轉圈 → stable spiral。</div>
+<li>$\operatorname{tr}=-0.2$，$\det=0.32$，$\lambda=\frac{-0.2\pm\sqrt{0.04-1.28}}{2}=-0.1\pm0.557i$ → 實部負、複數 → <b>stable spiral</b>（模擬圖中軌跡螺旋收斂）。</li><li class="bare"><div class="note"><b>白話備註</b> 解特徵值的完整過程：$\lambda^2-(\operatorname{tr})\lambda+\det=\lambda^2+0.2\lambda+0.32=0$。公式解 $\lambda=\frac{-0.2\pm\sqrt{0.04-1.28}}{2}=\frac{-0.2\pm\sqrt{-1.24}}{2}$。根號裡負 → 複數，$\sqrt{-1.24}\approx1.114i$，所以 $\lambda\approx-0.1\pm0.557i$。實部 $-0.1&lt;0$ 穩定，有 $i$ 會轉圈 → stable spiral。</div></li>
 <li>$(100,0)$：$J=\begin{pmatrix}-1&-10\\0&bK-d\end{pmatrix}=\begin{pmatrix}-1&-10\\0&1.6\end{pmatrix}$ → 特徵值 $-1,1.6$ → saddle。</li></ul><figure class="fig"><svg id="c-spiral" data-h="300" role="img" aria-label="圖 7　Logistic LV 的相平面，從 (40,15) 出發。軌跡繞著平衡點 (20,8) 轉圈並越轉越小，就是 stable spiral 的樣子。比較圖 5：沒有 logistic 項時是繞固定的圈。"></svg><figcaption>圖 7　Logistic LV 的相平面，從 $(40,15)$ 出發。軌跡繞著平衡點 $(20,8)$ 轉圈並越轉越小，就是 stable spiral 的樣子。比較圖 5：沒有 logistic 項時是繞固定的圈。</figcaption></figure><details class="ex"><summary>算 $\dot x=x(2-x),\ \dot y=-y+xy$ 在內部平衡點的穩定性。</summary><div>內部平衡點：$\dot y=y(x-1)=0$ 且 $y\ne0$ → $x=1$；但 $\dot x=x(2-x)=1\neq0$，所以 $y\ne0$ 時沒有平衡點！只有 $y=0$ 的 $(0,0)$、$(2,0)$。<br>$J=\begin{pmatrix}2-2x&0\\y&x-1\end{pmatrix}$。$(0,0)$：特徵值 $2,-1$ → saddle。$(2,0)$：特徵值 $-2,1$ → saddle。<br>教訓：先老實解出平衡點，不要假設一定有「內部」平衡點。</div></details>
 <div class="box warn"><b>易混淆</b>：Jacobian 的每一列對應一條方程，每一行對應一個變數，順序別錯；「實部負」才穩定，不是「特徵值負」而已（複數時看實部）。</div>
-<p class="flow">穩定性分析在整門課的角色：它讓你<b>不用模擬就知道長期結果</b>，所以可以拿來檢查模擬器。講義在 LV 和 logistic LV 圖下面都問「Does our simulation capture the behavior correctly?」，答案就是用這裡的理論去比：理論說是 center（閉軌道），模擬卻往外螺旋，那就是模擬器的誤差；理論說是 stable spiral，模擬也往內收，那就對了。</p><h3>7. 可能考法</h3>
+<p class="flow">穩定性分析在整門課的角色：它讓你<b>不用模擬就知道長期結果</b>，所以可以拿來檢查模擬器。講義在 LV 和 logistic LV 圖下面都問「Does our simulation capture the behavior correctly?」，答案就是用這裡的理論去比：理論說是 center（閉軌道），模擬卻往外螺旋，那就是模擬器的誤差；理論說是 stable spiral，模擬也往內收，那就對了。</p><h2 id="ch2-7">7. 可能考法<a class="anc" href="#ch2-7" aria-label="這一節的連結">#</a></h2>
 <ul><li>選擇：哪個是 model、哪個是 simulator；改邊界條件是改模型還是改模擬器（改模擬器的觀察框架/假設）。</li>
 <li>計算：$t^*$；Euler 迭代 2–3 步；backward Euler 何時失效；Jacobian 分類。</li>
 <li>證明：$\dot x=kx^2$ 的解與爆發；backward Euler 條件。</li></ul>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ch1"><small>上一頁</small>Ch1 導論</a><a class="next" href="#ch3"><small>下一頁</small>Ch3 DESS</a></nav>
 </section>
 
-<!-- ============ CH3 ============ -->
-<section id="ch3">
-<h2><small>Lecture 3</small>DESS：微分方程系統規格</h2>
+<section class="view" id="ch3">
+<header class="chap">
+<p class="course">Lecture 3</p>
+<h1>DESS：微分方程系統規格</h1>
+</header>
 <div class="intro"><p>第三講的主角 DESS，全名 Differential Equation System Specification，可以譯作「微分方程系統規格」。前半 Differential Equation 說的是「用微分方程描述狀態怎麼變」，後半 System Specification 沿用第一講的用語，意思是一組把系統交代清楚的數學物件：狀態有哪些、外界怎麼影響它、我們觀察得到什麼。</p>
 <p>它和第二講的差別，就在「交代清楚」這幾個字。第二講只研究 $\dot x=F(x)$ 這條方程本身，怎麼解、怎麼模擬、平衡點穩不穩。第三講替這個關起來的盒子開了兩個口：一個入口 $u(t)$，讓抽菸的人、調溫度的釀酒師、操作推進器的工程師可以影響系統；一個出口 $y=\lambda(x)$，承認我們通常只量得到狀態的一部分。開了這兩個口，微分方程就從「一條方程」變成「一個可以控制、可以觀測的系統」，也正好對上第一講的 L3 State Transition。接下來的 DTSS 和 DEVS 會沿用同一個格式，只是把「狀態怎麼變」那一格換掉。</p>
 <p>這一講的另一半延續第二講的穩定性分析，但看的長期行為更豐富：守恆的閉軌道、會吸引的極限環、三維才會出現的混沌。</p></div><div class="goal">本章要懂：DESS 五元素 $(X,U,Y,F,\lambda)$；狀態 vs 輸出；autonomous vs controlled；能把文字描述轉成 DESS；平面系統的極限環與 Poincaré–Bendixson；3D 的混沌。</div>
-<h3>1. DESS 形式化（必考定義）</h3><p>一個 DESS 由五樣東西組成，可以用「一台被人操作、被人觀察的機器」來串起來理解：機器內部可能處於的所有狀況組成狀態空間 $X$；操作員能調的旋鈕組成輸入空間 $U$；儀表板上能讀到的數字組成輸出空間 $Y$；物理定律決定「目前狀態加上目前操作，狀態正以多快的速度往哪個方向變」，這就是轉移規則 $F$；最後，儀表板從內部狀態算出顯示值的方式，就是觀測函數 $\lambda$。寫成符號如下。</p>
+<h2 id="ch3-1">1. DESS 形式化（必考定義）<a class="anc" href="#ch3-1" aria-label="這一節的連結">#</a></h2><p>一個 DESS 由五樣東西組成，可以用「一台被人操作、被人觀察的機器」來串起來理解：機器內部可能處於的所有狀況組成狀態空間 $X$；操作員能調的旋鈕組成輸入空間 $U$；儀表板上能讀到的數字組成輸出空間 $Y$；物理定律決定「目前狀態加上目前操作，狀態正以多快的速度往哪個方向變」，這就是轉移規則 $F$；最後，儀表板從內部狀態算出顯示值的方式，就是觀測函數 $\lambda$。寫成符號如下。</p>
 <ul><li>State space $X\subseteq\mathbb R^n$；Input space $U\subseteq\mathbb R^m$；Output space $Y\subseteq\mathbb R^k$（講義 L3 寫 $k\le n$，L4 回顧寫 $k\le n+m$）</li>
 <li>State transition law（ODE）與 observation function $\lambda:X\to Y$</li></ul>
 $$\dot{\mathbf x}(t)=F(\mathbf x(t),\mathbf u(t)),\qquad \mathbf y(t)=\lambda(\mathbf x(t)),\qquad t\in\mathbb R$$
 <ul><li><b>Autonomous</b>：$\dot{\mathbf x}=F(\mathbf x)$。<b>Non-autonomous / controlled</b>：$\dot{\mathbf x}=F(\mathbf x,\mathbf u)$，加入輸入 $u(t)$ 把自治系統變成受控系統，根本改變軌跡。</li>
 <li>State vs Output：內部狀態可能高維，輸出只是能量到的部分，常是 noisy、partial、delayed。</li></ul><div class="note"><b>白話備註</b> 把系統想成一台<b>汽車</b>：<ul><li>$X$ 狀態：引擎內部的所有情況（轉速、油溫、位置、速度……）。</li><li>$U$ 輸入：你能控制的東西（油門、方向盤）。</li><li>$Y$ 輸出：儀表板上看得到的數字。</li><li>$F$：物理規則，決定狀態怎麼變。</li><li>$\lambda$：從內部狀態算出儀表板顯示什麼。</li></ul>Autonomous（自治）= 沒人開車，車自己滑；controlled（受控）= 有人踩油門轉方向盤。</div>
 
-<p class="flow">和 Ch2 比，DESS 加的兩樣東西各有用意。<b>輸入 $u$</b> 讓我們能談「控制」：吸菸室的抽菸速率、啤酒廠加多少麥汁、太空船噴哪個推進器。沒有輸入，模型只能預測，不能拿來做決策。<b>輸出 $\lambda$</b> 承認我們看不到全部：血糖機只量到血糖，看不到肝醣；太空船只收到延遲的感測訊號。這呼應 Ch1 的「狀態不一定看得到」，也是為什麼 Ch1 說好模型要能推估隱藏變數。</p><h3>2. 真實例子的 $X,U,Y$</h3>
+<p class="flow">和 Ch2 比，DESS 加的兩樣東西各有用意。<b>輸入 $u$</b> 讓我們能談「控制」：吸菸室的抽菸速率、啤酒廠加多少麥汁、太空船噴哪個推進器。沒有輸入，模型只能預測，不能拿來做決策。<b>輸出 $\lambda$</b> 承認我們看不到全部：血糖機只量到血糖，看不到肝醣；太空船只收到延遲的感測訊號。這呼應 Ch1 的「狀態不一定看得到」，也是為什麼 Ch1 說好模型要能推估隱藏變數。</p><h2 id="ch3-2">2. 真實例子的 $X,U,Y$<a class="anc" href="#ch3-2" aria-label="這一節的連結">#</a></h2>
 <table class="stack">
 <thead><tr><th>系統</th><th>State $x$</th><th>Input $u$</th><th>Output $y$</th></tr></thead>
 <tbody>
@@ -524,24 +638,24 @@ $$\dot{\mathbf x}(t)=F(\mathbf x(t),\mathbf u(t)),\qquad \mathbf y(t)=\lambda(\m
 </tbody></table>
 <p>探測器動力學：$\dot{\mathbf x}=\mathbf v$，$\dot{\mathbf v}=F_{gravity}(\mathbf x)+F_{thrusters}(\mathbf u)$。血糖安全範圍約 70–140 mg/dL，控制錯誤可致命。</p>
 
-<h3>3. 吸菸室：一階線性 ODE（必練計算）</h3>
+<h2 id="ch3-3">3. 吸菸室：一階線性 ODE（必練計算）<a class="anc" href="#ch3-3" aria-label="這一節的連結">#</a></h2>
 $$\frac{dx}{dt}=u(t)-\frac kV\,x(t)\qquad(k:\text{通風流量 m}^3/\text{min},\ V:\text{體積})$$
 <div class="note"><b>白話備註</b> <b>浴缸</b>類比：水龍頭以速度 $u$ 放水（抽菸），排水孔流走的速度跟浴缸裡的水量成正比（通風 $\frac kVx$）。水越多流越快，最後「進 = 出」時水位不變，這就是穩態：$u=\frac kVx\Rightarrow x=\frac{uV}{k}$。考試若只問穩態，直接令 $\dot x=0$ 就好，不用解整條式子。</div><p>積分因子 $\mu(t)=e^{kt/V}$：</p>
 $$\frac{d}{dt}\big(x\mu\big)=u\mu\ \Rightarrow\ x(t)=x_0e^{-kt/V}+e^{-kt/V}\int_0^tu(s)e^{ks/V}ds$$<div class="deep"><b>積分因子為什麼有效</b><p>方程 $\dot x+\frac kVx=u$ 的左邊不是任何東西的導數，沒辦法直接積分。積分因子的想法是：找一個函數 $\mu(t)$ 乘上去，讓左邊剛好變成乘積的導數 $(\mu x)^{\cdot}=\mu\dot x+\dot\mu x$。對照 $\mu\dot x+\mu\frac kVx$，只要 $\dot\mu=\frac kV\mu$，解得 $\mu=e^{kt/V}$。這樣左邊就變成 $(\mu x)^{\cdot}$，兩邊積分即可。前面「微分方程入門」3.6 節用「先找穩態」的方法得到同樣的答案，但積分因子的好處是 $u(t)$ 隨時間變化（例如分段抽菸）時也能用。</p></div>
 <div class="box"><b>常數輸入特例</b> <span class="ext">延伸</span>：$u(s)\equiv u$，
 $$x(t)=\frac{uV}{k}+\left(x_0-\frac{uV}{k}\right)e^{-kt/V},\qquad x(t)\to x_\infty=\frac{uV}{k}$$
 <span class="mine">自編練習</span>：$k/V=0.1\ \text{min}^{-1}$，$u=3$ mg/min，$x_0=0$：穩態 30 mg；$t=6$ 時 $x=30(1-e^{-0.6})=30(0.451)=13.5$ mg。<br>
-講義輸入：每支菸 6 分鐘、$u_{cig}=3$ mg/min；吸菸者 0–6、3–9、10–16、17–23 分鐘，所以 $u=3$（0–3）、$6$（3–6）、$3$（6–9）、$0$（9–10）、$3$（10–16）、$3$（17–23）、其他 0。分段常數 → 每段用上式接續（上一段終值當下一段初值）。</div><figure class="fig"><svg id="c-u" data-h="200" role="img" aria-label="圖 8　講義的抽菸輸入 u(t)（mg/min）：3–6 分鐘兩人同時抽，所以是 6。"></svg><figcaption>圖 8　講義的抽菸輸入 $u(t)$（mg/min）：3–6 分鐘兩人同時抽，所以是 6。</figcaption></figure><figure class="fig"><svg id="c-smoke" data-h="240" role="img" aria-label="圖 9　煙量 x(t)（mg），假設  kV=0.2/min（講義沒有給數值，此為示意）。有人抽菸時往上爬、沒人時按比例下降；虛線是 u=3 一直抽下去時的穩態 uVk=15。"></svg><figcaption>圖 9　煙量 $x(t)$（mg），假設 $\frac kV=0.2$/min（講義沒有給數值，此為示意）。有人抽菸時往上爬、沒人時按比例下降；虛線是 $u=3$ 一直抽下去時的穩態 $\frac{uV}{k}=15$。</figcaption></figure>
+講義輸入：每支菸 6 分鐘、$u_{cig}=3$ mg/min；吸菸者 0–6、3–9、10–16、17–23 分鐘，所以 $u=3$（0–3）、$6$（3–6）、$3$（6–9）、$0$（9–10）、$3$（10–16）、$3$（17–23）、其他 0。分段常數 → 每段用上式接續（上一段終值當下一段初值）。</div><figure class="fig"><svg id="c-u" data-h="200" role="img" aria-label="圖 8　講義的抽菸輸入 u(t)（mg/min）：3–6 分鐘兩人同時抽，所以是 6。"></svg><figcaption>圖 8　講義的抽菸輸入 $u(t)$（mg/min）：3–6 分鐘兩人同時抽，所以是 6。</figcaption></figure><figure class="fig"><svg id="c-smoke" data-h="240" role="img" aria-label="圖 9　煙量 x(t)（mg），假設 k/V=0.2/min（講義沒有給數值，此為示意）。有人抽菸時往上爬、沒人時按比例下降；虛線是 u=3 一直抽下去時的穩態 uV/k=15。"></svg><figcaption>圖 9　煙量 $x(t)$（mg），假設 $\frac kV=0.2$/min（講義沒有給數值，此為示意）。有人抽菸時往上爬、沒人時按比例下降；虛線是 $u=3$ 一直抽下去時的穩態 $\frac{uV}{k}=15$。</figcaption></figure>
 
-<h3>4. Lotka–Volterra 守恆量</h3>
+<h2 id="ch3-4">4. Lotka–Volterra 守恆量<a class="anc" href="#ch3-4" aria-label="這一節的連結">#</a></h2>
 $$H(x,y)=bx+ay-d\ln x-r\ln y$$
-<div class="note"><b>白話備註</b> $H$ 像登山地圖上的<b>等高線</b>：沿著軌跡走，高度 $H$ 永遠不變，所以只能沿同一圈等高線繞，繞回原點 → 週期循環。換個起點就是另一條等高線，所以這些圈「不吸引」。</div><p>沿軌跡 $H$ 為常數，所以軌跡是閉曲線 $H(x,y)=C$（週期解）。這些閉軌道<b>不吸引</b>（換初值就換一條軌道）。證明見<a href="#proofs">證明集</a>。</p>
+<div class="note"><b>白話備註</b> $H$ 像登山地圖上的<b>等高線</b>：沿著軌跡走，高度 $H$ 永遠不變，所以只能沿同一圈等高線繞，繞回原點 → 週期循環。換個起點就是另一條等高線，所以這些圈「不吸引」。</div><p>沿軌跡 $H$ 為常數，所以軌跡是閉曲線 $H(x,y)=C$（週期解）。這些閉軌道<b>不吸引</b>（換初值就換一條軌道）。證明見<a href="#proofs-5">證明集</a>。</p>
 <p>講義問「Does our simulation capture the behavior correctly?」：若數值軌跡向外或向內螺旋，就是模擬器（例如 Euler）的誤差，而非模型行為。</p>
 
-<div class="deep"><b>守恆量（constant of motion）在數學上是什麼</b><p>一個函數 $H(x,y)$ 如果沿著任何軌跡都不變，也就是 $\frac{d}{dt}H(x(t),y(t))=0$，就叫守恆量或首次積分（first integral）。用連鎖律，$\frac{dH}{dt}=H_x\dot x+H_y\dot y=H_xf+H_yg$，所以檢查守恆量只要驗證 $H_xf+H_yg=0$（見證明 P5）。它的意義是幾何的：軌跡被限制在 $H$ 的一條等高線上。LV 的 $H$ 等高線是繞著平衡點的閉曲線，所以軌跡必定是週期的；不同起點對應不同的 $H$ 值，也就是不同的圈，這就是它們「不吸引」的原因。</p></div><h3>5. Van der Pol 極限環（limit cycle）</h3>
+<div class="deep"><b>守恆量（constant of motion）在數學上是什麼</b><p>一個函數 $H(x,y)$ 如果沿著任何軌跡都不變，也就是 $\frac{d}{dt}H(x(t),y(t))=0$，就叫守恆量或首次積分（first integral）。用連鎖律，$\frac{dH}{dt}=H_x\dot x+H_y\dot y=H_xf+H_yg$，所以檢查守恆量只要驗證 $H_xf+H_yg=0$（見證明 P5）。它的意義是幾何的：軌跡被限制在 $H$ 的一條等高線上。LV 的 $H$ 等高線是繞著平衡點的閉曲線，所以軌跡必定是週期的；不同起點對應不同的 $H$ 值，也就是不同的圈，這就是它們「不吸引」的原因。</p></div><h2 id="ch3-5">5. Van der Pol 極限環（limit cycle）<a class="anc" href="#ch3-5" aria-label="這一節的連結">#</a></h2>
 $$\ddot x-\mu(1-x^2)\dot x+x=0\ \Longrightarrow\ \dot x=y,\quad \dot y=\mu(1-x^2)y-x,\qquad\mu>0$$
 <ul><li>唯一平衡 $(0,0)$ 不穩定：$J=\begin{pmatrix}0&1\\-1&\mu\end{pmatrix}$，$\operatorname{tr}=\mu>0$，$\det=1$ → 特徵值實部 $\mu/2>0$。</li>
-<li>有唯一、全域吸引的 limit cycle（與 LV 的閉軌道不同：LV 不吸引）。</li></ul><div class="note"><b>白話備註</b> <b>Limit cycle（極限環）</b>像操場跑道：不管從跑道內側還是外側出發，最後都會被吸到同一圈跑道上一直繞。LV 不一樣：起點不同，就繞不同的圈。</div><figure class="fig"><svg id="c-vdp" data-h="300" role="img" aria-label="圖 10　Van der Pol（=1.2）相平面。藍線從靠近原點的 (0.1,0) 出發往外轉，紅線從外面的 (3,3) 出發往內轉，最後都落在同一個圈上：這就是 limit cycle。"></svg><figcaption>圖 10　Van der Pol（$\mu=1.2$）相平面。藍線從靠近原點的 $(0.1,0)$ 出發往外轉，紅線從外面的 $(3,3)$ 出發往內轉，最後都落在同一個圈上：這就是 limit cycle。</figcaption></figure>
+<li>有唯一、全域吸引的 limit cycle（與 LV 的閉軌道不同：LV 不吸引）。</li></ul><div class="note"><b>白話備註</b> <b>Limit cycle（極限環）</b>像操場跑道：不管從跑道內側還是外側出發，最後都會被吸到同一圈跑道上一直繞。LV 不一樣：起點不同，就繞不同的圈。</div><figure class="fig"><svg id="c-vdp" data-h="300" role="img" aria-label="圖 10　Van der Pol（μ=1.2）相平面。藍線從靠近原點的 (0.1,0) 出發往外轉，紅線從外面的 (3,3) 出發往內轉，最後都落在同一個圈上：這就是 limit cycle。"></svg><figcaption>圖 10　Van der Pol（$\mu=1.2$）相平面。藍線從靠近原點的 $(0.1,0)$ 出發往外轉，紅線從外面的 $(3,3)$ 出發往內轉，最後都落在同一個圈上：這就是 limit cycle。</figcaption></figure>
 <div class="box"><b>Poincaré–Bendixson Theorem</b>：$\dot{\mathbf x}=F(\mathbf x)$ 為 $\mathbb R^2$ 開集上 $C^1$ 自治系統。若某軌道的 ω-limit set 非空、緊緻且只含有限個平衡點，則它是：(1) 一個平衡點；(2) 一個週期軌道（limit cycle）；(3) 有限個平衡點加上連接它們的 homoclinic / heteroclinic 軌道。<b>推論：平面系統不會有混沌吸引子。</b><br>
 套用到 van der Pol：(1) 平面自治；(2) 解有界（$V=\frac12x^2+\frac12y^2$ 在 $|x|>1$ 時遞減）；(3) 唯一平衡點且不穩定（軌道不會收斂到它）；(4) 只剩週期軌道。</div><div class="deep"><b>定理裡的名詞</b><ul>
 <li><b>ω-limit set</b>：軌跡在 $t\to\infty$ 時「無限次回到附近」的那些點的集合。軌跡收斂到一個點，ω-limit set 就是那個點；軌跡越來越貼近一個圈，ω-limit set 就是整個圈。它描述的是「最後的歸宿」。</li>
@@ -551,43 +665,46 @@ $$\ddot x-\mu(1-x^2)\dot x+x=0\ \Longrightarrow\ \dot x=y,\quad \dot y=\mu(1-x^2
 <li><b>Lyapunov 函數</b>：一個像「能量」的函數 $V\ge0$，沿軌跡的變化率 $\dot V=V_xf+V_yg$。若某區域內 $\dot V\le0$，軌跡在那裡只能往「低能量」走，所以出不去也飛不遠。van der Pol 的 $\dot V=\mu(1-x^2)y^2$：$|x|&lt;1$ 時能量增加（被推離原點），$|x|>1$ 時能量減少（被拉回），兩股力量把軌道夾在中間的極限環上。</li>
 </ul></div><div class="note"><b>白話備註</b> 為什麼平面上不會混沌？在平面上，軌跡就像不能交叉的車道（同一點只有一個前進方向）。不能交叉，又被關在有限區域裡，能做的只有：停到某點、或繞圈。要「亂繞又不重複」需要第三個方向可以從上面跨過去，所以混沌至少要 3 維（例如 Lorenz）。</div>
 
-<p class="flow">第 4、5 節是一組對照。兩者都會週期循環，但「被不被吸引」不同：LV 的每個起點有自己的圈，推一下就換到另一個圈；van der Pol 只有一個圈，推開了也會被拉回來。數學上，LV 有守恆量 $H$（像能量守恆，所以不會收斂也不會發散），van der Pol 沒有守恆量，靠 $\dot V=\mu(1-x^2)y^2$ 這種「內側加能量、外側耗能量」的機制把軌道夾到同一圈。</p><h3>6. 混沌：Lorenz 系統</h3>
+<p class="flow">第 4、5 節是一組對照。兩者都會週期循環，但「被不被吸引」不同：LV 的每個起點有自己的圈，推一下就換到另一個圈；van der Pol 只有一個圈，推開了也會被拉回來。數學上，LV 有守恆量 $H$（像能量守恆，所以不會收斂也不會發散），van der Pol 沒有守恆量，靠 $\dot V=\mu(1-x^2)y^2$ 這種「內側加能量、外側耗能量」的機制把軌道夾到同一圈。</p><h2 id="ch3-6">6. 混沌：Lorenz 系統<a class="anc" href="#ch3-6" aria-label="這一節的連結">#</a></h2>
 $$\dot x=\sigma(y-x),\quad \dot y=x(\rho-z)-y,\quad \dot z=xy-\beta z,\qquad \sigma=10,\ \rho=28,\ \beta=\tfrac83$$
 <ul><li>來源：Navier–Stokes + 熱傳，Fourier 截斷保留 3 個模態。$x$ 對流強度，$y$ 水平溫差，$z$ 垂直溫度剖面偏差；$\sigma$ Prandtl 數，$\rho$ Rayleigh 數，$\beta$ 幾何因子。</li>
 <li>3D，所以 Poincaré–Bendixson 不適用；吸引子是 fractal（蝴蝶翅膀）。</li>
-<div class="note"><b>白話備註</b> $\|\cdot\|$ 是「兩點之間的距離」。$\varepsilon_0$ 是一開始的微小誤差。$\lambda>0$ 時誤差像複利一樣滾大：每過 1 單位時間乘 $e^{\lambda}$。$\lambda=0.9$ 時每 0.77 單位時間誤差翻倍，所以天氣預報很難準超過幾天。</div><li>對初值敏感：$\|\mathbf x(t)-\tilde{\mathbf x}(t)\|\approx\varepsilon_0e^{\lambda t}$，$\lambda$ 為 Lyapunov exponent。$\lambda&lt;0$ 收斂（穩定平衡）；$\lambda=0$ 週期；$\lambda>0$ 混沌。</li></ul>
+<li class="bare"><div class="note"><b>白話備註</b> $\|\cdot\|$ 是「兩點之間的距離」。$\varepsilon_0$ 是一開始的微小誤差。$\lambda>0$ 時誤差像複利一樣滾大：每過 1 單位時間乘 $e^{\lambda}$。$\lambda=0.9$ 時每 0.77 單位時間誤差翻倍，所以天氣預報很難準超過幾天。</div></li><li>對初值敏感：$\|\mathbf x(t)-\tilde{\mathbf x}(t)\|\approx\varepsilon_0e^{\lambda t}$，$\lambda$ 為 Lyapunov exponent。$\lambda&lt;0$ 收斂（穩定平衡）；$\lambda=0$ 週期；$\lambda>0$ 混沌。</li></ul>
 <div class="deep"><b>混沌與 Lyapunov 指數的定義</b><p>混沌（chaos）不是「亂」，它同時滿足：規則完全確定（沒有隨機）、軌跡有界、不會收斂到平衡點或週期軌道、而且<b>對初值敏感</b>。最後一點用 Lyapunov 指數量化：兩條起點相距 $\delta_0$ 的軌跡，相距 $\delta(t)$，</p>$$\lambda=\lim_{t\to\infty}\frac1t\ln\frac{\|\delta(t)\|}{\|\delta_0\|}$$<p>也就是「距離平均每單位時間以 $e^{\lambda}$ 倍成長」。它和特徵值是同一類的量：特徵值描述平衡點附近的伸縮率，Lyapunov 指數描述沿著整條軌跡平均的伸縮率。$\lambda>0$ 時，任何微小的測量誤差都會被指數放大，所以混沌系統只能做短期預測。</p></div><div class="box"><b>計算</b>：Lorenz $\lambda\approx0.9$，誤差加倍時間 $e^{\lambda T}=2\Rightarrow T=\dfrac{\ln2}{\lambda}=\dfrac{0.693}{0.9}\approx0.77$。<br>
 <span class="mine">自編練習</span>：初始誤差 $10^{-6}$，誤差長到 1 需 $t=\frac{\ln10^6}{0.9}=\frac{13.8}{0.9}\approx15.4$。</div><figure class="fig"><svg id="c-lorenz" data-h="260" role="img" aria-label="圖 11　Lorenz 系統的 x(t)，兩個起點只差 10^-6。前 20 幾單位時間兩條線完全重疊，之後突然分家：這就是「對初值敏感」。"></svg><figcaption>圖 11　Lorenz 系統的 $x(t)$，兩個起點只差 $10^{-6}$。前 20 幾單位時間兩條線完全重疊，之後突然分家：這就是「對初值敏感」。</figcaption></figure>
 
-<details class="ex"><summary>把「水箱」寫成 DESS：水龍頭流量 $q(t)$ 可調，底部小孔流出速率與水量成正比（比例 $c$），我們只看得到水位高度（水箱底面積 $A$）。</summary><div>State：水量 $x(t)\in X=\mathbb R_{\ge0}$。Input：$u(t)=q(t)\in U=\mathbb R_{\ge0}$。Transition：$\dot x=F(x,u)=u-cx$。Output：$y=\lambda(x)=\frac xA\in Y=\mathbb R_{\ge0}$（高度 = 體積 ÷ 底面積）。參數：$c$、$A$。<br>注意：$c$、$A$ 是固定的參數，不是輸入；能從外面調的只有 $q(t)$。</div></details><details class="ex"><summary>Logistic 族群 $\dot x=rx(1-\frac xK)$，$r=1,K=100$：平衡點與穩定性？若 $x_0=10$，用 Euler $h=0.5$ 算一步。</summary><div>平衡點 $x=0$、$x=K=100$。$f'(x)=r(1-\frac{2x}K)$：$f'(0)=1>0$ 不穩定；$f'(100)=-1&lt;0$ 穩定。<br>Euler：$x_1=10+0.5\times1\times10\times(1-0.1)=10+4.5=14.5$。</div></details><p class="flow">到這裡為止，Ch1 列的四種定性行為都有了數學代表：平衡（logistic LV 的 stable spiral）、無界成長或爆發（Ch2 的 $\dot x=kx^2$）、振盪（LV 閉軌道、van der Pol 極限環）、混沌（Lorenz）。Poincaré–Bendixson 告訴你混沌最少要三個變數，所以看到平面系統，選項裡的「chaos」可以直接刪掉。</p><h3>7. 耦合系統：兩個 CSTR 槽</h3>
+<details class="ex"><summary>把「水箱」寫成 DESS：水龍頭流量 $q(t)$ 可調，底部小孔流出速率與水量成正比（比例 $c$），我們只看得到水位高度（水箱底面積 $A$）。</summary><div>State：水量 $x(t)\in X=\mathbb R_{\ge0}$。Input：$u(t)=q(t)\in U=\mathbb R_{\ge0}$。Transition：$\dot x=F(x,u)=u-cx$。Output：$y=\lambda(x)=\frac xA\in Y=\mathbb R_{\ge0}$（高度 = 體積 ÷ 底面積）。參數：$c$、$A$。<br>注意：$c$、$A$ 是固定的參數，不是輸入；能從外面調的只有 $q(t)$。</div></details><details class="ex"><summary>Logistic 族群 $\dot x=rx(1-\frac xK)$，$r=1,K=100$：平衡點與穩定性？若 $x_0=10$，用 Euler $h=0.5$ 算一步。</summary><div>平衡點 $x=0$、$x=K=100$。$f'(x)=r(1-\frac{2x}K)$：$f'(0)=1>0$ 不穩定；$f'(100)=-1&lt;0$ 穩定。<br>Euler：$x_1=10+0.5\times1\times10\times(1-0.1)=10+4.5=14.5$。</div></details><p class="flow">到這裡為止，Ch1 列的四種定性行為都有了數學代表：平衡（logistic LV 的 stable spiral）、無界成長或爆發（Ch2 的 $\dot x=kx^2$）、振盪（LV 閉軌道、van der Pol 極限環）、混沌（Lorenz）。Poincaré–Bendixson 告訴你混沌最少要三個變數，所以看到平面系統，選項裡的「chaos」可以直接刪掉。</p><h2 id="ch3-7">7. 耦合系統：兩個 CSTR 槽<a class="anc" href="#ch3-7" aria-label="這一節的連結">#</a></h2>
 $$\frac{dQ_1}{dt}=F_{1,in}C_1+F_{21}\frac{Q_2}{V_2}-F_{12}\frac{Q_1}{V_1},\qquad \frac{dQ_2}{dt}=F_{2,in}C_2+F_{12}\frac{Q_1}{V_1}-F_{21}\frac{Q_2}{V_2}-F_{out}\frac{Q_2}{V_2}$$
-<ul><div class="note"><b>白話備註</b> 兩個<b>水桶</b>用水管互相倒水，水裡溶了鹽。濃度 = 鹽量 ÷ 水量；每分鐘從水管帶走的鹽 = 每分鐘流過的水量 × 濃度。每個方程就是「鹽的變化速度 = 流進來的鹽 − 流出去的鹽」。</div><li>完美混合 → 濃度 $Q_i/V_i$；每項 = 流量 × 濃度。</li>
+<ul><li class="bare"><div class="note"><b>白話備註</b> 兩個<b>水桶</b>用水管互相倒水，水裡溶了鹽。濃度 = 鹽量 ÷ 水量；每分鐘從水管帶走的鹽 = 每分鐘流過的水量 × 濃度。每個方程就是「鹽的變化速度 = 流進來的鹽 − 流出去的鹽」。</div></li><li>完美混合 → 濃度 $Q_i/V_i$；每項 = 流量 × 濃度。</li>
 <li>State $(Q_1,Q_2)$，Input $(C_1,C_2)$，Output $y=Q_2/V_2$（出口感測器）。</li>
 <li>參數：$V_1,V_2$ 與所有流量固定。體積不變要求每槽入流=出流：$F_{12}=F_{1,in}+F_{21}$，$F_{2,in}+F_{12}=F_{21}+F_{out}$。</li>
 <li>Zeigler 觀點：每個槽是元件，管線是耦合結構（L4）。若流量也是控制輸入，槽內液量會隨時間變。</li></ul>
 <div class="box warn"><b>易混淆</b>：參數（parameter，固定常數如 $V$、流量） vs 輸入（input，外界可隨時間調的如 $C_1(t)$） vs 狀態（state，演化的如 $Q_i$） vs 輸出（量到的如 $Q_2/V_2$）。</div>
-<p class="flow">CSTR 是本章唯一的耦合例子，也是 Ch7 coupled DEVS 的預告：每個槽是一個元件，有自己的狀態 $Q_i$；管線把一個槽的輸出（濃度 × 流量）送進另一個槽當輸入。差別在 DESS 的耦合是連續的物質流，DEVS 的耦合是離散的事件訊息。</p><h3>8. 可能考法</h3>
+<p class="flow">CSTR 是本章唯一的耦合例子，也是 Ch7 coupled DEVS 的預告：每個槽是一個元件，有自己的狀態 $Q_i$；管線把一個槽的輸出（濃度 × 流量）送進另一個槽當輸入。差別在 DESS 的耦合是連續的物質流，DEVS 的耦合是離散的事件訊息。</p><h2 id="ch3-8">8. 可能考法<a class="anc" href="#ch3-8" aria-label="這一節的連結">#</a></h2>
 <ul><li>選擇：給文字描述選出正確的 $X,U,Y$；Poincaré–Bendixson 推論（平面無混沌）；$\lambda$ 正負意義；LV 閉軌道 vs vdP 極限環。</li>
 <li>計算：吸菸室常數輸入解；加倍時間；vdP 原點 Jacobian。</li>
 <li>證明：$H$ 守恆；$\dot V=\mu(1-x^2)y^2$；積分因子推導。</li></ul>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ch2"><small>上一頁</small>Ch2 模型與模擬器</a><a class="next" href="#ch4"><small>下一頁</small>Ch4 DTSS</a></nav>
 </section>
 
-<!-- ============ CH4 ============ -->
-<section id="ch4">
-<h2><small>Lecture 4</small>DTSS：離散時間系統規格</h2>
+<section class="view" id="ch4">
+<header class="chap">
+<p class="course">Lecture 4</p>
+<h1>DTSS：離散時間系統規格</h1>
+</header>
 <div class="intro"><p>DTSS 全名 Discrete Time System Specification，「離散時間系統規格」。和 DESS 對照，名字裡的 Differential Equation 換成了 Discrete Time，內容的變化也正是這樣：狀態、輸入、輸出、轉移、輸出函數五個組成不變，但時間不再連續流動，而是一格一格往前跳。因為沒有「一瞬間」可言，狀態的變化不能再用導數描述，改成直接給出下一步：$x_{t+1}=\delta(x_t,u_t)$。</p>
 <p>為什麼需要第二種規格？因為很多系統本來就是一步一步運作的：體重一天量一次，定速巡航每 50 毫秒讀一次車速，農夫一年決定一次養多少豬，Game of Life 一代一代更新。硬要把它們寫成微分方程反而不自然。這裡也要和第二講的 Euler 法分清楚：Euler 的步長是為了近似一條連續曲線而人為選的，越小越好；DTSS 的步長是系統本身的節奏，背後沒有一條「真正的連續版本」。</p>
 <p>這一講最後會看到細胞自動機的效率問題：每一步都要更新所有格子，哪怕幾乎沒有格子在變。這個抱怨直接帶出第五講。</p></div><div class="goal">本章要懂：DTSS 五元素與三種軌跡；能手算狀態表（delay、體重、定速巡航、蛛網）；細胞自動機是耦合 DTSS；CA（Cellular Automaton，細胞自動機）的限制引出 DEVS。</div>
-<h3>1. DTSS 形式化（必考定義）</h3><p>DTSS 的五個組成和 DESS 一一對應，只有轉移規則換了形式。DESS 的 $F$ 回答「現在變化得多快」，要積分才知道之後在哪；DTSS 的 $\delta$ 直接回答「下一步會在哪」，不需要積分，一步一步代進去就好。另一個小差別是輸出函數：講義的 DTSS 讓 $\lambda$ 同時看狀態和當下的輸入。</p>
+<h2 id="ch4-1">1. DTSS 形式化（必考定義）<a class="anc" href="#ch4-1" aria-label="這一節的連結">#</a></h2><p>DTSS 的五個組成和 DESS 一一對應，只有轉移規則換了形式。DESS 的 $F$ 回答「現在變化得多快」，要積分才知道之後在哪；DTSS 的 $\delta$ 直接回答「下一步會在哪」，不需要積分，一步一步代進去就好。另一個小差別是輸出函數：講義的 DTSS 讓 $\lambda$ 同時看狀態和當下的輸入。</p>
 $$x_{t+1}=\delta(x_t,u_t),\qquad y_t=\lambda(x_t,u_t),\qquad t\in\mathbb Z_{\ge0}$$
 <ul><li>$X$ 狀態空間、$U$ 輸入空間、$Y$ 輸出空間、$\delta:X\times U\to X$、$\lambda:X\times U\to Y$。</li>
 <li>Input trajectory：$u_0,u_1,u_2,\dots$；State trajectory：$x_0,\ x_1=\delta(x_0,u_0),\ x_2=\delta(x_1,u_1),\dots$；Output trajectory：$y_t=\lambda(x_t,u_t)$。</li>
 <li>Autonomous：$x_{t+1}=\delta(x_t)$（例：Game of Life）。</li></ul><div class="note"><b>白話備註</b> DTSS 就是<b>回合制遊戲</b>：每回合，根據「現在的狀態」和「這回合你按的按鍵」，算出下回合的狀態（$\delta$），並顯示一個畫面（$\lambda$）。三種 trajectory 就是三排紀錄：每回合按了什麼、每回合的狀態、每回合的畫面。</div>
 <div class="box warn"><b>易混淆</b>：DESS 的輸出 $\lambda:X\to Y$ 只看狀態；DTSS 講義寫 $\lambda:X\times U\to Y$，輸出可直接依賴當下輸入。</div>
 
-<p class="flow">一個常見混淆：Ch2 的 Euler 法 $x_{n+1}=x_n+hf(x_n)$ 長得跟 DTSS 一模一樣，那它算 DTSS 嗎？差別在<b>用途</b>。Euler 是用來<b>近似</b>一個連續模型的模擬器，步長 $h$ 是我們選的，越小越好；DTSS 的步長是系統<b>本身</b>的節奏（一天、一個交易期、一代），沒有「真正的連續版本」需要逼近。蛛網模型裡價格本來就一年才定一次，不是某條連續曲線的近似。</p><h3>2. Delay system（手算表必練）</h3>
+<p class="flow">一個常見混淆：Ch2 的 Euler 法 $x_{n+1}=x_n+hf(x_n)$ 長得跟 DTSS 一模一樣，那它算 DTSS 嗎？差別在<b>用途</b>。Euler 是用來<b>近似</b>一個連續模型的模擬器，步長 $h$ 是我們選的，越小越好；DTSS 的步長是系統<b>本身</b>的節奏（一天、一個交易期、一代），沒有「真正的連續版本」需要逼近。蛛網模型裡價格本來就一年才定一次，不是某條連續曲線的近似。</p><h2 id="ch4-2">2. Delay system（手算表必練）<a class="anc" href="#ch4-2" aria-label="這一節的連結">#</a></h2>
 <p>$X=U=Y=\{0,1\}$，$\delta(x,u)=u$，$\lambda(x,u)=u$。下一狀態 = 這一步輸入；輸出 = 這一步輸入。</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>time</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
 <tbody>
 <tr><td>input</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
@@ -596,11 +713,11 @@ $$x_{t+1}=\delta(x_t,u_t),\qquad y_t=\lambda(x_t,u_t),\qquad t\in\mathbb Z_{\ge0
 </tbody></table></div>
 <p>規律：state 是 input 右移一格（延遲一步），output 等於 input。</p><div class="note"><b>白話備註</b> 像<b>傳話慢一拍</b>：你這回合說的話（input），下回合才變成我的「記憶」（state）。填表技巧：state 那排從第 2 格開始，抄 input 那排往右挪一格；output 直接抄 input。</div>
 
-<h3>3. 體重模型（含飢餓天數）</h3>
+<h2 id="ch4-3">3. 體重模型（含飢餓天數）<a class="anc" href="#ch4-3" aria-label="這一節的連結">#</a></h2>
 <p>狀態 $(W_t,M_t,H_t)\in\mathbb R_{\ge0}^2\times\mathbb Z_{\ge0}$，輸入 $C_t$（kcal/天），輸出 $\lambda=W_t$。參數 $M_0,M_{min},W_0$。</p>
 $$W_{t+1}=W_t+\frac{C_t-M_t}{7700},\quad M_{t+1}=\begin{cases}\max(M_{min},0.99M_t)&H_t\ge4\\ M_t&1\le H_t\le3\\ \min(M_0,1.02M_t)&H_t=0\end{cases},\quad H_{t+1}=\begin{cases}1+H_t&M_t>C_t\\0&M_t\le C_t\end{cases}$$
 <div class="box"><b>手算</b> <span class="mine">自編練習</span>：$W_0=80$，$M_0=2500$，$H_0=0$，$C_t\equiv2000$，$M_{min}=1500$。注意更新都用<b>舊的</b> $(W_t,M_t,H_t)$。
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>$t$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
 <tbody>
 <tr><td>$W_t$</td><td>80</td><td>79.935</td><td>79.870</td><td>79.805</td><td>79.740</td><td>79.675</td><td>79.614</td></tr>
@@ -609,12 +726,12 @@ $$W_{t+1}=W_t+\frac{C_t-M_t}{7700},\quad M_{t+1}=\begin{cases}\max(M_{min},0.99M
 </tbody></table></div>
 <div class="note"><b>白話備註</b> $H_t$ 是一個<b>計數器</b>：「已經連續餓了幾天」。吃得比代謝少就 +1，吃夠了就歸零。連續餓 4 天以上，身體進入省電模式，代謝每天降 1%；完全不餓時代謝慢慢回升（最多回到原本的 $M_0$）。<br>大括號 $\begin{cases}\end{cases}$ 就是「if…else…」：看右邊條件符合哪一行，就用那一行的公式。</div>$t=0$：$H_0=0$ → $M_1=\min(2500,2550)=2500$。$t=4$：$H_4=4$ → $M_5=0.99\times2500=2475$。代謝率下降 → 減重變慢（代謝適應）。</div><figure class="fig"><svg id="c-weight" data-h="260" role="img" aria-label="圖 12　每天吃 2000 kcal、起始 80 kg，跑 140 天。藍線假設代謝率固定 2500（Ch1 模型），體重直線下降；紅線用 Ch4 的飢餓天數規則（假設 M_min=1500），代謝降到約 2000 後體重幾乎停住。"></svg><figcaption>圖 12　每天吃 2000 kcal、起始 80 kg，跑 140 天。藍線假設代謝率固定 2500（Ch1 模型），體重直線下降；紅線用 Ch4 的飢餓天數規則（假設 $M_{min}=1500$），代謝降到約 2000 後體重幾乎停住。</figcaption></figure>
 
-<h3>4. 定速巡航 Cruise control（混合離散/連續狀態）</h3>
+<h2 id="ch4-4">4. 定速巡航 Cruise control（混合離散/連續狀態）<a class="anc" href="#ch4-4" aria-label="這一節的連結">#</a></h2>
 <p>時間步 50 ms。狀態 $(v_t,r_t,c_t)\in\mathbb R^2\times\{0,1\}$（速度、目標速度、是否開啟）。輸入 $u_t=(p_t,b_t,s_t)$：油門、煞車 $\{0,1\}$、按鈕 $s_t\in\{\text{NONE},\text{SET},\text{RESUME}\}$。</p>
 $$v_{t+1}=\begin{cases}v_t+0.05(p_t-kv_t)&c_t=0\\ v_t+0.05\,m(r_t-v_t)&c_t=1\end{cases},\quad r_{t+1}=\begin{cases}r_t&s_t\in\{\text{NONE},\text{RESUME}\}\\ v_t&s_t=\text{SET}\end{cases},\quad c_{t+1}=\begin{cases}0&b_t=1\\1&b_t=0,\ s_t\in\{\text{SET},\text{RESUME}\}\\c_t&\text{otherwise}\end{cases}$$
 <p>$0.05$ 是時間間隔，$-kv_t$ 空氣阻力（$0.1\le k\le0.2$），$m$ 控制反應靈敏度。</p><div class="note"><b>白話備註</b> 看懂速度公式：<ul><li>定速沒開（$c_t=0$）：速度變化 = 時間 × (油門 − 空氣阻力)。</li><li>定速開了（$c_t=1$）：速度變化 = 時間 × $m$ × (目標 − 現在速度)。比目標慢就加速，比目標快就減速，差越多修正越多。</li></ul>按 SET：把「現在的速度」存成目標。踩煞車：定速關掉。</div>
 <div class="box"><b>手算</b> <span class="mine">自編練習</span>：$k=0.1$，$m=2$，初始 $(v,r,c)=(20,0,0)$。
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>$t$</th><th>$(v_t,r_t,c_t)$</th><th>輸入 $(p,b,s)$</th><th>計算</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>(20, 0, 0)</td><td>(4, 0, SET)</td><td>$c_0=0$：$v_1=20+0.05(4-2)=20.1$；$r_1=v_0=20$；$c_1=1$</td></tr>
@@ -624,7 +741,7 @@ $$v_{t+1}=\begin{cases}v_t+0.05(p_t-kv_t)&c_t=0\\ v_t+0.05\,m(r_t-v_t)&c_t=1\end
 </tbody></table></div>
 關鍵：速度更新看<b>當前</b> $c_t$，不是 $c_{t+1}$；煞車優先於按鈕。</div>
 
-<h3>5. 蛛網模型 Cobweb（必考計算＋證明）</h3>
+<h2 id="ch4-5">5. 蛛網模型 Cobweb（必考計算＋證明）<a class="anc" href="#ch4-5" aria-label="這一節的連結">#</a></h2>
 $$Q_{t+1}=a+bP_t\ (\text{supply}),\quad P_{t+1}=c-dQ_{t+1}\ (\text{demand})\ \Rightarrow\ P_{t+1}=(c-da)-bd\,P_t$$
 $$P^*=\frac{c-ad}{1+bd},\qquad P_t=P^*+(P_0-P^*)(-bd)^t$$
 <ul><li>$|bd|&lt;1$：收斂到 $P^*$。其中 $0&lt;bd&lt;1$ → 交替（上下跳）收斂；$-1&lt;bd&lt;0$ → 單調收斂。</li>
@@ -636,45 +753,48 @@ $$P^*=\frac{c-ad}{1+bd},\qquad P_t=P^*+(P_0-P^*)(-bd)^t$$
 <li>平衡：$P^*=\frac{c-ad}{1+bd}=\frac{90}{1.5}=60$。</li>
 <li>$bd=0.5$，$|bd|&lt;1$ → 收斂；$bd>0$ → 上下交替。</li>
 <li>手算：$P_1=90-40=50$，$P_2=90-25=65$，$P_3=90-32.5=57.5$，$P_4=61.25$。離 $P^*$ 的距離 $20,-10,5,-2.5,1.25$：每次乘 $-0.5$。</li>
-<li>用公式驗證：$P_3=60+20\times(-0.5)^3=60-2.5=57.5$ ✓。</li></ol></div><figure class="fig"><svg id="c-cobt" data-h="260" role="img" aria-label="圖 13　價格隨時間：藍點是本題（bd=0.5），上下跳並收斂到 60；紅點是講義參數（bd=1.05），在 24.39 附近越跳越大。"></svg><figcaption>圖 13　價格隨時間：藍點是本題（$bd=0.5$），上下跳並收斂到 60；紅點是講義參數（$bd=1.05$），在 24.39 附近越跳越大。</figcaption></figure><figure class="fig"><svg id="c-cobw" data-h="320" role="img" aria-label="圖 14　蛛網圖（cobweb diagram），本題。橫軸今年價格 P_t、縱軸明年價格 P_t+1。從 P_0=80 出發：往上碰到紅線（P_t+1=90-0.5P_t）讀出明年價，再水平走到灰色對角線（P_t+1=P_t）把它變成新的今年價，重複。路線像蜘蛛網一樣往內收到交點 P^*=60。"></svg><figcaption>圖 14　蛛網圖（cobweb diagram），本題。橫軸今年價格 $P_t$、縱軸明年價格 $P_{t+1}$。從 $P_0=80$ 出發：往上碰到紅線（$P_{t+1}=90-0.5P_t$）讀出明年價，再水平走到灰色對角線（$P_{t+1}=P_t$）把它變成新的今年價，重複。路線像蜘蛛網一樣往內收到交點 $P^*=60$。</figcaption></figure>
+<li>用公式驗證：$P_3=60+20\times(-0.5)^3=60-2.5=57.5$ ✓。</li></ol></div><figure class="fig"><svg id="c-cobt" data-h="260" role="img" aria-label="圖 13　價格隨時間：藍點是本題（bd=0.5），上下跳並收斂到 60；紅點是講義參數（bd=1.05），在 24.39 附近越跳越大。"></svg><figcaption>圖 13　價格隨時間：藍點是本題（$bd=0.5$），上下跳並收斂到 60；紅點是講義參數（$bd=1.05$），在 24.39 附近越跳越大。</figcaption></figure><figure class="fig"><svg id="c-cobw" data-h="320" role="img" aria-label="圖 14　蛛網圖（cobweb diagram），本題。橫軸今年價格 P_t、縱軸明年價格 P_t+1。從 P_0=80 出發：往上碰到紅線（P_t+1=90-0.5P_t）讀出明年價，再水平走到灰色對角線（P_t+1=P_t）把它變成新的今年價，重複。路線像蜘蛛網一樣往內收到交點 P*=60。"></svg><figcaption>圖 14　蛛網圖（cobweb diagram），本題。橫軸今年價格 $P_t$、縱軸明年價格 $P_{t+1}$。從 $P_0=80$ 出發：往上碰到紅線（$P_{t+1}=90-0.5P_t$）讀出明年價，再水平走到灰色對角線（$P_{t+1}=P_t$）把它變成新的今年價，重複。路線像蜘蛛網一樣往內收到交點 $P^*=60$。</figcaption></figure>
 
-<p class="flow">蛛網的收斂條件可以和 Ch2 的連續穩定性對照，這是理解「離散 vs 連續」很好的一個角度 <span class="ext">延伸</span>：連續系統 $\dot e=\lambda e$ 的解是 $e_0e^{\lambda t}$，看 $\lambda$ 的<b>正負</b>（實部 &lt; 0 穩定）；離散系統 $e_{t+1}=m\,e_t$ 的解是 $e_0m^t$，看 $m$ 的<b>大小</b>（$|m|&lt;1$ 穩定）。蛛網的 $m=-bd$。所以「穩定」在連續世界是「負」，在離散世界是「絕對值小於 1」。負的 $m$ 還會讓誤差正負交替，這是連續的一維系統做不到的。</p><div class="widget"><b>互動：拉動 $bd$ 看收斂與發散</b><p>固定 $P^*=50$、$P_0=80$，只改反應強度 $bd$。注意 $bd=1$ 時會在兩個價格之間永遠來回（不收斂也不發散）。</p><label class="rng"><span>$bd$</span><input type="range" id="w-bd" min="0.2" max="1.3" step="0.05" value="0.7"><output id="w-bd-o">0.7</output></label><div class="readout" id="r-cw"></div><div class="grid4"><div><figure class="fig"><svg id="c-cw" data-h="280" role="img" aria-label="蛛網圖：藍色路線在紅線（規則）和灰色對角線之間來回。"></svg><figcaption>蛛網圖：藍色路線在紅線（規則）和灰色對角線之間來回。</figcaption></figure></div><div><figure class="fig"><svg id="c-cwt" data-h="280" role="img" aria-label="同一組數字畫成價格對時間。"></svg><figcaption>同一組數字畫成價格對時間。</figcaption></figure></div></div></div><h3>6. 細胞自動機 Cellular Automata（耦合 DTSS）</h3>
+<p class="flow">蛛網的收斂條件可以和 Ch2 的連續穩定性對照，這是理解「離散 vs 連續」很好的一個角度 <span class="ext">延伸</span>：連續系統 $\dot e=\lambda e$ 的解是 $e_0e^{\lambda t}$，看 $\lambda$ 的<b>正負</b>（實部 &lt; 0 穩定）；離散系統 $e_{t+1}=m\,e_t$ 的解是 $e_0m^t$，看 $m$ 的<b>大小</b>（$|m|&lt;1$ 穩定）。蛛網的 $m=-bd$。所以「穩定」在連續世界是「負」，在離散世界是「絕對值小於 1」。負的 $m$ 還會讓誤差正負交替，這是連續的一維系統做不到的。</p><div class="widget"><b>互動：拉動 $bd$ 看收斂與發散</b><p>固定 $P^*=50$、$P_0=80$，只改反應強度 $bd$。注意 $bd=1$ 時會在兩個價格之間永遠來回（不收斂也不發散）。</p><label class="rng"><span>$bd$</span><input type="range" id="w-bd" min="0.2" max="1.3" step="0.05" value="0.7"><output id="w-bd-o">0.7</output></label><div class="readout" aria-live="polite" id="r-cw"></div><div class="grid4"><div><figure class="fig"><svg id="c-cw" data-h="280" role="img" aria-label="蛛網圖：藍色路線在紅線（規則）和灰色對角線之間來回。"></svg><figcaption>蛛網圖：藍色路線在紅線（規則）和灰色對角線之間來回。</figcaption></figure></div><div><figure class="fig"><svg id="c-cwt" data-h="280" role="img" aria-label="同一組數字畫成價格對時間。"></svg><figcaption>同一組數字畫成價格對時間。</figcaption></figure></div></div></div><h2 id="ch4-6">6. 細胞自動機 Cellular Automata（耦合 DTSS）<a class="anc" href="#ch4-6" aria-label="這一節的連結">#</a></h2>
 <p>CA 由：格點集合 $I$；有限狀態集 $X$；鄰域函數 $N:I\to\mathcal P(I)$；局部轉移函數 $\delta:X^{|N(i)|+1}\to X$。同步更新：</p>
 $$x_i(t+1)=\delta\big(x_i(t),x_{N(i)}(t)\big),\quad i\in I$$
 <div class="deep"><b>CA 定義裡的符號</b><p>$\mathcal P(I)$ 是 $I$ 的所有子集合，$N:I\to\mathcal P(I)$ 就是「給每個格點一份鄰居名單」。Moore 鄰域寫成 $N(i,j)=\{(i+a,j+b):a,b\in\{-1,0,1\},(a,b)\ne(0,0)\}$，共 8 格。$X^{|N(i)|+1}$ 是「自己加上所有鄰居」的狀態排成的一組，Moore 鄰域時是 9 個狀態，所以局部規則 $\delta:X^9\to X$ 吃 9 個 0/1、吐出 1 個 0/1。Game of Life 可能的輸入組合只有 $2^9=512$ 種，整個規則其實就是一張 512 列的表。</p></div><p>每個格點是一個元件 → coupled-component model。Game of Life：$X=\{0,1\}$，$N(i)$ 為 Moore 鄰域（8 格）。</p><div class="note"><b>白話備註</b> 細胞自動機 = 一大片小格子，每格是一個只看自己和鄰居的小機器，大家同時按同一個節拍更新。$N(i)$ 就是「格子 $i$ 的鄰居名單」。</div>
-<h4>森林火災（Forest fire，耦合 DTSS）</h4>
+<h3 id="ch4-6-s1">森林火災（Forest fire，耦合 DTSS）<a class="anc" href="#ch4-6-s1" aria-label="這一節的連結">#</a></h3>
 <p>$X=\{\text{Unburned},\text{Burning},\text{Burned}\}$，$x_i(t+1)=\delta_i(x_i(t),x_{N(i)}(t),u_i(t))$，$u_i$ 為風、坡度、植被。$\text{Cell}_i=(X_i,U_i,Y_i,\delta_i,\lambda_i)$，$\text{Forest}=\text{Couple}(\text{Cell}_1,\dots,\text{Cell}_n)$。</p>
 <ol><li>Unburned → Burning：若至少一鄰居在燒，機率 $p_{burn}$</li><li>Burning → Burned：一步後確定發生</li><li>Burned → Burned（absorbing）</li><li>無燃料的格子永不燃燒</li></ol>
 $$p_{burn}=p_0(1+p_{veg})(1+p_{dens})\,p_w\,p_s,\qquad p_w=\exp\!\big[V(c_1+c_2(\cos\theta-1))\big],\qquad p_s=\exp(a_s\theta_s)$$
 <p>$p_{veg}$：無植被 −1.0、耕地 −0.4、森林 0.4、灌木 0.4；$p_{dens}$：稀疏 −0.3、正常 0、茂密 0.3。$\theta$ 為風向與火蔓延方向夾角，$\theta_s$ 坡角。</p><div class="note"><b>白話備註</b> 著火機率 = 基本機率 × 各種調整倍數。$1+p_{veg}$：森林是 $1.4$ 倍（更易燒），耕地是 $0.6$ 倍。風：順風（$\cos0=1$）燒得快；逆風（$\cos\pi=-1$）燒得慢。坡度越陡燒得越快。</div>
 <div class="box"><b>計算</b> <span class="mine">自編練習</span>：$p_0=0.5$，森林、茂密、無風（$V=0\Rightarrow p_w=1$）、平地（$\theta_s=0\Rightarrow p_s=1$）：$p_{burn}=0.5(1.4)(1.3)=0.91$。耕地稀疏：$0.5(0.6)(0.7)=0.21$。無植被：$1+p_{veg}=0\Rightarrow p_{burn}=0$（對應規則 4）。順風 $\theta=0$：$p_w=e^{Vc_1}$ 最大；逆風 $\theta=\pi$：$p_w=e^{V(c_1-2c_2)}$ 最小。</div>
 
-<h3>7. CA 的限制 → 為何需要 DEVS</h3>
-<ul><div class="note"><b>白話備註</b> $O(N)$ 的意思是「工作量跟格子數 $N$ 成正比」。100 萬格，就算只有 3 格在變，每步也要檢查 100 萬次。</div><li>同步全域更新：沒活動的格子也要更新（模擬沒效率，$O(N)$/步）。</li>
+<h2 id="ch4-7">7. CA 的限制 → 為何需要 DEVS<a class="anc" href="#ch4-7" aria-label="這一節的連結">#</a></h2>
+<ul><li class="bare"><div class="note"><b>白話備註</b> $O(N)$ 的意思是「工作量跟格子數 $N$ 成正比」。100 萬格，就算只有 3 格在變，每步也要檢查 100 萬次。</div></li><li>同步全域更新：沒活動的格子也要更新（模擬沒效率，$O(N)$/步）。</li>
 <li>固定時間步：不同時間尺度的過程難以表達（燃燒時間被迫為一步）。</li>
 <li>鄰域結構僵硬：難以表達非局部飛火（spotting）或動態連結。</li>
 <li>Game of Life 無控制輸入、沒有內部/外部事件之分。</li>
 <li>組合性差：不同速度的子系統難以耦合。</li></ul>
 <p>DEVS 提供：非同步事件排程、明確的內部/外部轉移、階層耦合、模組化與可組合性。</p>
-<p class="flow">細胞自動機在課程裡出現了三次，每次角色不同：Ch1 是「簡單規則產生複雜行為」的例子；Ch2 是「一個模型、多個模擬器」的例子；這裡是「耦合 DTSS」的標準形式，也是讓我們看到它的極限的例子。到了 Ch5，它又會以 fitness 版本出現，變成事件驅動的例子。</p><h3>8. 可能考法</h3>
+<p class="flow">細胞自動機在課程裡出現了三次，每次角色不同：Ch1 是「簡單規則產生複雜行為」的例子；Ch2 是「一個模型、多個模擬器」的例子；這裡是「耦合 DTSS」的標準形式，也是讓我們看到它的極限的例子。到了 Ch5，它又會以 fitness 版本出現，變成事件驅動的例子。</p><h2 id="ch4-8">8. 可能考法<a class="anc" href="#ch4-8" aria-label="這一節的連結">#</a></h2>
 <ul><li>選擇：DTSS 元素；哪個是 autonomous；CA 的限制；forest fire 為何是 coupled DTSS。</li>
 <li>計算：填 delay 表；體重/巡航幾步；蛛網 $P^*$ 與收斂判斷；$p_{burn}$。</li>
 <li>證明：蛛網解公式與收斂條件。</li></ul>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ch3"><small>上一頁</small>Ch3 DESS</a><a class="next" href="#ch5"><small>下一頁</small>Ch5 離散事件</a></nav>
 </section>
 
-<!-- ============ CH5 ============ -->
-<section id="ch5">
-<h2><small>Lecture 5</small>離散事件機制（Discrete Event Machinery）</h2>
+<section class="view" id="ch5">
+<header class="chap">
+<p class="course">Lecture 5</p>
+<h1>離散事件機制（Discrete Event Machinery）</h1>
+</header>
 <div class="intro"><p>第五講沒有引進新的規格，它處理的是第四講結尾留下的效率問題。一個一百萬格的細胞自動機，如果每一步只有三格在變，卻還是要檢查一百萬格，大部分的計算都在確認「沒事」。第五講的想法是換一種時鐘：不再固定每一步檢查一次，而是預測「下一件事什麼時候會發生」，直接把時間跳過去，這叫事件驅動（event-driven）模擬。</p>
 <p>這一講仍停在演算法和直覺的層次：怎麼預測事件時間、怎麼用事件列表排序、什麼時候要取消預測。第六、七講才把這些做法寫成正式的 DEVS 規格。</p></div><div class="goal">本章要懂：time-driven vs event-driven；internal vs external event；從連續狀態預測事件時間；事件模擬主迴圈（預測→排序→跳到最早→執行→重排程）；model 與 simulator 的分工。</div>
-<h3>1. Time-driven vs Event-driven</h3><p>先看清楚我們想改進的東西。到第四講為止，所有模擬都是時間驅動（time-driven）的：時鐘固定往前走一步，每走一步就把所有元件都更新一次。這個做法簡單可靠，但當大部分元件都沒變化時，它浪費了大部分的計算。</p>
+<h2 id="ch5-1">1. Time-driven vs Event-driven<a class="anc" href="#ch5-1" aria-label="這一節的連結">#</a></h2><p>先看清楚我們想改進的東西。到第四講為止，所有模擬都是時間驅動（time-driven）的：時鐘固定往前走一步，每走一步就把所有元件都更新一次。這個做法簡單可靠，但當大部分元件都沒變化時，它浪費了大部分的計算。</p>
 <ul><li>Time-driven：選 $\Delta t$，每步更新所有元件，$N$ 個元件每步 $O(N)$，就算很少元件變。</li>
 <li>大部分格子處於 <b>quiescent（靜止）</b>狀態：若自己和鄰居都靜止，就不會變。</li>
 <li><b>Event</b> = 狀態改變。令 $E_t$ 為時刻 $t$ 改變的格子，$N(E_t)$ 其鄰居，下一步候選集合：</li></ul>
 $$C_{t+1}=E_t\cup N(E_t)$$
-<p>其他格子在 $t+1$ 不可能改變（證明見<a href="#proofs">證明集</a>）。</p><div class="note"><b>白話備註</b> Time-driven 像<b>每分鐘看一次錶</b>，不管有沒有事；event-driven 像<b>設鬧鐘</b>，時間直接跳到下一件事發生的時候。<br>$C_{t+1}=E_t\cup N(E_t)$ 的白話：上一步「有變的格子」和「它們的鄰居」才可能變；其他區域上一步風平浪靜，這一步也一定風平浪靜。$\cup$ 是「合併兩個集合」。</div>
+<p>其他格子在 $t+1$ 不可能改變（證明見<a href="#proofs-12">證明集</a>）。</p><div class="note"><b>白話備註</b> Time-driven 像<b>每分鐘看一次錶</b>，不管有沒有事；event-driven 像<b>設鬧鐘</b>，時間直接跳到下一件事發生的時候。<br>$C_{t+1}=E_t\cup N(E_t)$ 的白話：上一步「有變的格子」和「它們的鄰居」才可能變；其他區域上一步風平浪靜，這一步也一定風平浪靜。$\cup$ 是「合併兩個集合」。</div>
 
-<h3>2. Fitness-based Game of Life（事件版本）</h3>
+<h2 id="ch5-2">2. Fitness-based Game of Life（事件版本）<a class="anc" href="#ch5-2" aria-label="這一節的連結">#</a></h2>
 <ul><li>每格有連續 fitness $f(t)$。死細胞初始 $f=-2$。</li>
 <li>活鄰居數 $n=3$：$f$ 以斜率 $+1$ 上升，飽和於 $6$。$n=2$：不變。$n\notin\{2,3\}$：斜率 $-2$ 下降。</li>
 <li>$f$ 上升穿過 0 → 誕生；$f$ 下降穿過 0 → 死亡，並重設 $f=-2$。</li>
@@ -690,7 +810,7 @@ $$\text{Dead}\to\text{Alive}\ (n=3,\ f&lt;0):\ \Delta t=-f,\qquad \text{Alive}\t
 <li>$t=4.5$：外部事件 $n\to2$。此時 $f=2-2(0.5)=1$，斜率 0 → <b>取消</b> $t=5$ 的死亡事件。</li>
 <li>$t=7$：外部事件 $n\to1$。$f=1$，預測死亡 $7+0.5=7.5$；無干擾則 $t=7.5$ 死亡，$f$ 重設為 $-2$。</li></ol></div><figure class="fig"><svg id="c-fit" data-h="280" role="img" aria-label="圖 15　上面單格例子的 fitness f(t)。斜率代表環境：上坡（3 個鄰居）、平（2 個）、下坡（其他）。灰色虛線是 t=4 時預測「t=5 死亡」，但 t=4.5 鄰居數變了，預測被取消。"></svg><figcaption>圖 15　上面單格例子的 fitness $f(t)$。斜率代表環境：上坡（3 個鄰居）、平（2 個）、下坡（其他）。灰色虛線是 $t=4$ 時預測「$t=5$ 死亡」，但 $t=4.5$ 鄰居數變了，預測被取消。</figcaption></figure>
 
-<p class="flow">fitness 版 Game of Life 是一個<b>混合</b>系統：fitness 在事件之間連續變化（像 DESS，但斜率是常數，所以很好算），生死是離散事件（像 DEVS）。正因為兩次事件之間 $f$ 是直線，我們才能用「距離 ÷ 速度」精確預測下次事件的時間。如果 $f$ 的變化是複雜的曲線，就得解方程或用數值方法找它什麼時候穿過 0。</p><h3>3. 事件模擬主迴圈（core simulation kernel）</h3>
+<p class="flow">fitness 版 Game of Life 是一個<b>混合</b>系統：fitness 在事件之間連續變化（像 DESS，但斜率是常數，所以很好算），生死是離散事件（像 DEVS）。正因為兩次事件之間 $f$ 是直線，我們才能用「距離 ÷ 速度」精確預測下次事件的時間。如果 $f$ 的變化是複雜的曲線，就得解方程或用數值方法找它什麼時候穿過 0。</p><h2 id="ch5-3">3. 事件模擬主迴圈（core simulation kernel）<a class="anc" href="#ch5-3" aria-label="這一節的連結">#</a></h2>
 <ol class="steps"><li>初始化 $t=0$ 的狀態。</li>
 <li>從當前狀態預測所有未來 internal events（假設無外部事件干擾）。</li>
 <li>存入依時間排序的 <b>event list</b>。</li>
@@ -700,12 +820,12 @@ $$t_{next}=\min_i\{t+\tau_i(x_i(t))\}$$
 <p>跳到 $t_{next}$ 時：連續變數以解析方式更新到新時間；只有 imminent（即將發生的）元件做離散改變；鄰居可能收到外部事件；先前排定的事件可能被取消/重排。</p>
 <div class="note"><b>白話備註</b> Internal event = <b>自己設的鬧鐘</b>（我知道 3 點會響）。External event = <b>別人突然打電話</b>（無法預知），而且可能讓你取消原本的鬧鐘。</div><div class="box warn"><b>易混淆</b>：internal event 可由當前狀態預測；external event 不可預測，且可能搶先（pre-empt）internal event。同一事件對不同元件角色不同：A 格的誕生是 A 的 internal event，卻是 A 鄰居的 external event。</div>
 
-<p class="flow">internal 和 external 的分類是<b>相對於某個元件</b>說的，這是考試最常設陷阱的地方。同一個「A 格誕生」事件，對 A 是 internal（它自己的 fitness 到了 0），對 A 的鄰居是 external（它們的活鄰居數突然變了）。Ch7 的 coupled DEVS 把這件事變成正式的機制：一個元件的輸出 $\lambda$，經過接線 IC，變成另一個元件的外部輸入，觸發對方的 $\delta_{ext}$。</p><h3>4. 機場報到櫃台（排隊系統）</h3>
+<p class="flow">internal 和 external 的分類是<b>相對於某個元件</b>說的，這是考試最常設陷阱的地方。同一個「A 格誕生」事件，對 A 是 internal（它自己的 fitness 到了 0），對 A 的鄰居是 external（它們的活鄰居數突然變了）。Ch7 的 coupled DEVS 把這件事變成正式的機制：一個元件的輸出 $\lambda$，經過接線 IC，變成另一個元件的外部輸入，觸發對方的 $\delta_{ext}$。</p><h2 id="ch5-4">4. 機場報到櫃台（排隊系統）<a class="anc" href="#ch5-4" aria-label="這一節的連結">#</a></h2>
 <ul><li>狀態：佇列人數、各櫃台忙/閒、各櫃台目前服務剩餘時間（足以決定未來）。</li>
 <li>事件：旅客到達、開始服務、服務完成。事件之間什麼都不變 → 固定步長只會重複「什麼也沒做」。</li>
 <li>從單一櫃台角度：服務完成是 <b>internal</b>（服務開始時就排定）；旅客到達是 <b>external</b>。</li></ul><div class="note"><b>白話備註</b> 櫃台人員開始幫一個人辦理時，就知道「1.5 分鐘後辦完」→ 自己排定的 internal event。下一位旅客什麼時候來，櫃台不知道 → external event。</div>
 <div class="box step" data-step="queue"><b>事件列表手算（可逐步播放）</b> <span class="mine">自編練習</span>：1 個櫃台，到達時間 0, 1, 2，每人服務 1.5。<div class="btns"><button type="button" data-a="prev">上一步</button><button type="button" data-a="next">下一步</button><button type="button" data-a="all">全部顯示</button></div>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>時鐘</th><th>處理事件</th><th>新狀態（佇列, 櫃台）</th><th>事件列表（處理後）</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>A1 到達，開始服務</td><td>0, 忙</td><td>A2@1, D1@1.5, A3@2</td></tr>
@@ -721,27 +841,30 @@ $$t_{next}=\min_i\{t+\tau_i(x_i(t))\}$$
 <div class="row"><span></span><div class="axis"><span style="left:0">0</span><span style="left:22.22%">1</span><span style="left:33.33%">1.5</span><span style="left:44.44%">2</span><span style="left:66.67%">3</span><span style="left:100%">4.5</span></div></div>
 </div><p class="mine">刻度就是事件發生的時刻，模擬器只在這些時間點工作。</p>
 
-<details class="ex"><summary>四個格子在 $t=3$ 的狀態：A 死、$f=-1.5$、$n=3$；B 活、$f=4$、$n=1$；C 活、$f=2$、$n=2$；D 死、$f=-0.5$、$n=3$。預測各自的 internal event，下一個事件是什麼、何時發生？</summary><div>A：死且 $n=3$，往上速度 1，$\Delta t=1.5$ → $t=4.5$ 誕生。<br>B：活且 $n\ne2,3$，往下速度 2，$\Delta t=\frac42=2$ → $t=5$ 死亡。<br>C：$n=2$，$f$ 不變 → 沒有事件。<br>D：$\Delta t=0.5$ → $t=3.5$ 誕生。<br>$t_{next}=\min\{4.5,5,3.5\}=3.5$：時鐘跳到 3.5，D 誕生。D 誕生會改變它鄰居的 $n$（對鄰居是 external event），所以 A、B 若是 D 的鄰居，預測要重算。</div></details><details class="ex"><summary>Game of Life 一個 1000×1000 的格子，上一步只有 3 個格子改變，而且彼此不相鄰。下一步最多要檢查幾格？</summary><div>每個改變的格子加上它的 8 個鄰居共 9 格，$3\times9=27$ 格（不相鄰且鄰域不重疊時）。Time-driven 要檢查 $10^6$ 格。</div></details><h3>5. 何時 event-driven 沒幫助</h3>
+<details class="ex"><summary>四個格子在 $t=3$ 的狀態：A 死、$f=-1.5$、$n=3$；B 活、$f=4$、$n=1$；C 活、$f=2$、$n=2$；D 死、$f=-0.5$、$n=3$。預測各自的 internal event，下一個事件是什麼、何時發生？</summary><div>A：死且 $n=3$，往上速度 1，$\Delta t=1.5$ → $t=4.5$ 誕生。<br>B：活且 $n\ne2,3$，往下速度 2，$\Delta t=\frac42=2$ → $t=5$ 死亡。<br>C：$n=2$，$f$ 不變 → 沒有事件。<br>D：$\Delta t=0.5$ → $t=3.5$ 誕生。<br>$t_{next}=\min\{4.5,5,3.5\}=3.5$：時鐘跳到 3.5，D 誕生。D 誕生會改變它鄰居的 $n$（對鄰居是 external event），所以 A、B 若是 D 的鄰居，預測要重算。</div></details><details class="ex"><summary>Game of Life 一個 1000×1000 的格子，上一步只有 3 個格子改變，而且彼此不相鄰。下一步最多要檢查幾格？</summary><div>每個改變的格子加上它的 8 個鄰居共 9 格，$3\times9=27$ 格（不相鄰且鄰域不重疊時）。Time-driven 要檢查 $10^6$ 格。</div></details><h2 id="ch5-5">5. 何時 event-driven 沒幫助<a class="anc" href="#ch5-5" aria-label="這一節的連結">#</a></h2>
 <ul><li>大部分元件幾乎每刻都在變；事件在時間上很密集；轉移依賴全域狀態 → 兩者成本相近。</li></ul>
-<h3>6. Model vs Simulator（再談）與 DEVS 預告</h3>
+<h2 id="ch5-6">6. Model vs Simulator（再談）與 DEVS 預告<a class="anc" href="#ch5-6" aria-label="這一節的連結">#</a></h2>
 <table class="stack"><thead><tr><th>Model 規定</th><th>Simulator 實作</th></tr></thead>
 <tbody><tr><td>狀態、轉移規則、影響鄰域</td><td>event list、time advance 機制、事件排程與取消、轉移順序</td></tr></tbody></table>
 <div class="note"><b>白話備註</b> Model = <b>遊戲規則書</b>（誰在什麼情況下會怎麼變）；Simulator = <b>裁判與計時器</b>（記錄行事曆、決定先處理哪件事、取消過期的預約）。規則書不管裁判怎麼記帳。</div><p>同一模型可由多個模擬器執行（heap-based event list、平行、optimistic simulation）。DEVS 把這些形式化為：internal transition $\delta_{int}$、external transition $\delta_{ext}$、output function $\lambda$、time advance $ta$、hierarchical coupling。</p>
-<p class="flow">本章的 model / simulator 分工和 Ch2 是同一個觀念的升級版。Ch2 的模擬器要決定步長和邊界；這裡的模擬器要管理事件列表：排序、挑最早的、處理同時發生的事件、取消過期的預測。模型只需要回答三個問題：「我現在什麼狀態？」「沒人打擾的話我多久後會變？」「有人打擾時我怎麼反應？」這三個問題就是 Ch7 的 $S$、$ta$、$\delta_{ext}$。</p><h3>7. 可能考法</h3>
+<p class="flow">本章的 model / simulator 分工和 Ch2 是同一個觀念的升級版。Ch2 的模擬器要決定步長和邊界；這裡的模擬器要管理事件列表：排序、挑最早的、處理同時發生的事件、取消過期的預測。模型只需要回答三個問題：「我現在什麼狀態？」「沒人打擾的話我多久後會變？」「有人打擾時我怎麼反應？」這三個問題就是 Ch7 的 $S$、$ta$、$\delta_{ext}$。</p><h2 id="ch5-7">7. 可能考法<a class="anc" href="#ch5-7" aria-label="這一節的連結">#</a></h2>
 <ul><li>選擇：判斷 internal / external；哪件事屬於 model、哪件屬於 simulator（event list 屬 simulator）；何時 event-driven 不划算。</li>
 <li>計算：預測 fitness 事件時間；$t_{next}=\min$；推進事件列表；候選集合 $C_{t+1}$ 大小。</li>
 <li>證明：$C_{t+1}$ 外的格子不變。</li></ul>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ch4"><small>上一頁</small>Ch4 DTSS</a><a class="next" href="#ch7"><small>下一頁</small>Ch6–7 DEVS</a></nav>
 </section>
 
-<!-- ============ CH7 ============ -->
-<section id="ch7">
-<h2><small>Lecture 6–7</small>DEVS：Atomic 與 Coupled</h2>
+<section class="view" id="ch7">
+<header class="chap">
+<p class="course">Lecture 6–7</p>
+<h1>DEVS：Atomic 與 Coupled</h1>
+</header>
 <div class="intro"><p>DEVS 全名 Discrete Event System Specification，「離散事件系統規格」，是本課第三種、也是最後一種規格。和 DTSS 對照最清楚：DTSS 的狀態在每個整數時刻都可能改變；DEVS 的狀態大部分時間靜止不動，只在事件發生的那一刻跳一下，而兩個事件之間隔多久並不固定，可能由模型自己預測，也可能由外界什麼時候送來輸入決定。</p>
 <p>第五講其實已經這樣做過，只是用的是演算法語言。第六講把單一元件的行為寫成七個數學物件（atomic DEVS），第七講回答下一個自然的問題：很多元件要怎麼接成一個大系統（coupled DEVS）。這兩步剛好對應第一講的 L3 和 L4，atomic 描述一個元件的狀態轉移，coupled 描述元件加上它們之間的接線。</p></div>
 <div class="goal">本章要懂：(1) atomic DEVS 七個元素各自是什麼；(2) 時間軸上「預測的內部事件被外部事件搶先」怎麼運作；(3) 三個極簡例子（passive、時鐘、計數器）；(4) coupled DEVS 的定義 $N=(X,Y,D,\{M_i\},EIC,EOC,IC,Select)$；(5) 能對計程車排隊寫出 $D$、EIC、EOC、IC。</div>
 <p class="mine">第 6 講的檔案沒有提供，atomic DEVS 部分依第 7 講開頭的複習整理。</p>
 
-<h3>1. Atomic DEVS：一個元件的七元組</h3><p>Atomic DEVS 描述的是一個不能再拆的元件。和 DESS、DTSS 一樣，它要交代輸入、輸出和狀態；不一樣的是，它把「狀態怎麼變」拆成兩種情況分開寫：沒人打擾、時間到了自己變（內部轉移），以及有外部事件進來時怎麼反應（外部轉移）。再加上「沒人打擾的話要等多久」（time advance）和「自己變之前要對外說什麼」（輸出），總共七樣東西。</p>
+<h2 id="ch7-1">1. Atomic DEVS：一個元件的七元組<a class="anc" href="#ch7-1" aria-label="這一節的連結">#</a></h2><p>Atomic DEVS 描述的是一個不能再拆的元件。和 DESS、DTSS 一樣，它要交代輸入、輸出和狀態；不一樣的是，它把「狀態怎麼變」拆成兩種情況分開寫：沒人打擾、時間到了自己變（內部轉移），以及有外部事件進來時怎麼反應（外部轉移）。再加上「沒人打擾的話要等多久」（time advance）和「自己變之前要對外說什麼」（輸出），總共七樣東西。</p>
 $$M=(X,\,S,\,Y,\,\delta_{int},\,\delta_{ext},\,\lambda,\,ta)$$
 <table class="stack"><thead><tr><th>符號</th><th>名稱</th><th>型別</th><th>白話</th></tr></thead><tbody>
 <tr><td>$X$</td><td>input event set</td><td>集合</td><td>會從外面收到哪些事件</td></tr>
@@ -755,19 +878,19 @@ $$M=(X,\,S,\,Y,\,\delta_{int},\,\delta_{ext},\,\lambda,\,ta)$$
 <p>其中 $Q=\{(s,e):s\in S,\ 0\le e\le ta(s)\}$ 叫 <b>total state（全狀態）</b>：只知道「在狀態 $s$」還不夠，還要知道「已經在 $s$ 待了多久」（elapsed time $e$）。例如車位在 boarding 狀態待了 40 秒，還剩 20 秒，這個「40」就是 $e$。</p>
 <div class="note"><b>白話備註</b> 用<b>微波爐</b>想：$S$ 是「閒置 / 加熱中」；按下 30 秒（外部事件，$\delta_{ext}$）進入加熱，$ta=30$；30 秒到了（內部事件），先「叮」一聲（$\lambda$，輸出），再回到閒置（$\delta_{int}$）；加熱到第 10 秒時你打開門（外部事件，此時 $e=10$），加熱被打斷。閒置時 $ta=\infty$：不按它就永遠不動。</div><p class="flow">這七個元素和 Ch5 一一對應，DEVS 只是幫它們取了正式名字：internal event → $\delta_{int}$，external event → $\delta_{ext}$，事件送出的訊息 → $\lambda$，預測的事件時間 → $ta$，元件狀態 → $S$。所以第 7 講說「DEVS names and formalises what we were already doing」。和 DESS、DTSS 比，最大差別是 DEVS 有<b>兩個</b>轉移函數：一個管「時間到了」，一個管「有人來敲門」。</p>
 
-<div class="deep"><b>為什麼 $\delta_{ext}$ 需要 total state</b><p>DEVS 的狀態 $s$ 在兩個事件之間是不變的，但「已經過了多久」一直在變。如果外部事件的反應和這段時間有關（例如加熱到一半被打斷，要記住剩幾秒），只給 $s$ 是不夠的，所以 $\delta_{ext}$ 的定義域是 $Q\times X$，其中 $Q$ 的元素是 $(s,e)$。$e$ 的範圍是 $0\le e\le ta(s)$，因為過了 $ta(s)$ 內部事件就已經發生、狀態已經換了。內部轉移不需要 $e$，因為它發生時一定是 $e=ta(s)$。</p></div><h3>2. 時間軸上怎麼運作（必考觀念）</h3>
+<div class="deep"><b>為什麼 $\delta_{ext}$ 需要 total state</b><p>DEVS 的狀態 $s$ 在兩個事件之間是不變的，但「已經過了多久」一直在變。如果外部事件的反應和這段時間有關（例如加熱到一半被打斷，要記住剩幾秒），只給 $s$ 是不夠的，所以 $\delta_{ext}$ 的定義域是 $Q\times X$，其中 $Q$ 的元素是 $(s,e)$。$e$ 的範圍是 $0\le e\le ta(s)$，因為過了 $ta(s)$ 內部事件就已經發生、狀態已經換了。內部轉移不需要 $e$，因為它發生時一定是 $e=ta(s)$。</p></div><h2 id="ch7-2">2. 時間軸上怎麼運作（必考觀念）<a class="anc" href="#ch7-2" aria-label="這一節的連結">#</a></h2>
 <p>設上一次轉移發生在 $t_0$，現在狀態是 $s_0$：</p>
 <ol class="steps">
 <li>模型預測下一次內部事件在 $t_0+ta(s_0)$。</li>
 <li>如果在那之前<b>沒有</b>外部事件：時間到時，先送出 $y=\lambda(s_0)$，再更新成 $\delta_{int}(s_0)$。</li>
 <li>如果在 $t_0+e$（$0\le e&lt;ta(s_0)$）來了外部事件 $x$：原本的預測<b>作廢</b>，狀態變成 $\delta_{ext}(s_0,e,x)$，再用新狀態重新算 $ta$。</li>
 </ol>
-<svg class="diag" viewBox="0 0 720 150" role="img" aria-label="atomic DEVS 時間軸：外部事件搶先內部事件">
+<div class="draw" tabindex="0"><svg class="diag" viewBox="0 0 720 150" role="img" aria-label="atomic DEVS 時間軸：外部事件搶先內部事件">
 <line x1="40" y1="90" x2="690" y2="90" style="stroke:var(--ink);stroke-width:2"/>
 <circle cx="90" cy="90" r="6" style="fill:var(--ink)"/><text x="90" y="118" text-anchor="middle">t₀</text><text x="90" y="62" text-anchor="middle">上次轉移，狀態 s₀</text>
 <circle cx="330" cy="90" r="7" style="fill:var(--cb)"/><text x="330" y="118" text-anchor="middle">t₀ + e</text><text x="330" y="62" text-anchor="middle" style="fill:var(--cb);font-weight:700">外部事件 x 到達</text><text x="330" y="140" text-anchor="middle" class="lbl">δ_ext(s₀, e, x)，重算 ta</text>
 <circle cx="580" cy="90" r="7" style="fill:none;stroke:var(--ca);stroke-width:2.5;stroke-dasharray:3 3"/><text x="580" y="118" text-anchor="middle">t₀ + ta(s₀)</text><text x="580" y="62" text-anchor="middle" style="fill:var(--ca)">原本預測的內部事件</text><text x="580" y="140" text-anchor="middle" class="lbl">被搶先，作廢</text>
-</svg>
+</svg></div>
 <div class="box warn"><b>易混淆</b><ul>
 <li><b>輸出只在內部事件時發生</b>，而且用的是<b>轉移前</b>的狀態：先 $\lambda(s)$ 再 $\delta_{int}(s)$。外部事件不會直接產生輸出。</li>
 <li>$\delta_{ext}$ 多吃一個 $e$，$\delta_{int}$ 沒有：內部事件發生時 $e$ 一定等於 $ta(s)$，不用另外告訴它。</li>
@@ -775,24 +898,24 @@ $$M=(X,\,S,\,Y,\,\delta_{int},\,\delta_{ext},\,\lambda,\,ta)$$
 <li>屬於<b>模型</b>的：$S,\delta_{int},\delta_{ext},\lambda,ta$。屬於<b>模擬器</b>的：事件列表 / priority queue、時間排序、執行政策與同時事件的 tie-breaking。</li>
 </ul></div>
 
-<h3>3. 三個極簡例子：各少了一塊</h3>
+<h2 id="ch7-3">3. 三個極簡例子：各少了一塊<a class="anc" href="#ch7-3" aria-label="這一節的連結">#</a></h2>
 <p>這三個例子的用意是讓你看清楚每個元素的角色：把某一塊拿掉，系統會變成什麼樣。</p>
 <table class="stack"><thead><tr><th>例子</th><th>$X$</th><th>$Y$</th><th>$S$</th><th>$ta$</th><th>$\delta_{int}$</th><th>$\lambda$</th><th>$\delta_{ext}$</th></tr></thead><tbody>
 <tr><td>Passive（什麼都不做）</td><td>任意，如 $\mathbb R$</td><td>任意</td><td>$\{\text{passive}\}$</td><td>$\infty$</td><td>passive</td><td>$\phi$</td><td>passive</td></tr>
 <tr><td>時鐘（沒有輸入）</td><td>$\emptyset$</td><td>$\mathbb Z_{\ge0}$</td><td>$\mathbb Z_{\ge0}$，$s_0=0$</td><td>$1$</td><td>$s+1$</td><td>$s$</td><td>不需要定義</td></tr>
 <tr><td>收費站計數器（沒有內部事件）</td><td>$\{\text{event}\}$</td><td>$\emptyset$</td><td>$\mathbb Z_{\ge0}$</td><td>$\infty$</td><td>$s$（不會被觸發）</td><td>$\phi$</td><td>$s+1$</td></tr>
 </tbody></table>
-<div class="note"><b>白話備註</b> <ul><li>Passive：$ta=\infty$ 讓內部事件永遠不發生，$\delta_{ext}$ 又不改狀態，所以收到什麼都沒反應。它的 $X,Y$ 可以是任何集合，因為反正用不到。</li><li>時鐘：沒有輸入（$X=\emptyset$），所以 $\delta_{ext}$ 的定義域是空的，不用寫。每 1 單位時間「叮」一次，報出目前的數字再加 1。</li><li>計數器：$ta=\infty$，所以只靠外部事件改變；每來一台車就 +1。沒有輸出，所以外面不知道它數到幾（講義也說它「not very useful」）。</li></ul></div><figure class="fig"><svg id="c-clock" data-h="220" role="img" aria-label="時鐘 DEVS：藍線是狀態 s(t)，紅點是輸出事件。在 t=1 時先輸出 (0)=0，再變成 1；在 t=2 輸出 1，再變成 2。輸出的是轉移前的狀態。"></svg><figcaption>時鐘 DEVS：藍線是狀態 $s(t)$，紅點是輸出事件。在 $t=1$ 時先輸出 $\lambda(0)=0$，再變成 1；在 $t=2$ 輸出 1，再變成 2。輸出的是轉移前的狀態。</figcaption></figure>
+<div class="note"><b>白話備註</b> <ul><li>Passive：$ta=\infty$ 讓內部事件永遠不發生，$\delta_{ext}$ 又不改狀態，所以收到什麼都沒反應。它的 $X,Y$ 可以是任何集合，因為反正用不到。</li><li>時鐘：沒有輸入（$X=\emptyset$），所以 $\delta_{ext}$ 的定義域是空的，不用寫。每 1 單位時間「叮」一次，報出目前的數字再加 1。</li><li>計數器：$ta=\infty$，所以只靠外部事件改變；每來一台車就 +1。沒有輸出，所以外面不知道它數到幾（講義也說它「not very useful」）。</li></ul></div><figure class="fig"><svg id="c-clock" data-h="220" role="img" aria-label="時鐘 DEVS：藍線是狀態 s(t)，紅點是輸出事件。在 t=1 時先輸出 λ(0)=0，再變成 1；在 t=2 輸出 1，再變成 2。輸出的是轉移前的狀態。"></svg><figcaption>時鐘 DEVS：藍線是狀態 $s(t)$，紅點是輸出事件。在 $t=1$ 時先輸出 $\lambda(0)=0$，再變成 1；在 $t=2$ 輸出 1，再變成 2。輸出的是轉移前的狀態。</figcaption></figure>
 
-<h3>4. 計程車排隊：三種 atomic 元件</h3>
+<h2 id="ch7-4">4. 計程車排隊：三種 atomic 元件<a class="anc" href="#ch7-4" aria-label="這一節的連結">#</a></h2>
 <p>機場計程車站有一條排隊線（line）、一位調度員（dispatching lady）、五個車位（slot 1–5）。先分別寫出每個元件，再接起來。</p>
-<h4>(a) 排隊線 Line</h4>
+<h3 id="ch7-4-s1">(a) 排隊線 Line<a class="anc" href="#ch7-4-s1" aria-label="這一節的連結">#</a></h3>
 <ul><li>$S=\mathbb Z_{\ge0}\times\{0,1\}$：(排隊人數 $s$, 相位 phase $p$)。$X=\{-1,+1\}$（有人加入或離開），$Y=\mathbb Z_{\ge0}$（報出人數）。</li>
 <li>$ta(s,0)=1$，$ta(s,1)=\infty$；$\lambda(s,0)=s$；$\delta_{int}(s,0)=(s,1)$；$\delta_{ext}((s,p),e,x)=(s+x,\,0)$。</li></ul>
 <div class="note"><b>白話備註</b> 相位 $p$ 是一個「待辦旗標」。人數一改變（外部事件），旗標設為 0 表示「有新消息要報」，1 秒後報出人數（輸出），旗標變 1 表示「報過了」，然後 $ta=\infty$ 安靜等下一次變化。沒有這個旗標，模型就不知道該不該再報一次。假設環境不會在沒人時送 $-1$。</div>
-<h4>(b) 車位 Taxi slot</h4>
+<h3 id="ch7-4-s2">(b) 車位 Taxi slot<a class="anc" href="#ch7-4-s2" aria-label="這一節的連結">#</a></h3>
 <p>$S=\{\text{empty},\text{car waiting},\text{passenger boarding}\}$，$X=\{\text{cab arrives},\text{passenger assigned}\}$，$Y=\{\text{slot free}\}$。$ta(\text{empty})=ta(\text{car waiting})=\infty$，$ta(\text{boarding})=60$；$\lambda(\text{boarding})=\text{slot free}$，其他為 $\phi$；$\delta_{int}(\text{boarding})=\text{empty}$。外部轉移與 $e$ 無關：</p>
-<svg class="diag" viewBox="0 0 720 222" role="img" aria-label="車位狀態圖">
+<div class="draw" tabindex="0"><svg class="diag" viewBox="0 0 720 222" role="img" aria-label="車位狀態圖">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--cb)"/></marker></defs>
 <rect class="box" x="30" y="70" width="150" height="50" rx="25"/><text x="105" y="100" text-anchor="middle">empty</text><text x="105" y="140" text-anchor="middle" class="lbl">ta = ∞</text>
 <rect class="box" x="285" y="70" width="150" height="50" rx="25"/><text x="360" y="100" text-anchor="middle">car waiting</text><text x="360" y="140" text-anchor="middle" class="lbl">ta = ∞</text>
@@ -801,8 +924,8 @@ $$M=(X,\,S,\,Y,\,\delta_{int},\,\delta_{ext},\,\lambda,\,ta)$$
 <line x1="435" y1="95" x2="538" y2="95" style="stroke:var(--ink);stroke-width:1.5" marker-end="url(#ah)"/><text x="487" y="70" text-anchor="middle">passenger</text><text x="487" y="85" text-anchor="middle">assigned</text>
 <path d="M620 150 Q620 185 360 185 Q105 185 105 152" style="fill:none;stroke:var(--cb);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#ahb)"/><text x="360" y="212" text-anchor="middle" style="fill:var(--cb);font-weight:700">60 秒後內部事件：先輸出 slot free，再回到 empty</text>
 <text x="360" y="30" text-anchor="middle" class="lbl">其他組合（empty 收到 passenger assigned 等）狀態不變</text>
-</svg>
-<h4>(c) 調度員 Dispatching lady</h4>
+</svg></div>
+<h3 id="ch7-4-s3">(c) 調度員 Dispatching lady<a class="anc" href="#ch7-4-s3" aria-label="這一節的連結">#</a></h3>
 <p>$X=\{\text{person ready}\}\cup\{\text{slot free}(i)\}$，$Y=\{\text{go}(i)\}$，$i=1,\dots,5$。狀態 $(p,f_1,\dots,f_5,\ell,\text{phase})$：$p$ 有沒有乘客在等，$f_i$ 車位 $i$ 有沒有車可派，$\ell$ 上一次派到哪個車位，phase 是 idle 或 dispatch($i$)。</p>
 <ul><li>$ta(\cdot,\text{idle})=\infty$，$ta(\cdot,\text{dispatch}(i))=0$（立刻派）；$\lambda(\cdot,\text{dispatch}(i))=\text{go}(i)$。</li>
 <li>$\delta_{int}$：派完後 $p=0$、$f_i=0$、$\ell=i$、回到 idle。</li>
@@ -812,7 +935,7 @@ $$M=(X,\,S,\,Y,\,\delta_{int},\,\delta_{ext},\,\lambda,\,ta)$$
 例：$\ell=3$，$f=(1,0,0,1,0)$：依序看 4 → $f_4=1$，答案 4。$\ell=5$，$f=(0,1,0,0,1)$：依序看 1, 2 → 答案 2。$\ell=0$（還沒派過），$f=(0,0,1,1,0)$：看 1, 2, 3 → 答案 3。<br>
 白話：輪流派，避免每次都派第 1 個車位。</div>
 
-<h3>5. Coupled DEVS：把元件接起來</h3>
+<h2 id="ch7-5">5. Coupled DEVS：把元件接起來<a class="anc" href="#ch7-5" aria-label="這一節的連結">#</a></h2>
 $$N=\big(X,\ Y,\ D,\ \{M_i\}_{i\in D},\ EIC,\ EOC,\ IC,\ Select\big)$$
 <table class="stack"><thead><tr><th>符號</th><th>意思</th><th>計程車排隊</th></tr></thead><tbody>
 <tr><td>$X$</td><td>整個大系統從外面收到的事件</td><td>passenger arrives、car arrives to slot $i$（共 6 種）</td></tr>
@@ -824,7 +947,7 @@ $$N=\big(X,\ Y,\ D,\ \{M_i\}_{i\in D},\ EIC,\ EOC,\ IC,\ Select\big)$$
 <tr><td>IC</td><td>Internal Coupling：元件輸出 → 另一元件輸入</td><td>見下圖</td></tr>
 <tr><td>Select</td><td>同時有多個元件要做內部事件時，先處理誰</td><td>依編號 line=1、lady=2、slots=3–7，選最小的</td></tr>
 </tbody></table>
-<svg class="diag" viewBox="0 0 760 330" role="img" aria-label="計程車排隊的 coupled DEVS 接線圖">
+<div class="draw" tabindex="0"><svg class="diag" viewBox="0 0 760 330" role="img" aria-label="計程車排隊的 coupled DEVS 接線圖">
 <defs><marker id="tq1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ca)"/></marker><marker id="tq2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker><marker id="tq3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--cb)"/></marker></defs>
 <rect x="110" y="20" width="540" height="290" style="fill:none;stroke:var(--soft);stroke-dasharray:6 5"/><text x="120" y="40" class="lbl">coupled model N（虛線框 = 系統邊界）</text>
 <rect class="box" x="160" y="70" width="120" height="56"/><text x="220" y="103" text-anchor="middle">line</text>
@@ -837,15 +960,15 @@ $$N=\big(X,\ Y,\ D,\ \{M_i\}_{i\in D},\ EIC,\ EOC,\ IC,\ Select\big)$$
 <path d="M190 213 V128" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 3" marker-end="url(#tq2)"/><text x="60" y="180">go(i) → −1</text>
 <path d="M520 250 V262 H282" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#tq2)"/><text x="300" y="280">slot free(i) → slot free(i)</text>
 <line x1="620" y1="175" x2="752" y2="175" style="stroke:var(--cb);stroke-width:2" marker-end="url(#tq3)"/><text x="640" y="165" style="fill:var(--cb)">slot i is free</text>
-</svg>
+</svg></div>
 <p class="mine">藍色 = EIC（從外面進來），黑色 = IC（元件之間），紅色 = EOC（送到外面）。</p>
 <div class="deep"><b>「關係（relation）」在數學上是什麼</b><p>集合 $A$ 到 $B$ 的一個<b>關係</b>就是 $A\times B$ 的一個子集合，也就是一些 $(a,b)$ 配對。函數是特殊的關係：每個 $a$ 恰好配一個 $b$。接線用關係而不用函數，正是因為一個輸出可能要送到好幾個地方（go($i$) 同時配到 passenger assigned($i$) 和 $-1$），也可能哪裡都不送（line 輸出 0 沒有任何配對）。講義寫 $EIC\subseteq X\times\bigcup_iX_i$、$IC\subseteq\bigcup_i Y_i\times\bigcup_j X_j$，讀法就是「EIC 是一堆（外部輸入, 元件輸入）的配對」。</p></div>$$IC=\{(y,\text{person ready}):y>0\}\cup\{(\text{go}(i),\text{passenger assigned}(i))\}\cup\{(\text{go}(i),-1)\}\cup\{(\text{slot free}(i),\text{slot free}(i))\}$$
 <div class="note"><b>白話備註</b> 接線是<b>關係（relation）</b>，不是函數：一個事件可以送到零個、一個或多個地方。例如 go($i$) 同時送到 slot($i$)（指派乘客）和 line（人數 −1）；line 輸出 0 時不送到任何地方（沒人就不用叫調度員）。判斷 EIC / IC / EOC 只要問：<b>事件從哪裡來、到哪裡去</b>。外 → 內是 EIC，內 → 內是 IC，內 → 外是 EOC。</div><p class="flow">講義最後的提醒：把「人數 $&gt;0$ 就當作 person ready」寫在接線裡（IC）在形式上沒錯，但比較乾淨的做法是讓 line 自己輸出「there are people / line empty」這種事件，接線只負責「事件對事件」的轉送，不做語意解讀。這和 Ch2、Ch5 一路強調的分工一致：<b>行為寫在元件裡，結構寫在接線裡</b>。這也是 coupled DEVS 的核心精神：不是把所有狀態合成一個大狀態，而是每個元件獨立定義，系統行為從接線中的互動「長出來」。</p>
 
-<h3>6. 跟著事件走一遍（互動）</h3>
+<h2 id="ch7-6">6. 跟著事件走一遍（互動）<a class="anc" href="#ch7-6" aria-label="這一節的連結">#</a></h2>
 <p>假設一開始：車位 1、2 有車在等（car waiting），其他空；調度員 $p=0$、$f=(1,1,0,0,0)$、$\ell=0$、idle；排隊線 $(0,1)$。$t=0$ 一位乘客抵達。按「下一步」逐個事件看。</p>
 <div class="widget step" data-step="taxi"><b>互動：逐步推進</b><div class="btns"><button type="button" data-a="prev">上一步</button><button type="button" data-a="next">下一步</button><button type="button" data-a="all">全部顯示</button></div>
-<div class="scroll"><table><thead><tr><th>時間</th><th>誰動</th><th>發生什麼</th><th>經過哪條接線</th><th>結果</th></tr></thead><tbody>
+<div class="scroll" tabindex="0"><table><thead><tr><th>時間</th><th>誰動</th><th>發生什麼</th><th>經過哪條接線</th><th>結果</th></tr></thead><tbody>
 <tr><td>0</td><td>line</td><td>外部事件 $+1$</td><td>EIC：passenger arrives → $+1$</td><td>line $=(1,0)$，$ta=1$</td></tr>
 <tr><td>1</td><td>line</td><td>內部事件：輸出 $\lambda(1,0)=1$，變成 $(1,1)$</td><td>IC：$1>0$ → person ready</td><td>lady 收到 person ready</td></tr>
 <tr><td>1</td><td>lady</td><td>外部事件 person ready；有車，$\text{next}(0,f)=1$</td><td>—</td><td>lady $=(1,f,0,\text{dispatch}(1))$，$ta=0$</td></tr>
@@ -856,66 +979,72 @@ $$N=\big(X,\ Y,\ D,\ \{M_i\}_{i\in D},\ EIC,\ EOC,\ IC,\ Select\big)$$
 </tbody></table></div></div>
 <p class="flow">注意 $t=1$ 有好幾件事「同時」發生：line 的內部事件、lady 的外部與內部事件、slot 和 line 的外部事件。它們的先後由模擬器依因果關係和 Select 決定，模型本身不用管。$t=61$ 那一步照講義的定義，slot free 讓調度員把 $f_1$ 設回 1。</p>
 
-<h3>7. 練習</h3>
+<h2 id="ch7-7">7. 練習<a class="anc" href="#ch7-7" aria-label="這一節的連結">#</a></h2>
 <details class="ex"><summary>時鐘 DEVS（$s_0=0$，$ta=1$）：在 $t=3.5$ 時狀態是多少？到 $t=3.5$ 為止送出了哪些輸出？</summary><div>內部事件在 $t=1,2,3$。每次先輸出轉移前的狀態再加 1：$t=1$ 輸出 0，$t=2$ 輸出 1，$t=3$ 輸出 2。所以 $t=3.5$ 時 $s=3$，送出過 $0,1,2$。</div></details><details class="ex"><summary>收費站計數器 $s_0=0$，在 $t=2,\,2.5,\,7$ 各來一台車。$t=10$ 時狀態？送出過幾次輸出？</summary><div>每次外部事件 $s\to s+1$，$t=10$ 時 $s=3$。$ta=\infty$ 沒有內部事件，所以<b>沒有任何輸出</b>（輸出只在內部事件時發生）。</div></details><details class="ex"><summary>寫出 Passive DEVS 收到任何輸入後的 $ta$。為什麼它永遠不輸出？</summary><div>$\delta_{ext}(\text{passive},e,x)=\text{passive}$，所以 $ta=\infty$。內部事件永遠不會發生，而輸出只在內部事件時送出，因此永遠沒有輸出（$\lambda=\phi$ 也說明了這點）。</div></details><details class="ex"><summary>一個車位在 boarding 狀態第 20 秒時收到 cab arrives。狀態和下次內部事件時間？</summary><div>查表：boarding + cab arrives → boarding（不變）。因為外部轉移後要重算 $ta$，而 $\delta_{ext}$ 與 $e$ 無關、新狀態的 $ta=60$，照講義的定義下次內部事件在「此刻 + 60」。<span class="ext">延伸</span> 若想保留原本剩下的 40 秒，就要讓 $\delta_{ext}$ 依賴 $e$，例如把剩餘時間記進狀態裡。這正是 $\delta_{ext}$ 要吃 $e$ 的原因。</div></details><details class="ex"><summary>$\ell=2$，$f=(1,0,0,0,0)$，求 $\text{next}(\ell,f)$；若 $f=(0,0,0,0,0)$ 而 person ready 到達，lady 怎麼做？</summary><div>依序看 3, 4, 5, 1 → $f_1=1$，答案 1。全為 0 時沒有車：狀態變成 $(1,f,\ell,\text{idle})$，記住有人在等；之後收到 slot free($i$) 時會立刻派到 $i$。</div></details><details class="ex"><summary>設計一個兩元件的 coupled DEVS：產生器 G 每 5 分鐘送出一件工作，處理器 P 收到工作就處理，處理完送出 done。整個系統沒有外部輸入，輸出 done。寫出 $D$、EIC、IC、EOC。</summary><div>$D=\{G,P\}$。$X=\emptyset$，所以 $EIC=\emptyset$。$IC=\{(\text{job}_G,\text{job}_P)\}$（G 的輸出接到 P 的輸入）。$EOC=\{(\text{done}_P,\text{done})\}$。G 本身像時鐘 DEVS（$ta=5$，$X=\emptyset$）。</div></details><details class="ex"><summary>Line 和 slot(3) 同時有內部事件，Select 選誰？為什麼需要 Select？</summary><div>依講義的編號 line=1、slot(3)=5，選最小的，所以先處理 line。需要 Select 是因為經典 DEVS 一次只處理一個內部事件，而且先處理誰可能影響結果（先處理的輸出可能變成後者的外部事件）。</div></details>
-<h3>8. 可能考法</h3>
+<h2 id="ch7-8">8. 可能考法<a class="anc" href="#ch7-8" aria-label="這一節的連結">#</a></h2>
 <ul><li>選擇：七元組各元素的型別（$ta:S\to\mathbb R_{\ge0}\cup\{\infty\}$、$\delta_{ext}:Q\times X\to S$）；輸出何時發生；$D$ 是名字不是模型；哪個屬於模型、哪個屬於模擬器。</li>
 <li>計算 / 推演：時鐘或計數器的狀態與輸出；next 函數；給一串事件推演計程車系統。</li>
 <li>簡答 / 證明式推理：判斷一條接線是 EIC、IC 還是 EOC；寫一個小 coupled DEVS 的 $D$ 與接線。</li></ul>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ch5"><small>上一頁</small>Ch5 離散事件</a><a class="next" href="#proofs"><small>下一頁</small>證明集</a></nav>
 </section>
 
-<!-- ============ PROOFS ============ -->
-<section id="proofs">
-<h2><small>簡單證明</small>證明集（附完整步驟）</h2>
-
-<div class="note"><b>證明怎麼寫</b> 考試的「簡單證明」通常就是：<b>寫出已知 → 代入定義或公式 → 一步一步化簡 → 得到要證的結論</b>，每一步寫理由。常用工具：<ul><li><b>數學歸納法</b>：像推骨牌。證明第 0 張會倒，再證明「第 $t$ 張倒就會推倒第 $t+1$ 張」，所以全部都倒。</li><li><b>連鎖律</b>：$H(x(t),y(t))$ 對時間求導 = $\frac{\partial H}{\partial x}\dot x+\frac{\partial H}{\partial y}\dot y$（每個變數各自貢獻的變化加起來）。</li><li>要證「某量不變」，就證明它對時間的導數 = 0。</li></ul></div><h3>P1. $\dot x=kx^2$ 的解與爆發時間</h3>
+<section class="view" id="proofs">
+<header class="chap">
+<p class="course">簡單證明</p>
+<h1>證明集（附完整步驟）</h1>
+</header>
+<div class="note"><b>證明怎麼寫</b> 考試的「簡單證明」通常就是：<b>寫出已知 → 代入定義或公式 → 一步一步化簡 → 得到要證的結論</b>，每一步寫理由。常用工具：<ul><li><b>數學歸納法</b>：像推骨牌。證明第 0 張會倒，再證明「第 $t$ 張倒就會推倒第 $t+1$ 張」，所以全部都倒。</li><li><b>連鎖律</b>：$H(x(t),y(t))$ 對時間求導 = $\frac{\partial H}{\partial x}\dot x+\frac{\partial H}{\partial y}\dot y$（每個變數各自貢獻的變化加起來）。</li><li>要證「某量不變」，就證明它對時間的導數 = 0。</li></ul></div><h2 id="proofs-1">P1. $\dot x=kx^2$ 的解與爆發時間<a class="anc" href="#proofs-1" aria-label="這一節的連結">#</a></h2>
 <p>設 $x_0>0,k>0$。分離變數：$\int_{x_0}^{x}\frac{ds}{s^2}=\int_0^tk\,d\tau\Rightarrow\frac1{x_0}-\frac1x=kt\Rightarrow\frac1x=\frac{1-kx_0t}{x_0}\Rightarrow x(t)=\frac{x_0}{1-kx_0t}$。驗證：$\dot x=\frac{kx_0^2}{(1-kx_0t)^2}=kx^2$ ✓。當 $t\to t^*=\frac1{kx_0}$ 由左側趨近，分母 $\to0^+$，$x\to+\infty$。$\square$</p>
 
-<h3>P2. Forward Euler 對 $\dot x=kx^2$ 不會有限步爆發</h3>
+<h2 id="proofs-2">P2. Forward Euler 對 $\dot x=kx^2$ 不會有限步爆發<a class="anc" href="#proofs-2" aria-label="這一節的連結">#</a></h2>
 <p>$x_{t+1}=x_t(1+kx_t)$。若 $x_t$ 有限，則 $x_{t+1}$ 為有限數的乘積，亦有限；歸納法得所有 $x_t$ 有限。又 $x_{t+1}-x_t=kx_t^2>0$ 且 $x_t\ge x_0$，故 $x_{t+1}-x_t\ge kx_0^2$，$x_t\ge x_0+tkx_0^2\to\infty$：無界但無有限時間奇異點。$\square$</p>
 
-<h3>P3. Backward Euler 的失效條件</h3>
+<h2 id="proofs-3">P3. Backward Euler 的失效條件<a class="anc" href="#proofs-3" aria-label="這一節的連結">#</a></h2>
 <p>$x_{t+1}=x_t+kx_{t+1}^2\Leftrightarrow kx_{t+1}^2-x_{t+1}+x_t=0$。二次方程有實根 $\Leftrightarrow$ 判別式 $1-4kx_t\ge0\Leftrightarrow x_t\le\frac1{4k}$。取與 $x_t$ 連續的根 $x_{t+1}=\frac{1-\sqrt{1-4kx_t}}{2k}$（$k\to0$ 時 $\sqrt{1-4kx_t}\approx1-2kx_t$，得 $x_{t+1}\approx x_t$）。故 $x_t>\frac1{4k}$ 時無法繼續。$\square$</p>
 
-<h3>P4. Forward Euler 對 $\dot x=kx$ 的通解</h3>
+<h2 id="proofs-4">P4. Forward Euler 對 $\dot x=kx$ 的通解<a class="anc" href="#proofs-4" aria-label="這一節的連結">#</a></h2>
 <p>$x_{t+1}=(1+hk)x_t$。歸納：$t=0$ 成立；設 $x_t=(1+hk)^tx_0$，則 $x_{t+1}=(1+hk)^{t+1}x_0$。$\square$</p>
 
-<h3>P5. Lotka–Volterra 守恆量 $H=bx+ay-d\ln x-r\ln y$</h3>
+<h2 id="proofs-5">P5. Lotka–Volterra 守恆量 $H=bx+ay-d\ln x-r\ln y$<a class="anc" href="#proofs-5" aria-label="這一節的連結">#</a></h2>
 $$\frac{dH}{dt}=\Big(b-\frac dx\Big)\dot x+\Big(a-\frac ry\Big)\dot y=\Big(b-\frac dx\Big)x(r-ay)+\Big(a-\frac ry\Big)y(bx-d)$$
 $$=(bx-d)(r-ay)+(ay-r)(bx-d)=(bx-d)\big[(r-ay)+(ay-r)\big]=0.\ \square$$
 <p>所以軌跡落在等高線 $H=C$ 上，為閉曲線。</p>
 
-<h3>P6. 殺蟲劑使害蟲平衡上升</h3>
+<h2 id="proofs-6">P6. 殺蟲劑使害蟲平衡上升<a class="anc" href="#proofs-6" aria-label="這一節的連結">#</a></h2>
 <p>新平衡 $x^*=\frac{c+k_2}{\gamma}>\frac c\gamma$，$y^*=\frac{a-k_1}{\alpha}&lt;\frac a\alpha$（設 $k_1&lt;a$）。$\square$</p>
 
-<h3>P7. Logistic LV 內部平衡永遠漸近穩定 <span class="ext">延伸</span></h3>
+<h2 id="proofs-7">P7. Logistic LV 內部平衡永遠漸近穩定 <span class="ext">延伸</span><a class="anc" href="#proofs-7" aria-label="這一節的連結">#</a></h2>
 <p>在內部平衡 $(x^*,y^*)$，$y^*>0$，$r(1-\frac{x^*}K)-ay^*=0$，$bx^*-d=0$。所以 $J_{11}=r-\frac{2rx^*}{K}-ay^*=-\frac{rx^*}{K}$，$J_{22}=0$：</p>
 $$J=\begin{pmatrix}-\frac{rx^*}K&-ax^*\\ by^*&0\end{pmatrix},\quad\operatorname{tr}J=-\frac{rx^*}K&lt;0,\quad\det J=abx^*y^*>0$$
 <p>特徵值 $\lambda_1+\lambda_2=\operatorname{tr}&lt;0$，$\lambda_1\lambda_2=\det>0$：若為實數則同號且和為負 → 皆負；若為共軛複數，實部 $=\frac{\operatorname{tr}}2&lt;0$。依講義定理，漸近穩定。$\square$</p>
 
-<h3>P8. Van der Pol 的 Lyapunov 函數</h3>
+<h2 id="proofs-8">P8. Van der Pol 的 Lyapunov 函數<a class="anc" href="#proofs-8" aria-label="這一節的連結">#</a></h2>
 <p>$V=\frac12x^2+\frac12y^2$，$\dot V=x\dot x+y\dot y=xy+y\big(\mu(1-x^2)y-x\big)=\mu(1-x^2)y^2$。$|x|>1$ 時 $1-x^2&lt;0$，$\dot V\le0$：遠離原點的區域能量下降，軌道不會跑到無窮（講義用於套用 Poincaré–Bendixson）。原點：$\operatorname{tr}J=\mu>0$，$\det J=1>0$ → 不穩定。$\square$</p>
 
-<h3>P9. 吸菸室積分因子解</h3>
+<h2 id="proofs-9">P9. 吸菸室積分因子解<a class="anc" href="#proofs-9" aria-label="這一節的連結">#</a></h2>
 <p>$\dot x+\frac kVx=u$。乘 $\mu=e^{kt/V}$：$\mu\dot x+\frac kV\mu x=\frac{d}{dt}(\mu x)=u\mu$。由 0 積到 $t$：$\mu(t)x(t)-x_0=\int_0^tu(s)e^{ks/V}ds$，除以 $\mu(t)$ 即得。$\square$</p>
 
-<h3>P10. 蛛網模型的解與收斂條件</h3>
+<h2 id="proofs-10">P10. 蛛網模型的解與收斂條件<a class="anc" href="#proofs-10" aria-label="這一節的連結">#</a></h2>
 <p>$P^*$ 滿足 $P^*=(c-da)-bdP^*\Rightarrow P^*=\frac{c-ad}{1+bd}$。令 $e_t=P_t-P^*$，兩式相減 $e_{t+1}=-bd\,e_t\Rightarrow e_t=(-bd)^te_0$，即 $P_t=P^*+(P_0-P^*)(-bd)^t$。$|bd|&lt;1\Rightarrow e_t\to0$（收斂）；$|bd|>1\Rightarrow|e_t|\to\infty$（$e_0\ne0$ 時發散）。$-bd&lt;0$（即 $bd>0$）時 $e_t$ 正負交替 → 振盪。$\square$</p>
 
-<h3>P11. Lyapunov 指數與誤差加倍時間</h3>
+<h2 id="proofs-11">P11. Lyapunov 指數與誤差加倍時間<a class="anc" href="#proofs-11" aria-label="這一節的連結">#</a></h2>
 <p>$\varepsilon_0e^{\lambda T}=2\varepsilon_0\Rightarrow T=\frac{\ln2}{\lambda}$。$\lambda=0.9$ 時 $T\approx0.77$。$\square$</p>
 
-<h3>P12. 事件候選集合 $C_{t+1}=E_t\cup N(E_t)$</h3>
+<h2 id="proofs-12">P12. 事件候選集合 $C_{t+1}=E_t\cup N(E_t)$<a class="anc" href="#proofs-12" aria-label="這一節的連結">#</a></h2>
 <p>設格子 $i\notin E_t\cup N(E_t)$。則 $i$ 本身及其所有鄰居在時刻 $t$ 都沒改變，所以 $\big(x_i(t),x_{N(i)}(t)\big)=\big(x_i(t-1),x_{N(i)}(t-1)\big)$。由確定性同步規則：$x_i(t+1)=\delta\big(x_i(t),x_{N(i)}(t)\big)=\delta\big(x_i(t-1),x_{N(i)}(t-1)\big)=x_i(t)$。故 $i$ 在 $t+1$ 不會改變。$\square$</p>
 
-<h3>P13. CSTR 總質量平衡 <span class="ext">延伸</span></h3>
+<h2 id="proofs-13">P13. CSTR 總質量平衡 <span class="ext">延伸</span><a class="anc" href="#proofs-13" aria-label="這一節的連結">#</a></h2>
 <p>兩式相加，管線交換項 $\pm F_{12}\frac{Q_1}{V_1}$、$\pm F_{21}\frac{Q_2}{V_2}$ 抵消：$\frac{d}{dt}(Q_1+Q_2)=F_{1,in}C_1+F_{2,in}C_2-F_{out}\frac{Q_2}{V_2}$（流入 − 流出）。$\square$</p>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#ch7"><small>上一頁</small>Ch6–7 DEVS</a><a class="next" href="#compare"><small>下一頁</small>跨章對照</a></nav>
 </section>
 
-<!-- ============ COMPARE ============ -->
-<section id="compare">
-<h2><small>跨章對照</small>DESS / DTSS / DEVS</h2>
-<div class="scroll"><table>
+<section class="view" id="compare">
+<header class="chap">
+<p class="course">跨章對照</p>
+<h1>DESS / DTSS / DEVS</h1>
+</header>
+<h2 id="compare-1">三種形式化<a class="anc" href="#compare-1" aria-label="這一節的連結">#</a></h2>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th></th><th>DESS（Ch3）</th><th>DTSS（Ch4）</th><th>DEVS / 事件驅動（Ch5–7）</th></tr></thead>
 <tbody>
 <tr><td>時間基準</td><td>連續 $t\in\mathbb R$</td><td>離散步 $t\in\mathbb Z_{\ge0}$</td><td>連續時間，但狀態只在事件時刻跳變</td></tr>
@@ -927,7 +1056,7 @@ $$J=\begin{pmatrix}-\frac{rx^*}K&-ax^*\\ by^*&0\end{pmatrix},\quad\operatorname{
 <tr><td>缺點</td><td>通常需模擬器近似，可能失真（爆發、螺旋）</td><td>同步全域更新、$O(N)$/步、固定步長、組合性差</td><td>事件密集或依賴全域狀態時無優勢</td></tr>
 </tbody></table></div>
 
-<h3>模型 vs 模擬器</h3>
+<h2 id="compare-2">模型 vs 模擬器<a class="anc" href="#compare-2" aria-label="這一節的連結">#</a></h2>
 <table class="stack"><thead><tr><th>例子</th><th>Model</th><th>Simulator</th></tr></thead>
 <tbody>
 <tr><td>成長</td><td>$\dot x=kx$, $\dot x=kx^2$</td><td>Forward / Backward Euler</td></tr>
@@ -935,7 +1064,7 @@ $$J=\begin{pmatrix}-\frac{rx^*}K&-ax^*\\ by^*&0\end{pmatrix},\quad\operatorname{
 <tr><td>事件系統</td><td>狀態、轉移規則、影響鄰域</td><td>event list、time advance、排程/取消、順序</td></tr>
 </tbody></table>
 
-<h3>常見觀念對照</h3>
+<h2 id="compare-3">常見觀念對照<a class="anc" href="#compare-3" aria-label="這一節的連結">#</a></h2>
 <table class="stack"><thead><tr><th>對照</th><th>A</th><th>B</th></tr></thead>
 <tbody>
 <tr><td>State vs Output</td><td>完整快照，可隱藏</td><td>量得到的部分（可能 noisy/delayed）</td></tr>
@@ -945,20 +1074,22 @@ $$J=\begin{pmatrix}-\frac{rx^*}K&-ax^*\\ by^*&0\end{pmatrix},\quad\operatorname{
 <tr><td>LV 閉軌道 vs vdP 極限環</td><td>不吸引，依初值不同</td><td>唯一、全域吸引</td></tr>
 <tr><td>Unbounded vs Blow-up</td><td>$t\to\infty$ 才到無窮</td><td>有限 $t^*$ 到無窮</td></tr>
 </tbody></table>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#proofs"><small>上一頁</small>證明集</a><a class="next" href="#cheat"><small>下一頁</small>考前速記</a></nav>
 </section>
 
-<!-- ============ CHEAT ============ -->
-<section id="cheat">
-<h2><small>考前 10 分鐘</small>速記頁</h2>
-<div class="cheat">
-<h3>定義</h3>
+<section class="view" id="cheat">
+<header class="chap">
+<p class="course">考前 10 分鐘</p>
+<h1>速記頁</h1>
+</header>
+<h2 id="cheat-def">定義<a class="anc" href="#cheat-def" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li>L0 Observation Frame → L1 I/O Behavior（資料）→ L2 I/O Function（初始狀態+輸入→唯一輸出）→ L3 State Transition → L4 Coupled Component。</li>
 <li>DESS：$(X,U,Y,F,\lambda)$，$\dot x=F(x,u)$，$y=\lambda(x)$。DTSS：$x_{t+1}=\delta(x_t,u_t)$，$y_t=\lambda(x_t,u_t)$。Atomic DEVS：$(X,S,Y,\delta_{int},\delta_{ext},\lambda,ta)$；$Q=\{(s,e):0\le e\le ta(s)\}$。</li><li>Coupled DEVS：$N=(X,Y,D,\{M_i\},EIC,EOC,IC,Select)$。外→內 EIC、內→內 IC、內→外 EOC；$D$ 是名字；Select 處理同時事件。</li>
 <li>CA：格點 $I$、有限狀態 $X$、鄰域 $N(i)$、局部 $\delta$，同步更新；是 coupled DTSS。</li>
 <li>Game of Life：活 2–3 存活；死 3 誕生；其餘死。</li>
 </ul>
-<h3>公式</h3>
+<h2 id="cheat-formula">公式<a class="anc" href="#cheat-formula" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li>$\dot x=kx$：$x_0e^{kt}$；Euler $(1+hk)^tx_0$。</li>
 <li>$\dot x=kx^2$：$x=\frac{x_0}{1-kx_0t}$，$t^*=\frac1{kx_0}$；Forward 永不爆；Backward $x_{t+1}=\frac{1-\sqrt{1-4kx_t}}{2k}$，$x_t>\frac1{4k}$ 失效。</li>
@@ -973,7 +1104,7 @@ $$J=\begin{pmatrix}-\frac{rx^*}K&-ax^*\\ by^*&0\end{pmatrix},\quad\operatorname{
 <li>Fitness Life：誕生 $\Delta t=-f$（$n=3$）；死亡 $\Delta t=f/2$（$n\ne2,3$）；死亡後 $f=-2$；上限 6。</li>
 <li>事件：$C_{t+1}=E_t\cup N(E_t)$；$t_{next}=\min_i(t+\tau_i)$。</li>
 </ul>
-<h3>陷阱</h3>
+<h2 id="cheat-trap">陷阱<a class="anc" href="#cheat-trap" aria-label="這一節的連結">#</a></h2>
 <ul>
 <li>Simulator ≠ Model；改邊界、資料結構、更新策略都是模擬器選擇。</li>
 <li>DTSS 手算一律用<b>舊</b>狀態算新狀態（巡航速度看 $c_t$）。</li>
@@ -982,9 +1113,10 @@ $$J=\begin{pmatrix}-\frac{rx^*}K&-ax^*\\ by^*&0\end{pmatrix},\quad\operatorname{
 <li>Event list 屬 simulator；轉移規則屬 model。外部事件可取消內部事件。</li><li>DEVS 輸出只在內部事件時發生，用轉移前的狀態：先 $\lambda(s)$ 再 $\delta_{int}(s)$。$ta=\infty$ 是 passive，$ta=0$ 是立刻。</li><li>接線是關係：一個事件可送到零個、一個或多個地方（go($i$) 同時送到 slot 和 line）。</li><li>連續穩定看「負」，離散穩定看「絕對值 &lt; 1」。</li>
 <li>Event-driven 在事件密集或依賴全域狀態時不划算。</li>
 </ul>
-</div>
+<nav class="pn" aria-label="上一頁與下一頁"><a class="prev" href="#compare"><small>上一頁</small>跨章對照</a></nav>
 </section>
-</main>
+
+</main></div>
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
@@ -1103,7 +1235,7 @@ for(const box of document.querySelectorAll('.step')){const rows=[...box.querySel
  document.getElementById('g-bd').addEventListener('change',()=>{stop();seed();paint()});
  seed();paint()}}
 const svgs=[...document.querySelectorAll('.fig svg')].filter(v=>S[v.id]);
-const chartRO=new ResizeObserver(es=>es.forEach(en=>draw(en.target)));
+const chartRO=new ResizeObserver(es=>es.forEach(en=>{if(en.target.clientWidth)draw(en.target)}));
 svgs.forEach(v=>{try{draw(v);chartRO.observe(v)}catch(err){console.error(v.id,err)}});
 }
 </script>
@@ -1111,9 +1243,45 @@ svgs.forEach(v=>{try{draw(v);chartRO.observe(v)}catch(err){console.error(v.id,er
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
 {
-  const go=()=>window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
-  if(window.renderMathInElement)go();else window.addEventListener('load',go);
+/* 章節切換：每章是一個 .view，網址 #id 可以指到章、小節或小節裡的標題 */
+const root=document.documentElement,views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('.tabs>a')];
+root.classList.add('js');
+let current=null,touched=false;
+const find=()=>{let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}return id&&document.getElementById(id)};
+const jump=()=>{const t=find();if(t&&t!==current&&current.contains(t))t.scrollIntoView();else scrollTo(0,0)};
+const mark=()=>{let here='';for(const h of current.querySelectorAll('h2[id]'))if(h.getBoundingClientRect().top<140)here=h.id;
+  if(here&&innerHeight+scrollY>=root.scrollHeight-2){const t=find();if(t&&t.matches('h2')&&t.getBoundingClientRect().top<innerHeight)here=t.id}
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('here',a.hash==='#'+here))};
+const route=()=>{
+  const t=find(),view=(t&&t.closest('.view'))||views[0];
+  if(view!==current){
+    current=view;
+    views.forEach(v=>v.classList.toggle('show',v===view));
+    tabs.forEach(a=>{if(a.hash==='#'+view.id){a.setAttribute('aria-current','page');if(innerWidth<1140)a.parentNode.scrollLeft=a.offsetLeft-16}else a.removeAttribute('aria-current')});
+  }
+  jump();mark();
+};
+addEventListener('hashchange',()=>{touched=true;route()});
+let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;mark()})},{passive:true});
+for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,()=>{touched=true},{passive:true,once:true});
+route();
+
+/* 公式排版。排完高度會變，讀者還沒動作的話，再對準一次網址指到的小節 */
+const settle=()=>{if(!touched)jump()};
+/* 手機上比畫面寬的行內公式，改成可以左右捲動 */
+const fit=()=>{for(const k of current.querySelectorAll('.katex')){if(k.closest('.katex-display'))continue;k.classList.remove('wide');const p=k.closest('p,li,td,dd,summary,figcaption,div,h1,h2,h3,h4');if(!p)continue;const r=p.getBoundingClientRect().right;if([...k.querySelectorAll('.base')].some(b=>b.getBoundingClientRect().right>r+1))k.classList.add('wide')}};
+const math=()=>{
+  if(!window.renderMathInElement)return;
+  renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  fit();settle();document.fonts&&document.fonts.ready.then(()=>{fit();settle()});
+};
+if(window.renderMathInElement)math();else addEventListener('load',math);
+addEventListener('hashchange',fit);
+let width=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;fit();mark()}});
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

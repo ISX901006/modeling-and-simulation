@@ -28,6 +28,10 @@ The notes also contain:
 - a side-by-side comparison of DESS, DTSS and DEVS
 - a last-minute summary of definitions, formulas and pitfalls
 
+## Navigation
+
+The notes are one HTML file, shown one chapter at a time. A sidebar lists the chapters on wide screens, and a scrollable bar replaces it on narrow ones. Every chapter and section has its own `#id`, so any of them can be linked directly, for example `index.html#ch3` or `index.html#ode-7-1`.
+
 ## Interactive figures
 
 | Figure | Section | What you can do |
