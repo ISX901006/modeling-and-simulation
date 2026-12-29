@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MH6501 考前複習講義</title>
+<title>Modelling &amp; Simulation</title>
 <meta name="claude:search" content="Chinese-language exam revision notes for a modelling and simulation course covering five lectures: model levels, model vs simulator, DESS, DTSS and discrete-event simulation. Each chapter has definitions, worked calculations, proofs, pitfalls and likely exam questions, with formulas typeset in LaTeX. Covers lectures 1-5 and 7 including atomic and coupled DEVS, with a course roadmap, interactive charts and sliders. Starts with a notation primer and adds plain-language beginner notes with everyday analogies throughout. Ends with a comparison table and a one-page cheat sheet. Like a study guide or crib sheet.">
 <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -17,7 +17,6 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 header{background:var(--red);color:#fff;padding:28px 16px 30px}
 header .in,main,nav .in{max-width:1000px;margin:0 auto}
 header h1{font:600 clamp(32px,4.6vw,50px)/1.05 "Source Serif 4","Noto Sans TC",serif;margin:0 0 12px}
-header h1 span{white-space:nowrap}
 header p{margin:0;max-width:none;opacity:.95}
 nav{background:var(--ink);color:var(--bg);position:relative;z-index:5}
 @media(min-width:900px){nav{position:sticky;top:0}}
@@ -72,7 +71,7 @@ p.flow{border-left:3px solid var(--rule);padding-left:14px}
 </head>
 <body>
 <header><div class="in">
-<h1>MH6501 Modelling &amp; Simulation <span>考前複習</span></h1>
+<h1>Modelling &amp; Simulation</h1>
 <p>Lecture 01–05、07 全覆蓋（第 6 講的 atomic DEVS（Discrete Event System Specification，離散事件系統規格）依第 7 講開頭的複習整理）。一句話主線：同一個系統可以在不同層級（L0–L4）描述；模型（model）和模擬器（simulator）是兩回事；依時間基準分成 DESS（Differential Equation System Specification，連續時間）、DTSS（Discrete Time System Specification，離散步長）、DEVS（事件驅動），最後用 coupled DEVS 把元件接成大系統。計算重點是 Jacobian 穩定性、Euler 迭代、$\dot x=kx^2$ 爆發時間、DTSS 手算、事件列表推進。標 <span class="ext">延伸</span> 的內容講義沒有明寫，是為了解題補充。<br>黃色的「白話備註」是給數學基礎較弱時看的：先用生活例子講懂，再回頭看公式。看不懂符號就先讀「符號入門」。</p>
 </div></header>
 <nav><div class="in">
